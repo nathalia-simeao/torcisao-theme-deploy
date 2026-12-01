@@ -12,7 +12,7 @@
  */
 if (!defined('ABSPATH')) exit;
 
-const TORCISAO_APP_PAGES_VERSION = '2026.11.13.2';
+const TORCISAO_APP_PAGES_VERSION = '2026.12.01.1';
 const TORCISAO_APP_MEDIA = 'https://torcisao.com.br/wp-content/uploads/2026/09/';
 
 /** Linhas do catálogo (espelho do catálogo aprovado do Theo). */
@@ -185,6 +185,22 @@ function torcisao_app_pages() {
             ],
             'related' => ['arame-fixadores', 'arame-gradil'],
         ],
+        'arame-distribuidores' => [
+            'line' => 'arame', 'slug' => 'para-distribuidores-e-revendas', 'app' => 'distribuidores e revendas',
+            'title' => 'Arame trefilado para distribuidores e revendas',
+            'seo_title' => 'Arame Trefilado para Distribuidores e Revendas | Torcisão',
+            'meta' => 'Fabricante de arame trefilado BTC, MTC e ATC para distribuidores de aço e atacadistas. Rolos ou spiders, de 2,00 a 15,88 mm. Cote direto com a fábrica.',
+            'intro' => 'Distribui aço ou atende a indústria como atacadista e precisa de um fabricante de arame trefilado com fornecimento regular? A Torcisão vende direto da fábrica para distribuidores e revendas, com arame de baixo, médio e alto teor de carbono em rolos ou spiders.',
+            'why_title' => 'O que pesa na compra para revenda',
+            'why' => 'Para quem revende, contam a regularidade do fornecimento, o mix de aços e bitolas e a forma de acondicionamento. A Torcisão fabrica arame trefilado de 2,00 a 15,88 mm, fornecido em rolos ou spiders. Bitolas de estoque saem a partir de 1 rolo (150 kg), com retirada na fábrica; os demais pedidos partem de 500 kg, e bitolas fora do padrão, de 2.000 kg. O prazo é confirmado em cada proposta.',
+            'products' => ['arame_btc', 'arame_mtc', 'arame_atc'],
+            'theo' => 'Oi! Eu sou o Theo. Pra revenda, a gente trabalha com arame trefilado de baixo, médio e alto carbono, em rolos ou spiders. Quais bitolas e quantidades você quer cotar?',
+            'faq' => [
+                ['A Torcisão vende arame trefilado para distribuidores?', 'Sim. A Torcisão fabrica e vende direto da fábrica para distribuidoras de aço, atacadistas industriais e revendas, com fornecimento regular para reposição de estoque.'],
+                ['Quais aços e bitolas estão disponíveis?', 'Baixo carbono (SAE 1004 a 1020) de 2,00 a 15,88 mm; médio carbono (SAE 1035 a 1050) e alto carbono (SAE 1060 a 1090) de 4,76 a 15,88 mm, em rolos ou spiders.'],
+            ],
+            'related' => ['barra-distribuidores', 'arame-gradil'],
+        ],
 
         /* ---------------- BARRA ---------------- */
         'barra-fixadores' => [
@@ -264,6 +280,22 @@ function torcisao_app_pages() {
                 ['Qual barra trefilada usar para molas helicoidais?', 'A Torcisão fornece barra trefilada de baixo, médio e alto teor de carbono para molas helicoidais e amortecedores. Quanto maior a exigência de resistência, mais o médio e o alto carbono entram na avaliação. A especificação é validada na cotação.'],
             ],
             'related' => ['arame-molas', 'barra-autopecas'],
+        ],
+        'barra-distribuidores' => [
+            'line' => 'barra', 'slug' => 'para-distribuidores-e-revendas', 'app' => 'distribuidores e revendas',
+            'title' => 'Barra trefilada para distribuidores e revendas',
+            'seo_title' => 'Barra Trefilada para Distribuidores e Revendas | Torcisão',
+            'meta' => 'Fabricante de barra redonda trefilada para distribuidores de aço e atacadistas. BTC, MTC, ATC e 11SMn37, pedidos a partir de 500 kg. Cote direto com a fábrica.',
+            'intro' => 'Distribui aço ou atende a indústria como atacadista e precisa de um fabricante de barras trefiladas com fornecimento regular? A Torcisão vende direto da fábrica para distribuidores e revendas, com barras redondas de baixo, médio e alto teor de carbono e em aço ressulfurado 11SMn37.',
+            'why_title' => 'O que pesa na compra para revenda',
+            'why' => 'Para quem revende, contam a regularidade do fornecimento, o mix de aços e bitolas e a documentação do produto. A Torcisão fabrica barras trefiladas de 2,00 a 15,88 mm, fornecidas em feixes embalados, com acabamento trefilado comum ou reendireitado e polido. Os pedidos partem de 500 kg, e disponibilidade e prazo são confirmados em cada proposta.',
+            'products' => ['barra_btc', 'barra_mtc', 'barra_atc', 'barra_ressulfurado'],
+            'theo' => 'Oi! Eu sou o Theo. Pra revenda, a gente trabalha com barra redonda trefilada de baixo, médio e alto carbono e em 11SMn37, com pedidos a partir de 500 kg. Quais aços e bitolas você quer cotar?',
+            'faq' => [
+                ['A Torcisão vende barra trefilada para distribuidores?', 'Sim. A Torcisão fabrica e vende direto da fábrica para distribuidoras de aço, atacadistas industriais e revendas, com fornecimento regular para reposição de estoque.'],
+                ['Quais aços e bitolas estão disponíveis?', 'Baixo carbono (SAE 1004 a 1020) de 2,00 a 15,88 mm; médio carbono (SAE 1035 a 1050), alto carbono (SAE 1060 a 1090) e aço ressulfurado 11SMn37 de 4,76 a 15,88 mm, sempre em perfil redondo.'],
+            ],
+            'related' => ['arame-distribuidores', 'barra-fixadores'],
         ],
         /* ---------------- HASTE DE ATERRAMENTO ---------------- */
         'haste-spda' => [
