@@ -158,3 +158,44 @@ html[data-bs-theme="dark"] body.single-post .tor-article--gutenberg .tor-gutenbe
     font-size:1.07rem;
   }
 }
+
+/* 2026-12 · Quadro de autoria (gerado pelo Theo Core, simplificado pelo tema).
+   A regra "> *" acima zera o padding lateral de tudo dentro do artigo,
+   por isso o texto encostava na borda. Aqui o quadro recupera o respiro. */
+body.single-post .tor-article--gutenberg .tor-gutenberg-content > .tor-author-review{
+  margin-top:48px!important;
+  margin-bottom:0!important;
+  padding:18px 22px!important;
+  border:1px solid var(--tor-article-line,rgba(24,25,27,.10));
+  border-left:4px solid var(--tor-article-accent,#ef7b30);
+  border-radius:14px;
+  background:var(--tor-article-card,#fff);
+  font-size:.92rem;
+  line-height:1.6;
+  color:var(--tor-article-muted,#737980);
+}
+body.single-post .tor-article--gutenberg .tor-gutenberg-content > .tor-author-review h2{
+  display:none;
+}
+body.single-post .tor-article--gutenberg .tor-gutenberg-content > .tor-author-review p{
+  margin:0!important;
+}
+body.single-post .tor-article--gutenberg .tor-gutenberg-content > .tor-author-review a{
+  color:var(--tor-article-ink,#18191b);
+  font-weight:760;
+  text-decoration:none;
+}
+body.single-post .tor-article--gutenberg .tor-gutenberg-content > .tor-author-review a:hover{
+  color:var(--tor-article-accent,#ef7b30);
+}
+body.single-post .tor-article--gutenberg .tor-gutenberg-content > .tor-author-review time{
+  white-space:nowrap;
+}
+body.single-post .tor-article--gutenberg .tor-gutenberg-content > .tor-author-review .tor-author-review__sep{
+  margin:0 .35em;
+}
+@media (max-width:600px){
+  body.single-post .tor-article--gutenberg .tor-gutenberg-content > .tor-author-review{
+    padding:16px 18px!important;
+  }
+}

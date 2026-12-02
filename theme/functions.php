@@ -895,6 +895,10 @@ if (file_exists($torcisao_perf_delay_file)) require_once $torcisao_perf_delay_fi
 $torcisao_bf2026_file = get_template_directory().'/inc/torcisao-black-friday-2026.php';
 if (file_exists($torcisao_bf2026_file)) require_once $torcisao_bf2026_file;
 
+/* 2026-12 · Blog: quadro de autoria vira uma linha "Publicado e revisado por …" (sem bio) */
+$torcisao_autoria_file = get_template_directory().'/inc/torcisao-autoria-2026.php';
+if (file_exists($torcisao_autoria_file)) require_once $torcisao_autoria_file;
+
 /* Blog: a consulta principal da página de posts usa os mesmos 6 posts por página
    da listagem do tema (page-blog.php). Com 10 (padrão de Configurações > Leitura),
    /blog/page/2/ dava 404 mesmo com o link "Próxima" aparecendo. */
