@@ -44,7 +44,7 @@ $hero_arame = wp_get_attachment_image_url(1555, 'full') ?: 'https://torcisao.com
           <button type="button" class="th-text-link" id="thToleranceOpen">Consultar tolerância <span>→</span></button>
         </article>
         <article class="th-tool-card th-tool-card-theo">
-          <div class="th-theo-mini"><img src="https://torcisao.com.br/wp-content/uploads/2026/09/Perfil_Theo_Torcisao.png" width="410" height="420" alt="Theo, assistente Torcisão"><span><small>Assistente de Aplicação</small><strong>Theo</strong></span></div>
+          <div class="th-theo-mini"><img class="skip-lazy no-lazyload" data-no-lazy="1" loading="eager" decoding="async" src="https://torcisao.com.br/wp-content/uploads/2026/09/Perfil_Theo_Torcisao.png" width="410" height="420" alt="Theo, assistente Torcisão"><span><small>Assistente de Aplicação</small><strong>Theo</strong></span></div>
           <span class="th-tool-number">02</span>
           <h3>Não sabe qual linha avaliar?</h3>
           <p>Escolha manualmente uma linha ou descreva a aplicação para o Theo organizar as opções Torcisão e direcionar ao próximo passo</p>
