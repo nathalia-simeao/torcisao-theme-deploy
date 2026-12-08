@@ -1,6 +1,7 @@
 (function(){
   'use strict';
 
+  var selfScript = document.currentScript;
   var section = document.getElementById('quem-somos');
   if(!section || section.dataset.aboutHistoryRecovered === '1') return;
 
@@ -64,11 +65,14 @@
           '<p class="tor-about-lead">Mais do que fornecer barras, arames e hastes de aterramento, a Torcisão Trefilados entrega valorização para o seu projeto.</p>' +
           '<p>Com mais de 57 anos de história e um padrão de qualidade inquestionável.</p>' +
           '<p>Nossa vasta experiência e rigoroso controle técnico garantem que cada produto Torcisão seja uma oportunidade de elevar a qualidade, durabilidade e o nome da sua empresa.</p>' +
+          '<div class="tor-mvv-list" aria-label="Missão, visão e valores">' +
+            '<button type="button" class="tor-mvv-btn" data-tor-mvv="missao"><i class="bi bi-bullseye"></i><span>Missão</span></button>' +
+            '<button type="button" class="tor-mvv-btn" data-tor-mvv="visao"><i class="bi bi-eye"></i><span>Visão</span></button>' +
+            '<button type="button" class="tor-mvv-btn" data-tor-mvv="valores"><i class="bi bi-stars"></i><span>Valores</span></button>' +
+          '</div>' +
         '</div>' +
-        '<div class="tor-mvv-list" aria-label="Missão, visão e valores">' +
-          '<button type="button" class="tor-mvv-btn" data-tor-mvv="missao"><i class="bi bi-bullseye"></i><span>Missão</span></button>' +
-          '<button type="button" class="tor-mvv-btn" data-tor-mvv="visao"><i class="bi bi-eye"></i><span>Visão</span></button>' +
-          '<button type="button" class="tor-mvv-btn" data-tor-mvv="valores"><i class="bi bi-stars"></i><span>Valores</span></button>' +
+        '<div class="tor-about-art">' +
+          '<div class="tz-particulas" role="img" aria-label="Logo Torcisão formada por partículas"><canvas aria-hidden="true"></canvas></div>' +
         '</div>' +
       '</div>' +
       '<div class="tor-history">' +
@@ -81,6 +85,22 @@
         '</div>' +
       '</div>' +
     '</div>';
+
+  /* Logo em partículas na coluna da direita (script próprio, carregado só aqui). */
+  (function loadParticles(){
+    if(window.__torcisaoAboutParticles) return;
+    var src = selfScript && selfScript.src ? selfScript.src : '';
+    var base = src ? src.replace(/[^\/?#]*([?#].*)?$/,'') : '';
+    if(!base){
+      var found = document.querySelector('script[src*="torcisao-about-history.js"]');
+      if(found) base = found.src.replace(/[^\/?#]*([?#].*)?$/,'');
+    }
+    if(!base) return;
+    var s = document.createElement('script');
+    s.src = base + 'torcisao-about-particles.js?v=20261208-1';
+    s.defer = true;
+    document.body.appendChild(s);
+  })();
 
   var modal = document.createElement('div');
   modal.className = 'tor-about-modal';

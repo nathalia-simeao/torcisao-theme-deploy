@@ -344,3 +344,58 @@ html[data-bs-theme="dark"] body.home .tor-about-close{border-color:rgba(255,255,
   body.home .tor-about-close,
   body.home .tor-history-nav button{transition:none!important}
 }
+
+/* Quem Somos v2 (dez/2026): Missão, Visão e Valores lado a lado abaixo do texto
+ * e a logo em partículas (torcisao-about-particles.js) na coluna da direita.
+ * Seletores mais específicos que as regras antigas de .tor-mvv-list/.tor-mvv-btn
+ * (about-stability, quote-safe-zone), que montavam os botões em coluna. */
+body.home .tor-about-top{align-items:center!important}
+body.home .tor-about-copy .tor-mvv-list{
+  display:grid!important;
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  grid-template-rows:none!important;
+  gap:12px!important;
+  width:100%!important;
+  max-width:640px!important;
+  height:auto!important;
+  min-height:0!important;
+  margin-top:28px!important;
+  align-self:auto!important;
+}
+body.home .tor-about-copy .tor-mvv-btn{
+  height:auto!important;
+  min-height:58px!important;
+}
+body.home .tor-about-art{
+  position:relative;
+  min-width:0;
+  align-self:center;
+}
+body.home .tor-about-art .tz-particulas{
+  position:relative;
+  width:100%;
+  max-width:520px;
+  height:340px;
+  margin:0 auto;
+}
+body.home .tor-about-art .tz-particulas canvas{
+  position:absolute;
+  top:-60px;
+  left:0;
+  width:100%;
+  height:calc(100% + 120px);
+  display:block;
+  pointer-events:none;
+  z-index:5;
+}
+@media(min-width:1051px){
+  /* mantém a faixa livre à direita para a orelha de cotação */
+  body.home .tor-about-art{padding-right:78px}
+}
+@media(max-width:1050px){
+  body.home .tor-about-art .tz-particulas{height:280px}
+}
+@media(max-width:760px){
+  body.home .tor-about-copy .tor-mvv-list{grid-template-columns:1fr!important;max-width:none!important}
+  body.home .tor-about-art .tz-particulas{height:240px}
+}
