@@ -69,11 +69,14 @@ function torcisao_img_build_variants($limit = 12, $budget = 10.0) {
     $base_dir = trailingslashit($up['basedir']); $base_url = trailingslashit($up['baseurl']);
     $start = microtime(true); $done = 0;
     $diag = ['vistos' => 0, 'sem_arquivo' => 0, 'erro_editor' => 0, 'erro_salvar' => 0, 'gerados' => 0, 'ultimo' => ''];
+    $out_of_budget = false;
     foreach (torcisao_img_variants() as $v => $w) {
         $vmap = torcisao_img_map_v($v); $changed = false;
         foreach (torcisao_img_map() as $rel => $url) {
             if (isset($vmap[$rel])) continue;
-            if ($done >= $limit || microtime(true) - $start > $budget) break 2;
+            /* Antes era "break 2", que saía sem gravar o mapa: os arquivos -640 eram gerados,
+               mas TORCISAO_IMG_MD ficava vazio e cada rodada recomeçava pelas mesmas fotos. */
+            if ($done >= $limit || microtime(true) - $start > $budget) { $out_of_budget = true; break; }
             /* caminho local pela parte depois de /wp-content/uploads/ (não depende de http/https nem do domínio salvo) */
             $pos = strpos($url, '/wp-content/uploads/');
             if ($pos === false) continue;
@@ -81,6 +84,12 @@ function torcisao_img_build_variants($limit = 12, $budget = 10.0) {
             $src = $base_dir . $relpath;
             $diag['vistos']++;
             if (!is_readable($src)) { $diag['sem_arquivo']++; $diag['ultimo'] = $src; continue; }
+            /* cópia já gerada numa rodada anterior: só registra no mapa */
+            $existing = preg_replace('/-(\d+)\.webp$/', '-' . $w . '.webp', $src);
+            if ($existing !== $src && is_readable($existing)) {
+                $vmap[$rel] = substr($url, 0, $pos + strlen('/wp-content/uploads/')) . substr($existing, strlen($base_dir));
+                $changed = true; continue;
+            }
             $done++;
             $ed = wp_get_image_editor($src);
             if (is_wp_error($ed)) { $diag['erro_editor']++; $diag['ultimo'] = $ed->get_error_message(); continue; }
@@ -97,6 +106,7 @@ function torcisao_img_build_variants($limit = 12, $budget = 10.0) {
             $changed = true;
         }
         if ($changed) update_option('torcisao_img_map_' . $v, $vmap, true);
+        if ($out_of_budget) break;
     }
     $diag['quando'] = current_time('mysql');
     update_option('torcisao_img_variants_diag', $diag, false);
