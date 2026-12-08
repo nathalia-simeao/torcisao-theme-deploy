@@ -33,7 +33,7 @@ const DATA={
     },
     image:state=>{
       const map={
-        btc:{trefilada:'barrabtctrefilada.png',polida:'barrabtctrefiladapolida.png'},
+        btc:{trefilada:'barratrefiladabtca1.png',polida:'barrapolidabtca1.png'},
         mtc:{trefilada:'barratrefiladamtc.png',polida:'barramtctrefiladapolida.png'},
         /* ATC estava invertido na reconstrução: estes dois foram corrigidos. */
         atc:{trefilada:'battaatctrefilada.png',polida:'barraatctrefilada.png'},
