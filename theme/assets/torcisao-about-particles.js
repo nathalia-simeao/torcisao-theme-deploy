@@ -25,6 +25,12 @@
   document.querySelectorAll('.tz-particulas:not([data-ok])').forEach(function(box){
     box.setAttribute('data-ok','1');
     var cv=box.querySelector('canvas'),cx=cv.getContext('2d');
+    /* Estilos essenciais direto no elemento: mesmo que a página venha de um
+     * cache com CSS antigo, o canvas nunca entra no fluxo nem estica a seção. */
+    function alturaBox(){var w=window.innerWidth||1200;return w<=760?290:(w<=1050?340:420);}
+    box.style.position='relative';box.style.width='100%';box.style.maxWidth='600px';box.style.margin='0 auto';box.style.overflow='visible';
+    box.style.height=alturaBox()+'px';
+    cv.style.position='absolute';cv.style.top='-60px';cv.style.display='block';cv.style.pointerEvents='none';cv.style.zIndex='5';cv.style.maxWidth='none';
     var area=box.closest('section')||box;
     var calmo=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
     var P=[],W=0,H=0,CW=0,CH=0,dpr=1,vis=false,ult=-1,t=0,raf=0,CX=0,CY=0,S=1,K=1,D=ESPESSURA/2;
@@ -42,9 +48,10 @@
     var grupos=[[],[],[],[]];P.forEach(function(p){grupos[p.c].push(p);});
     function medir(){
       var b=box.getBoundingClientRect(),vw=document.documentElement.clientWidth||window.innerWidth;
-      W=b.width;H=b.height;dpr=Math.min(window.devicePixelRatio||1,2);
-      cv.style.left=(-b.left)+'px';cv.style.width=vw+'px';
+      box.style.height=alturaBox()+'px';b=box.getBoundingClientRect();
+      W=b.width;H=Math.min(b.height,600);dpr=Math.min(window.devicePixelRatio||1,2);
       CW=vw;CH=H+2*FOLGA;
+      cv.style.left=(-b.left)+'px';cv.style.width=CW+'px';cv.style.height=CH+'px';
       cv.width=Math.round(CW*dpr);cv.height=Math.round(CH*dpr);cx.setTransform(dpr,0,0,dpr,0,0);
       S=Math.min(H*0.84/L.h,W*0.86/(L.w+ESPESSURA));K=Math.max(1,Math.min(1.6,S*1000/280));
       CX=b.left+W/2;CY=FOLGA+H/2;
@@ -113,7 +120,8 @@
     document.addEventListener('pointerleave',function(){mouse.on=false;});
     window.addEventListener('blur',function(){mouse.on=false;});
     medir();if(!calmo)posicionarFora();
-    var redim=function(){var x0=CX,y0=CY;medir();P.forEach(function(p){p.x+=CX-x0;p.y+=CY-y0;});if(vis||calmo)ligar();};
+    var ultW=-1;
+    var redim=function(){var w=Math.round(box.getBoundingClientRect().width)+'x'+(window.innerWidth||0);if(w===ultW)return;ultW=w;var x0=CX,y0=CY;medir();P.forEach(function(p){p.x+=CX-x0;p.y+=CY-y0;});if(vis||calmo)ligar();};
     if('ResizeObserver' in window){new ResizeObserver(redim).observe(box);}
     window.addEventListener('resize',redim);
     if('IntersectionObserver' in window){

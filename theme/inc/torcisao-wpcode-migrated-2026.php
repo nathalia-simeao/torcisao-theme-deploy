@@ -182,7 +182,7 @@ add_action('wp_footer', function () {
     near('#qualidade',function(){return load('torcisao-quality-recovery.js','2026.11.06.1');},'450px');
     near('#numeros',function(){return load('torcisao-social-proof.js','20260922-2');},'450px');
     near('#quem-somos',function(){
-      return load('torcisao-about-history.js','20261208-1')
+      return load('torcisao-about-history.js','20261208-3')
         .then(function(){return load('torcisao-timeline-mobile.js','20260906-2112');});
     },'450px');
   }

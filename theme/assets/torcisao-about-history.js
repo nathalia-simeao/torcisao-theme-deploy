@@ -86,6 +86,14 @@
       '</div>' +
     '</div>';
 
+  /* Cópia das regras do layout v2 (também em torcisao-about-history.css), para
+   * a seção ficar certa mesmo quando o HTML vem de um cache com CSS antigo. */
+  if(!document.getElementById('tor-about-v2-css')){
+    var st=document.createElement('style');st.id='tor-about-v2-css';
+    st.textContent='/* Quem Somos v2 (dez/2026): Missão, Visão e Valores lado a lado abaixo do texto\n * e a logo em partículas (torcisao-about-particles.js) na coluna da direita.\n * Seletores mais específicos que as regras antigas de .tor-mvv-list/.tor-mvv-btn\n * (about-stability, quote-safe-zone), que montavam os botões em coluna. */\nbody.home .tor-about-top{align-items:center!important}\nbody.home .tor-about-copy .tor-mvv-list{\n  display:grid!important;\n  grid-template-columns:repeat(3,minmax(0,1fr))!important;\n  grid-template-rows:none!important;\n  gap:12px!important;\n  width:100%!important;\n  max-width:640px!important;\n  height:auto!important;\n  min-height:0!important;\n  margin-top:28px!important;\n  align-self:auto!important;\n}\nbody.home .tor-about-copy .tor-mvv-btn{\n  height:auto!important;\n  min-height:58px!important;\n}\nbody.home .tor-about-art{\n  position:relative;\n  min-width:0;\n  align-self:center;\n}\nbody.home .tor-about-art .tz-particulas{\n  position:relative;\n  width:100%;\n  max-width:600px;\n  height:420px;\n  margin:0 auto;\n}\nbody.home .tor-about-art .tz-particulas canvas{\n  position:absolute;\n  top:-60px;\n  left:0;\n  width:100%;\n  height:calc(100% + 120px);\n  display:block;\n  pointer-events:none;\n  z-index:5;\n}\n@media(min-width:1051px){\n  /* mantém a faixa livre à direita para a orelha de cotação */\n  body.home .tor-about-art{padding-right:78px}\n}\n@media(max-width:1050px){\n  body.home .tor-about-art .tz-particulas{height:340px}\n}\n@media(max-width:760px){\n  body.home .tor-about-copy .tor-mvv-list{grid-template-columns:1fr!important;max-width:none!important}\n  body.home .tor-about-art .tz-particulas{height:290px}\n}\n';
+    document.head.appendChild(st);
+  }
+
   /* Logo em partículas na coluna da direita (script próprio, carregado só aqui). */
   (function loadParticles(){
     if(window.__torcisaoAboutParticles) return;
@@ -97,7 +105,7 @@
     }
     if(!base) return;
     var s = document.createElement('script');
-    s.src = base + 'torcisao-about-particles.js?v=20261208-2';
+    s.src = base + 'torcisao-about-particles.js?v=20261208-3';
     s.defer = true;
     document.body.appendChild(s);
   })();
