@@ -265,6 +265,11 @@ function torcisao_home_inline_css(){
         if (!is_readable($path)) continue;
         $chunk = file_get_contents($path);
         if ($chunk === false || $chunk === '') continue;
+        /* url() relativo resolve a partir do arquivo CSS; inline no <head> ele passaria a
+           apontar para a raiz do site (ex.: /lgcabecalho400.png dava 404 na home). */
+        $chunk_dir = dirname($relative);
+        $chunk_base = trailingslashit(get_template_directory_uri() . ($chunk_dir === '.' ? '' : '/' . $chunk_dir));
+        $chunk = preg_replace('~url\(\s*([\'"]?)(?![\'"]?(?:data:|https?:|/|#))~i', 'url($1' . $chunk_base, $chunk);
         $css .= "\n/* ".$relative." */\n".$chunk."\n";
     }
 
@@ -941,6 +946,18 @@ add_action('init', 'torcisao_restore_theme_images', 1);
 add_action('wp_head', function(){
     echo "<style id=\"torcisao-tap-targets\">@media(max-width:767.98px){.tor-footer-links a{display:flex;align-items:center;min-height:44px}.ts-related-all a{display:inline-flex;align-items:center;min-height:44px}}</style>\n";
 }, 99);
+
+/* SEO mobile (auditoria HubSpot, dez/2026): fonte e áreas de toque que o gerador
+   torcisao-mobile-seo.css não cobre, por perderem em especificidade para regras com !important. */
+add_action('wp_head', function(){
+    echo "<style id=\"torcisao-mobile-a11y-fixes\">@media(max-width:767.98px){"
+        . "html body.home .th-home .th-hero-content .th-eyebrow{font-size:12px!important}"
+        . "html body .tor-footer-v2 .tor-footer-industrial-label,html body .tor-industrial-word small{font-size:12px!important;letter-spacing:normal!important;white-space:nowrap}"
+        . "html body .tor-control-pill button{width:44px!important;height:44px!important}"
+        . "html body .ta-crumbs a,html body nav.breadcrumb-nav a,html body .tor-article-back,html body .tor-article-related-head a,html body .tor-blog-link{display:inline-flex;align-items:center;min-height:32px}"
+        . "html body .th-home .th-hero-dots button{height:24px!important;padding:10px 0!important;box-sizing:border-box!important;background-clip:content-box!important}"
+        . "}</style>\n";
+}, 1000);
 
 /* SEO mobile: fonte mínima de 12px e largura travada na largura da tela.
    Impresso direto no <head> (fora do bundle de performance) para ficar por último.

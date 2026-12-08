@@ -55,7 +55,7 @@ const data={
 };
 let kind=root.dataset.initialKind||'baixa',connector='olhal-simples',zoom=1;
 const image=$('hfImage'),wrap=$('hfImageWrap'),lens=$('hfLens');
-function themeAsset(path){if(path.startsWith('http'))return path;const themeLink=qa('link[href*="torcisao-haste-family.css"]')[0]?.href||'';const baseTheme=themeLink.split('/assets/')[0];return path.startsWith('assets/')?baseTheme+'/'+path:path;}
+function themeAsset(path){if(path.startsWith('http'))return path;const themeLink=qa('link[href*="torcisao-haste-family.css"]')[0]?.href||'';const themeScript=qa('script[src*="torcisao-haste-family.js"]')[0]?.src||'';const baseTheme=(themeLink||themeScript).split('/assets/')[0]||'/wp-content/themes/theme';return path.startsWith('assets/')?baseTheme+'/'+path:path;}
 function facts(items){$('hfFacts').innerHTML=items.map(([a,b])=>`<div class="hf-fact"><small>${a}</small><strong>${b}</strong></div>`).join('')}
 function specs(items){$('hfSpecs').innerHTML=items.map(([a,b])=>`<div class="hf-spec-row"><small>${a}</small><strong>${b}</strong></div>`).join('')}
 function availability(items){$('hfAvailability').innerHTML=`<table class="hf-availability-table"><thead><tr><th>Medida / referência</th><th>Disponibilidade / condição</th></tr></thead><tbody>${items.map(([a,b])=>`<tr><td>${a}</td><td>${b}</td></tr>`).join('')}</tbody></table><p class="hf-confidential-note">Tolerâncias, combinações e condições específicas devem ser confirmadas com a equipe Torcisão.</p>`}

@@ -24,7 +24,7 @@ const exactImages={
   },
   barra:{
     btc:[
-      {label:'Baixo Carbono',url:(window.TorcisaoImg||String)(MEDIA+'barrabtctrefilada.png')},
+      {label:'Baixo Carbono',url:(window.TorcisaoImg||String)(MEDIA+'barratrefiladabtca1.png')},
       {label:'Sem polimento',url:(window.TorcisaoImg||String)(MEDIA+'barratrefiladasempolimento.png')}
     ],
     mtc:[
