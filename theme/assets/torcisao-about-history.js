@@ -97,7 +97,7 @@
     }
     if(!base) return;
     var s = document.createElement('script');
-    s.src = base + 'torcisao-about-particles.js?v=20261208-1';
+    s.src = base + 'torcisao-about-particles.js?v=20261208-2';
     s.defer = true;
     document.body.appendChild(s);
   })();

@@ -374,8 +374,8 @@ body.home .tor-about-art{
 body.home .tor-about-art .tz-particulas{
   position:relative;
   width:100%;
-  max-width:520px;
-  height:340px;
+  max-width:600px;
+  height:420px;
   margin:0 auto;
 }
 body.home .tor-about-art .tz-particulas canvas{
@@ -393,9 +393,9 @@ body.home .tor-about-art .tz-particulas canvas{
   body.home .tor-about-art{padding-right:78px}
 }
 @media(max-width:1050px){
-  body.home .tor-about-art .tz-particulas{height:280px}
+  body.home .tor-about-art .tz-particulas{height:340px}
 }
 @media(max-width:760px){
   body.home .tor-about-copy .tor-mvv-list{grid-template-columns:1fr!important;max-width:none!important}
-  body.home .tor-about-art .tz-particulas{height:240px}
+  body.home .tor-about-art .tz-particulas{height:290px}
 }

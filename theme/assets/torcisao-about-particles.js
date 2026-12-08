@@ -1,9 +1,10 @@
 /* Torcisão — Quem Somos: logo 3D formada por partículas.
- * Entra pela direita quando a seção aparece, dá 3 voltas completas com pausa
- * curta entre elas (sempre parando de frente) e sai pela esquerda em rastros.
- * O canvas cobre a largura da página para os rastros cruzarem o texto, sem
- * receber cliques. Pausa fora da tela e fica parada com "reduzir movimento".
- * Ritmo e cores: constantes ENTRA/ESPERA/GIRO/PARADA/GIROS/SAI/VAZIO e CORES_*.
+ * Quando a seção aparece, as partículas entram pela direita e formam a logo,
+ * que fica girando devagar. Com o mouse sobre a seção, o bloco se inclina e
+ * vira na direção do cursor; quando o mouse sai, volta a girar sozinho.
+ * O canvas cobre a largura da página (para a entrada vir da borda) e não
+ * recebe cliques. Pausa fora da tela e fica parado com "reduzir movimento".
+ * Ajustes: VOLTA (segundos por volta), VIRA_X/VIRA_Y (quanto segue o mouse), CORES_*.
  */
 (function(){
   'use strict';
@@ -15,17 +16,21 @@
   var CORES_ESCURO=['#f2efec','#a9a29b','#F46F34','#b54a1c'];
   function cores(){return document.documentElement.getAttribute('data-bs-theme')==='dark'?CORES_ESCURO:CORES_CLARO;}
   var ESPESSURA=170;  /* espessura do bloco (a logo tem 1000 de altura) */
-  /* ritmo, em segundos */
-  var ENTRA=1.1, ESPERA=0.35, GIRO=1.2, PARADA=0.55, GIROS=3, SAI=0.9, VAZIO=0.6;
+  var ENTRA=1.4;      /* segundos da entrada */
+  var VOLTA=14;       /* segundos por volta quando gira sozinha */
+  var VIRA_X=0.95;    /* quanto vira para os lados seguindo o mouse (radianos) */
+  var VIRA_Y=0.55;    /* quanto inclina para cima/baixo seguindo o mouse */
+  var INCLINA=0.18;   /* inclinação de repouso, mostra um pouco do topo */
   var FOLGA=60;
   document.querySelectorAll('.tz-particulas:not([data-ok])').forEach(function(box){
     box.setAttribute('data-ok','1');
     var cv=box.querySelector('canvas'),cx=cv.getContext('2d');
+    var area=box.closest('section')||box;
     var calmo=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
     var P=[],W=0,H=0,CW=0,CH=0,dpr=1,vis=false,ult=-1,t=0,raf=0,CX=0,CY=0,S=1,K=1,D=ESPESSURA/2;
-    var INI=ENTRA+ESPERA, FIM=INI+GIROS*GIRO+GIROS*PARADA, CICLO=FIM+SAI+VAZIO;
+    var yaw=0.12,pitch=INCLINA,mouse={x:0,y:0,on:false};
     function add(u,v,z,c,nx,ny,nz,a){
-      P.push({mostra:z===-D||Math.random()<0.25,dy:(Math.random()-0.5)*0.6,u:u,v:v,z:z,c:c,nx:nx,ny:ny,nz:nz,x:0,y:0,vx:0,vy:0,a:a,r:0.75+Math.random()*0.5});
+      P.push({mostra:z===-D||Math.random()<0.25,u:u,v:v,z:z,c:c,nx:nx,ny:ny,nz:nz,x:0,y:0,vx:0,vy:0,a:a,r:0.75+Math.random()*0.5,atraso:Math.random()*0.4});
     }
     for(var i=0;i<L.p.length;i+=5){
       var u=L.p[i]-L.w/2,v=L.p[i+1]-L.h/2,c=L.p[i+2],nx=L.p[i+3]/9,ny=L.p[i+4]/9;
@@ -38,31 +43,34 @@
     function medir(){
       var b=box.getBoundingClientRect(),vw=document.documentElement.clientWidth||window.innerWidth;
       W=b.width;H=b.height;dpr=Math.min(window.devicePixelRatio||1,2);
-      /* a tela de desenho cobre a largura toda da página, para os rastros cruzarem o texto */
       cv.style.left=(-b.left)+'px';cv.style.width=vw+'px';
       CW=vw;CH=H+2*FOLGA;
       cv.width=Math.round(CW*dpr);cv.height=Math.round(CH*dpr);cx.setTransform(dpr,0,0,dpr,0,0);
-      S=Math.min(H*0.78/L.h,W*0.8/(L.w+ESPESSURA));K=Math.max(1,Math.min(1.6,S*1000/280));
+      S=Math.min(H*0.84/L.h,W*0.86/(L.w+ESPESSURA));K=Math.max(1,Math.min(1.6,S*1000/280));
       CX=b.left+W/2;CY=FOLGA+H/2;
     }
     function posicionarFora(){
       P.forEach(function(p){
-        p.atraso=Math.random()*0.35;
-        p.saida=(0.5+p.u/L.w)*0.25+Math.random()*0.3;
         p.x=CW+30+Math.random()*CW*0.35;p.y=CY+p.v*S+60+Math.random()*CH*0.6;p.vx=0;p.vy=0;
       });
     }
-    function suave(f){return f<0.5?4*f*f*f:1-Math.pow(-2*f+2,3)/2;}
     function quadro(now){
       raf=0;
-      if(ult>=0)t+=Math.min(now-ult,50)/1000;ult=now;
-      if(!calmo&&t>CICLO){t=0;posicionarFora();}
-      /* meias-voltas com parada entre elas */
-      var tt=Math.max(0,t-INI),seg=GIRO+PARADA,kv=Math.min(Math.floor(tt/seg),GIROS),fv=kv>=GIROS?0:Math.min(1,(tt-kv*seg)/GIRO);
-      var giro=calmo?0.12:0.12-(kv+suave(fv))*2*Math.PI; /* volta completa: sempre para de frente */
-      var saindo=!calmo&&t>FIM,ts=t-FIM;
-      var co=Math.cos(giro),si=Math.sin(giro),incl=0.18,ci=Math.cos(incl),siI=Math.sin(incl),F=2600;
-      var mola=t<INI?0.05:0.3,amort=t<INI?0.82:0.55;
+      var dt=ult>=0?Math.min(now-ult,50)/1000:0;ult=now;t+=dt;
+      if(!calmo){
+        if(mouse.on){
+          /* segue o mouse: escolhe o ângulo equivalente mais próximo para não dar voltas */
+          var alvo=0.12-mouse.x*VIRA_X;
+          alvo+=Math.round((yaw-alvo)/(2*Math.PI))*2*Math.PI;
+          yaw+=(alvo-yaw)*Math.min(1,dt*5);
+          pitch+=((INCLINA+mouse.y*VIRA_Y)-pitch)*Math.min(1,dt*5);
+        }else{
+          yaw-=dt*2*Math.PI/VOLTA;
+          pitch+=(INCLINA-pitch)*Math.min(1,dt*2);
+        }
+      }
+      var co=Math.cos(yaw),si=Math.sin(yaw),ci=Math.cos(pitch),siI=Math.sin(pitch),F=2600;
+      var chegando=t<ENTRA+0.4,mola=chegando?0.05:0.3,amort=chegando?0.82:0.55;
       cx.clearRect(0,0,CW,CH);
       var CORES=cores();
       for(var gi=0;gi<4;gi++){var g=[1,3,0,2][gi];
@@ -74,21 +82,18 @@
           var nz=-p.nx*si+p.nz*co;nz=p.ny*siI+nz*ci;
           var vis1=Math.min(1,Math.max(0,-nz*5+0.3));
           var pers=F/(F+z2),tx=CX+x1*S*pers,ty=CY+y2*S*pers;
-          if(calmo){p.x=tx;p.y=ty;}
-          else if(saindo&&ts>p.saida){p.vx-=1.2+p.r;p.vx*=0.985;p.vy=p.vy*0.9+p.dy-0.12;p.x+=p.vx;p.y+=p.vy;}
+          if(calmo){p.x=tx;p.y=ty;p.vx=0;p.vy=0;}
           else if(t>p.atraso){p.vx+=(tx-p.x)*mola;p.vy+=(ty-p.y)*mola;p.vx*=amort;p.vy*=amort;p.x+=p.vx;p.y+=p.vy;}
           if(p.x<-60||p.x>CW+60)continue;
           var vel=Math.sqrt(p.vx*p.vx+p.vy*p.vy),pr=p.r*K*pers;
-          if(vel>8&&(saindo||t<INI)){
+          if(chegando&&vel>8){
             if(!p.mostra)continue;
             cx.globalAlpha=p.a*0.4;
             var len=Math.min(vel*1.8,55),ix=p.vx/vel,iy=p.vy/vel;
             cx.lineWidth=Math.max(0.8,pr*0.9);cx.beginPath();cx.moveTo(p.x,p.y);cx.lineTo(p.x-ix*len,p.y-iy*len);cx.stroke();
           }else{
             var al=p.a*vis1;if(al<0.03)continue;cx.globalAlpha=al;
-            if(vel>3){var ang=Math.atan2(p.vy,p.vx),l2=pr+Math.min(vel*0.5,5);
-              cx.save();cx.translate(p.x,p.y);cx.rotate(ang);cx.fillRect(-l2,-pr*0.7,l2*2,pr*1.4);cx.restore();}
-            else cx.fillRect(p.x-pr,p.y-pr,pr*2,pr*2);
+            cx.fillRect(p.x-pr,p.y-pr,pr*2,pr*2);
           }
         }
       }
@@ -96,7 +101,18 @@
       if(vis&&!calmo)raf=requestAnimationFrame(quadro);else ult=-1;
     }
     function ligar(){if(!raf)raf=requestAnimationFrame(quadro);}
-    medir();posicionarFora();
+    function mover(e){
+      var r=area.getBoundingClientRect();
+      if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom){mouse.on=false;return;}
+      var b=box.getBoundingClientRect(),bx=b.left+b.width/2,by=b.top+b.height/2;
+      mouse.x=Math.max(-1,Math.min(1,(e.clientX-bx)/Math.max(200,r.width/2)));
+      mouse.y=Math.max(-1,Math.min(1,(e.clientY-by)/Math.max(150,r.height/2)));
+      mouse.on=true;
+    }
+    window.addEventListener('pointermove',mover,{passive:true});
+    document.addEventListener('pointerleave',function(){mouse.on=false;});
+    window.addEventListener('blur',function(){mouse.on=false;});
+    medir();if(!calmo)posicionarFora();
     var redim=function(){var x0=CX,y0=CY;medir();P.forEach(function(p){p.x+=CX-x0;p.y+=CY-y0;});if(vis||calmo)ligar();};
     if('ResizeObserver' in window){new ResizeObserver(redim).observe(box);}
     window.addEventListener('resize',redim);
