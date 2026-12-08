@@ -955,7 +955,9 @@ add_action('wp_head', function(){
         . "html body .tor-footer-v2 .tor-footer-industrial-label,html body .tor-industrial-word small{font-size:12px!important;letter-spacing:normal!important;white-space:nowrap}"
         . "html body .tor-control-pill button{width:44px!important;height:44px!important}"
         . "html body .ta-crumbs a,html body nav.breadcrumb-nav a,html body .tor-article-back,html body .tor-article-related-head a,html body .tor-blog-link{display:inline-flex;align-items:center;min-height:32px}"
-        . "html body .th-home .th-hero-dots button{height:24px!important;padding:10px 0!important;box-sizing:border-box!important;background-clip:content-box!important}"
+        . "html body .th-home .th-hero-dots button{width:28px!important;height:24px!important;padding:10px 0!important;box-sizing:border-box!important;background-clip:content-box!important}"
+        . "html body .th-home .th-hero-dots button.is-active{width:48px!important}"
+        . "html body .tor-year-btn,html body .tor-year-btn > span{font-size:12px!important}"
         . "}</style>\n";
 }, 1000);
 
