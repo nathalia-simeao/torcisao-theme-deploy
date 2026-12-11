@@ -131,6 +131,18 @@ function torcisao_perf_bundle_styles() {
 }
 add_action('wp_print_styles', 'torcisao_perf_bundle_styles', 0);
 
+/* Fonte Montserrat (Google Fonts): fora da home PT ela bloqueava a renderização
+   (~0,9 s no Lighthouse mobile das homes EN/ES e páginas de produto). Passa a carregar
+   como na home PT: preload + troca para stylesheet ao terminar, com display=swap.
+   A home PT já é tratada em functions.php (torcisao_async_pt_home_external_styles). */
+add_filter('style_loader_tag', function ($tag, $handle, $href) {
+    if (is_admin() || $handle !== 'torcisao-fonts') return $tag;
+    if (strpos($tag, 'rel="preload"') !== false || strpos($tag, "rel='preload'") !== false) return $tag;
+    $safe = esc_url($href);
+    return '<link rel="preload" as="style" id="torcisao-fonts-css" href="' . $safe . '" onload="this.onload=null;this.rel=\'stylesheet\'">'
+        . '<noscript><link rel="stylesheet" href="' . $safe . '"></noscript>' . "\n";
+}, 10, 3);
+
 /* Ícones: carregam sem segurar a primeira pintura. */
 add_filter('style_loader_tag', function ($tag, $handle, $href) {
     if (is_admin() || $handle !== 'bootstrap-icons') return $tag;
@@ -144,3 +156,19 @@ add_filter('script_loader_tag', function ($tag, $handle) {
     if ($handle !== 'torcisao-hubspot-attribution' || strpos($tag, ' defer') !== false) return $tag;
     return str_replace('<script ', '<script defer ', $tag);
 }, 20, 2);
+
+/* O snippet WPCode #2054 imprime uma segunda chamada à Montserrat como <link rel="stylesheet">
+   comum, que bloqueia o primeiro desenho em todas as páginas. A fonte variável 400..900 do tema
+   (handle torcisao-fonts) já cobre esses pesos, então essa cópia sai do <head>.
+   (Antes isso só era feito na home durante a Black Friday, em torcisao-black-friday-2026.php.) */
+add_action('template_redirect', function () {
+    if (is_admin() || wp_doing_ajax() || is_feed()) return;
+    ob_start(function ($html) {
+        if (!is_string($html) || strpos($html, '</head>') === false) return $html;
+        $font = '<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&display=swap" rel="stylesheet">';
+        $head_end = strpos($html, '</head>');
+        $head = substr($html, 0, $head_end);
+        if (strpos($head, $font) === false) return $html;
+        return str_replace($font, '', $head) . substr($html, $head_end);
+    });
+}, 2);
