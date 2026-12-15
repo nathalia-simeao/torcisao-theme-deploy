@@ -2,10 +2,10 @@
  * Quando a seção aparece, um fio laranja entra pela esquerda e desenha o
  * contorno da logo (como na assinatura de e-mail). O desenho se preenche,
  * ganha espessura e a bola laranja vira uma esfera de verdade. A peça para
- * numa pose de 3/4 e fica parada: não gira. Com o mouse sobre a seção ela só
- * se inclina um pouco na direção do cursor, e de tempos em tempos um brilho
+ * de frente e fica parada: não gira. Com o mouse em cima da peça ela
+ * vira seguindo o cursor e volta para a frente quando o mouse sai, e de tempos em tempos um brilho
  * passa pela frente da peça. Pausa fora da tela; com "reduzir movimento" a
- * peça já aparece pronta, sem animação.
+ * peça já aparece pronta, sem animação. A animação recomeça a cada 15 s.
  * Ajustes: ESPESSURA, POSE_*, INCLINA_*, CORES_*, tempos em T.
  */
 (function(){
@@ -17,8 +17,10 @@
   var CORPO=[408,2,412,392,431,388,451,385,470,383,490,382,509,382,529,384,548,386,568,389,587,394,606,399,624,406,642,413,660,422,677,431,694,441,710,452,725,464,740,478,754,491,767,506,780,521,792,537,802,553,812,570,805,575,791,559,776,544,759,531,741,520,722,510,702,502,681,496,660,492,638,490,617,490,596,493,575,497,554,503,534,512,515,522,498,534,481,548,466,563,452,579,440,597,430,616,422,636,415,656,411,677,408,698,408,720,410,741,414,762,420,783,428,803,437,822,449,840,462,857,477,873,493,887,511,899,529,910,549,919,569,926,590,930,611,933,633,934,654,933,675,929,696,924,716,916,736,907,754,896,742,923,722,939,701,954,680,967,657,979,633,988,609,996,584,1002,558,1005,533,1007,507,1007,482,1004,457,1000,432,994,408,986,384,975,362,964,340,950,320,935,300,918,283,899,266,880,252,859,239,837,228,814,218,790,211,766,205,741,202,716,200,690,198,440,186,414,8,386];
   var BOLA={x:630,y:712,r:188};
   var ESPESSURA=130;            /* espessura da peça */
-  var POSE_YAW=-0.42,POSE_PITCH=0.16; /* pose final de 3/4 */
-  var INCLINA_X=0.20,INCLINA_Y=0.12;  /* quanto inclina com o mouse */
+  var POSE_YAW=-0.16,POSE_PITCH=0.07; /* pose final: de frente, levemente inclinada para mostrar o volume */
+  var GIRO_Y=0.38,GIRO_P=0.10;  /* meia volta de apresentação enquanto ganha volume, e volta para a frente */
+  var CICLO=15,SAI=0.7;          /* a animação recomeça a cada 15 s (SAI = segundos do esmaecer) */
+  var INCLINA_X=0.95,INCLINA_Y=0.50;  /* quanto a peça vira seguindo o mouse em cima dela */
   var T={fio:0.55,traco:1.7,preenche:0.6,volume:1.2,brilhoCada:8};
   var CORES_CLARO={frente:['#4a4643','#262422','#131211'],lado:[74,70,66],aro:'rgba(255,255,255,.16)',sombra:'rgba(27,26,25,.28)'};
   var CORES_ESCURO={frente:['#f4f1ee','#c9c3bd','#9d958e'],lado:[170,162,154],aro:'rgba(255,255,255,.35)',sombra:'rgba(0,0,0,.45)'};
@@ -67,7 +69,7 @@
     }
 
     /* projeção com perspectiva; z negativo = mais perto de quem olha */
-    var co=1,si=0,ci=1,sp=0,F=2800;
+    var co=1,si=0,ci=1,sp=0,F=2000;
     function rot(a,p){co=Math.cos(a);si=Math.sin(a);ci=Math.cos(p);sp=Math.sin(p);}
     function proj(u,v,z,o){
       var x1=u*co+z*si,z1=-u*si+z*co,y2=v*ci-z1*sp,z2=v*sp+z1*ci,k=F/(F+z2);
@@ -90,9 +92,10 @@
       var vol=easeBack((t-T.fio-T.traco*0.85)/T.volume);   /* espessura e giro até a pose */
       var volS=ease((t-T.fio-T.traco*0.85)/T.volume);
       var D=ESPESSURA*Math.max(0,vol)/2;
-      /* pose: de frente durante o desenho, 3/4 no final, com leve inclinação do mouse */
-      var alvoY=POSE_YAW*vol+(mouse.on&&volS>=1?mouse.x*INCLINA_X:0);
-      var alvoP=POSE_PITCH*vol+(mouse.on&&volS>=1?mouse.y*INCLINA_Y:0);
+      /* pose: de frente; meia volta enquanto ganha volume; segue o mouse em cima da peça */
+      var arco=Math.sin(Math.PI*volS);
+      var alvoY=POSE_YAW+GIRO_Y*arco+(mouse.on&&volS>=1?mouse.x*INCLINA_X:0);
+      var alvoP=POSE_PITCH+GIRO_P*arco+(mouse.on&&volS>=1?mouse.y*INCLINA_Y:0);
       if(volS<1||calmo){yaw=alvoY;pitch=alvoP;}
       else{yaw+=(alvoY-yaw)*Math.min(1,dt*4);pitch+=(alvoP-pitch)*Math.min(1,dt*4);}
       rot(yaw,pitch);
@@ -201,24 +204,29 @@
       raf=0;
       var dt=ult>=0?Math.min(now-ult,50)/1000:0;ult=now;
       if(comecou)t+=dt;
+      /* recomeça a cada CICLO segundos: esmaece e desenha de novo */
+      if(t>=CICLO){t=0;brilho=-1;proxBrilho=0;}
+      cv.style.opacity=t>CICLO-SAI?String(Math.max(0,(CICLO-t)/SAI)):'1';
       var fim=T.fio+T.traco*0.85+T.volume;
       if(brilho>=0){brilho+=dt/1.3;if(brilho>1)brilho=-1;}
-      else if(!calmo&&t>fim+0.3&&t>proxBrilho){brilho=0;proxBrilho=t+T.brilhoCada;}
+      else if(t>fim+0.3&&t>proxBrilho&&t<CICLO-SAI-1.3){brilho=0;proxBrilho=t+T.brilhoCada;}
       desenhar(dt);
       var mexendo=Math.abs(yaw-(POSE_YAW+(mouse.on?mouse.x*INCLINA_X:0)))>0.002||Math.abs(pitch-(POSE_PITCH+(mouse.on?mouse.y*INCLINA_Y:0)))>0.002;
-      var ativo=t<fim+1||brilho>=0||mexendo;
-      if(vis&&!calmo&&ativo)raf=requestAnimationFrame(quadro);
-      else{ult=-1;if(vis&&!calmo&&t>fim)agendarBrilho();}
+      var ativo=t<fim+1||brilho>=0||mexendo||t>CICLO-SAI;
+      if(vis&&ativo)raf=requestAnimationFrame(quadro);
+      else{ult=-1;if(vis)agendar();}
     }
     var tb=0;
-    function agendarBrilho(){clearTimeout(tb);tb=setTimeout(function(){proxBrilho=0;ligar();},Math.max(500,(proxBrilho-t)*1000));}
+    /* parada, a peça não gasta processamento: só acorda para o brilho e para recomeçar */
+    function agendar(){clearTimeout(tb);var prox=Math.min(proxBrilho>t?proxBrilho:CICLO,CICLO-SAI);tb=setTimeout(function(){t=Math.max(t,prox);ligar();},Math.max(200,(prox-t)*1000));}
     function ligar(){if(!raf){ult=-1;raf=requestAnimationFrame(quadro);}}
     function mover(e){
-      var r=area.getBoundingClientRect();
-      if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom){if(mouse.on){mouse.on=false;ligar();}return;}
+      /* só vira com o mouse em cima da peça */
       var b=box.getBoundingClientRect(),bx=b.left+b.width/2,by=b.top+b.height/2;
-      mouse.x=Math.max(-1,Math.min(1,(e.clientX-bx)/Math.max(200,r.width/2)));
-      mouse.y=Math.max(-1,Math.min(1,(e.clientY-by)/Math.max(150,r.height/2)));
+      var mx=(LW/2+ESPESSURA)*S,my=(LH/2+30)*S;
+      if(Math.abs(e.clientX-bx)>mx||Math.abs(e.clientY-by)>my){if(mouse.on){mouse.on=false;ligar();}return;}
+      mouse.x=Math.max(-1,Math.min(1,(e.clientX-bx)/mx));
+      mouse.y=Math.max(-1,Math.min(1,(e.clientY-by)/my));
       mouse.on=true;if(vis&&!calmo)ligar();
     }
     if(!calmo){
@@ -235,7 +243,7 @@
     if('MutationObserver' in window)new MutationObserver(function(){if(calmo)desenhar(0);else ligar();}).observe(document.documentElement,{attributes:true,attributeFilter:['data-bs-theme']});
     if(calmo){desenhar(0);return;}
     if('IntersectionObserver' in window){
-      new IntersectionObserver(function(es){vis=es[0].isIntersecting;if(vis){comecou=true;clearTimeout(tb);ligar();}},{threshold:0.35}).observe(box);
+      new IntersectionObserver(function(es){vis=es[0].isIntersecting;if(vis){comecou=true;clearTimeout(tb);ligar();}else{clearTimeout(tb);}},{threshold:0.35}).observe(box);
     }else{vis=true;comecou=true;ligar();}
   });
 })();
