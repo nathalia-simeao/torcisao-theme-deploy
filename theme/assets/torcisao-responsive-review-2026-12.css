@@ -90,3 +90,17 @@ html body .tor-footer-v2 .tor-pay.tor-pay-logo svg{
   max-height:none!important;
 }
 html body .tor-footer-v2 .tor-pay.tor-pay-logo:hover{border-color:rgba(239,123,48,.95)!important}
+
+/* 5) Tablet e computador (a partir de 761px): o botão de acessibilidade fica
+ *    no canto direito da última faixa do rodapé, exatamente embaixo do botão
+ *    flutuante do WhatsApp, e sumia. Reservamos o espaço do botão flutuante
+ *    nessa faixa. (No celular ele já fica à esquerda.) */
+@media (min-width:761px){
+  html body .tor-footer-v2 .tor-footer-bottom-row{
+    box-sizing:border-box!important;
+    padding-right:88px!important;
+  }
+}
+@media (min-width:761px) and (max-width:991.98px){
+  html body .tor-footer-v2 .tor-footer-ciesp > span:first-child{white-space:nowrap!important}
+}
