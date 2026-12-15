@@ -346,7 +346,7 @@ html[data-bs-theme="dark"] body.home .tor-about-close{border-color:rgba(255,255,
 }
 
 /* Quem Somos v2 (dez/2026): Missão, Visão e Valores lado a lado abaixo do texto
- * e a logo em partículas (torcisao-about-particles.js) na coluna da direita.
+ * e a logo em peça 3D (torcisao-about-logo3d.js) na coluna da direita.
  * Seletores mais específicos que as regras antigas de .tor-mvv-list/.tor-mvv-btn
  * (about-stability, quote-safe-zone), que montavam os botões em coluna. */
 body.home .tor-about-top{align-items:center!important}
