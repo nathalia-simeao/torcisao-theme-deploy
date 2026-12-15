@@ -18,21 +18,42 @@ const TORCISAO_ACO_NEWS_OPTION = 'torcisao_aco_news';
 const TORCISAO_ACO_NEWS_HOOK = 'torcisao_aco_news_refresh';
 const TORCISAO_ACO_NEWS_MAX = 30;
 
+/**
+ * Fontes. As do Bing Notícias vêm primeiro porque o link já leva direto à matéria original.
+ * O Google Notícias só entra se o Bing trouxer poucas notícias: o link dele passa por um
+ * redirecionamento do Google, que é lento.
+ */
 function torcisao_aco_news_feeds() {
-    $gn = function ($q) {
-        return 'https://news.google.com/rss/search?' . http_build_query(['q' => $q, 'hl' => 'pt-BR', 'gl' => 'BR', 'ceid' => 'BR:pt-419']);
-    };
-    // Bing Notícias: reserva, caso o Google recuse a conexão do servidor
     $bing = function ($q) {
         return 'https://www.bing.com/news/search?' . http_build_query(['q' => $q, 'format' => 'rss', 'setlang' => 'pt-BR', 'cc' => 'BR', 'mkt' => 'pt-BR']);
     };
+    $gn = function ($q) {
+        return 'https://news.google.com/rss/search?' . http_build_query(['q' => $q, 'hl' => 'pt-BR', 'gl' => 'BR', 'ceid' => 'BR:pt-419']);
+    };
     return apply_filters('torcisao_aco_news_feeds', [
-        $gn('siderurgia OR siderúrgica OR siderúrgicas when:7d'),
-        $gn('"Aço Brasil" OR "mercado de aço" OR "preço do aço" OR "importação de aço" OR "tarifa do aço" when:7d'),
-        $gn('trefilaria OR "aço trefilado" OR "arame de aço" OR vergalhão OR "fio-máquina" when:30d'),
-        $bing('siderurgia'),
-        $bing('"indústria do aço"'),
+        'direct' => [
+            $bing('siderurgia'),
+            $bing('siderúrgica'),
+            $bing('"indústria do aço"'),
+            $bing('"mercado de aço"'),
+            $bing('"Aço Brasil"'),
+            $bing('vergalhão OR trefilado OR "fio-máquina"'),
+        ],
+        'fallback' => [
+            $gn('siderurgia OR siderúrgica OR siderúrgicas when:7d'),
+            $gn('"Aço Brasil" OR "mercado de aço" OR "preço do aço" when:7d'),
+        ],
     ]);
+}
+
+/** Fonte da notícia no feed (Google: <source>; Bing: <News:Source>, com namespace variável). */
+function torcisao_aco_news_item_source($item) {
+    $tag = $item->get_item_tags('', 'source');
+    if (!empty($tag[0]['data'])) return trim(wp_strip_all_tags($tag[0]['data']));
+    foreach ((array) ($item->data['child'] ?? []) as $tags) {
+        if (!empty($tags['Source'][0]['data'])) return trim(wp_strip_all_tags($tags['Source'][0]['data']));
+    }
+    return '';
 }
 
 /** Palavras que indicam que a matéria é mesmo do setor (filtra resultados soltos do Google). */
@@ -51,19 +72,20 @@ function torcisao_aco_news_refresh() {
     $items = [];
     $seen = [];
     $log = [];
-    foreach (torcisao_aco_news_feeds() as $url) {
+    $groups = torcisao_aco_news_feeds();
+    $urls = isset($groups['direct']) ? (array) $groups['direct'] : (array) $groups;
+    $fallback = isset($groups['fallback']) ? (array) $groups['fallback'] : [];
+    $read = function ($url) use (&$items, &$seen, &$log) {
         $label = (string) wp_parse_url($url, PHP_URL_HOST);
         $feed = fetch_feed($url);
-        if (is_wp_error($feed)) { $log[] = $label . ': ' . $feed->get_error_message(); continue; }
+        if (is_wp_error($feed)) { $log[] = $label . ': ' . $feed->get_error_message(); return; }
         $count = 0;
         foreach ($feed->get_items(0, 40) as $item) {
             $title = html_entity_decode(wp_strip_all_tags((string) $item->get_title()), ENT_QUOTES, 'UTF-8');
             $link = html_entity_decode((string) $item->get_permalink(), ENT_QUOTES, 'UTF-8');
             if ($title === '' || !$link) continue;
 
-            $source = '';
-            $tag = $item->get_item_tags('', 'source');
-            if (!empty($tag[0]['data'])) $source = trim(wp_strip_all_tags($tag[0]['data']));
+            $source = torcisao_aco_news_item_source($item);
             // Bing: o link é um redirecionamento com a matéria original no parâmetro "url"
             if (stripos($link, 'bing.com/news/apiclick') !== false) {
                 parse_str((string) wp_parse_url($link, PHP_URL_QUERY), $qs);
@@ -92,7 +114,10 @@ function torcisao_aco_news_refresh() {
             ];
         }
         $log[] = $label . ': ' . $count . ' notícias';
-    }
+    };
+    foreach ($urls as $url) $read($url);
+    // Bing trouxe pouco: completa com o Google Notícias (link mais lento, mas melhor que página vazia)
+    if (count($items) < 12) foreach ($fallback as $url) $read($url);
     remove_filter('wp_feed_cache_transient_lifetime', $short_cache);
     remove_action('wp_feed_options', $short_timeout);
     update_option(TORCISAO_ACO_NEWS_OPTION . '_log', ['time' => time(), 'lines' => $log], false);
@@ -101,6 +126,7 @@ function torcisao_aco_news_refresh() {
     usort($items, function ($a, $b) { return $b['date'] <=> $a['date']; });
     $items = array_slice($items, 0, TORCISAO_ACO_NEWS_MAX);
     update_option(TORCISAO_ACO_NEWS_OPTION, ['updated' => time(), 'items' => $items], false);
+    update_option('torcisao_aco_news_format', '2', false);
     torcisao_aco_news_clear_page_cache();
     return count($items);
 }
@@ -127,7 +153,9 @@ add_action('init', function () {
  */
 function torcisao_aco_news_maybe_refresh_now() {
     $data = torcisao_aco_news_get();
-    if ($data['updated'] > time() - 30 * HOUR_IN_SECONDS) return false;
+    // Lista salva pela versão anterior (links do Google, lentos): troca já pelos links diretos
+    $old_format = get_option('torcisao_aco_news_format') !== '2';
+    if ($data['updated'] > time() - 30 * HOUR_IN_SECONDS && !$old_format) return false;
     if (get_transient('torcisao_aco_news_lock')) return false;
     set_transient('torcisao_aco_news_lock', 1, 15 * MINUTE_IN_SECONDS);
     return torcisao_aco_news_refresh() > 0;
