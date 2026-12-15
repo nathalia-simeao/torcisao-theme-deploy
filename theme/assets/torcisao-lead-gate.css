@@ -188,3 +188,27 @@
 
 /* Montserrat em todo o modal: o CSS do formulário HubSpot sobrescrevia a fonte dos campos, textos e botão */
 .tor-wa-panel,.tor-wa-panel *:not(.bi):not([class^="bi-"]){font-family:'Montserrat',system-ui,sans-serif!important}
+
+/* ---------- Modo escuro (2026-12) ----------
+ * O cartão de contato tinha fundo claro fixo, mas os textos seguiam as
+ * cores do tema escuro (quase brancas) e ficavam ilegíveis. No modo
+ * escuro o cartão passa a ser escuro, no mesmo tom da calculadora.
+ * O modo claro não muda. */
+html[data-bs-theme="dark"] .tor-lead-gate{
+  background:linear-gradient(180deg,rgba(239,123,48,.12),rgba(239,123,48,0) 70%),#1f1f21;
+  border-color:rgba(239,123,48,.45);
+  color:#f7f7f7;
+}
+html[data-bs-theme="dark"] .tor-lead-gate-head strong{color:#f7f7f7}
+html[data-bs-theme="dark"] .tor-lead-gate-head p,
+html[data-bs-theme="dark"] .tor-lead-gate-consent{color:#c9cdd1}
+html[data-bs-theme="dark"] .tor-lead-gate-fields span{color:#d5d8db}
+html[data-bs-theme="dark"] .tor-lead-gate-fields input{
+  background:#141415;border-color:rgba(255,255,255,.16);color:#f7f7f7;
+}
+html[data-bs-theme="dark"] .tor-lead-gate-fields input::placeholder{color:#8a8f95;opacity:1}
+html[data-bs-theme="dark"] .tor-lead-gate-fields input:focus{border-color:var(--tlg-orange)}
+html[data-bs-theme="dark"] .tor-lead-gate-consent a{color:#ff9a57}
+html[data-bs-theme="dark"] .tor-lead-gate-error{color:#ff8a7a}
+html[data-bs-theme="dark"] .tor-lead-gate-later{color:#c9cdd1}
+html[data-bs-theme="dark"] .tor-lead-thanks{background:rgba(18,183,106,.14);color:#6ce9a6}
