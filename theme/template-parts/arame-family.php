@@ -15,7 +15,7 @@ $af_seo = [
 ];
 $af_seo_now = $af_lang === 'pt' ? $af_seo[$af_initial] : ['', ''];
 ?>
-<link rel="stylesheet" href="<?php echo esc_url($af_assets . '/assets/torcisao-haste-family.css'); ?>?v=20260906">
+<link rel="stylesheet" href="<?php echo esc_url($af_assets . '/assets/torcisao-haste-family.css'); ?>?v=20261215">
 <link rel="stylesheet" href="<?php echo esc_url($af_assets . '/assets/torcisao-haste-aeo-v1.css'); ?>?v=20260921-2">
 <link rel="stylesheet" href="<?php echo esc_url($af_assets . '/assets/torcisao-arame-commercial-v19.css'); ?>?v=20260907-1">
 <main class="hf-page af-page" id="arame-trefilado" data-initial-kind="<?php echo esc_attr($af_initial); ?>">
@@ -54,7 +54,7 @@ $af_seo_now = $af_lang === 'pt' ? $af_seo[$af_initial] : ['', ''];
         <div class="hf-section-head" style="margin-bottom:18px"><span class="hf-section-kicker">Resumo técnico</span><h2 class="hf-section-title" style="font-size:clamp(1.5rem,2.2vw,2.1rem)">Arame trefilado direto da fábrica</h2><p class="hf-section-intro">A Torcisão Trefilados fabrica arame de aço trefilado de baixo, médio e alto teor de carbono, em rolos ou spiders, com venda direta para distribuidores, atacadistas e indústrias de transformação em todo o Brasil. Perfil redondo, acabamento trefilado. Tolerâncias sob consulta.</p></div>
         <div class="hf-spec-grid">
           <div class="hf-availability-card">
-            <div class="hf-availability-head"><strong>Ligas, bitolas e aplicações</strong><small>Faixas de aço SAE e diâmetros disponíveis</small></div>
+            <div class="hf-availability-head"><h3 class="hf-availability-title">Ligas, bitolas e aplicações</h3><small>Faixas de aço SAE e diâmetros disponíveis</small></div>
             <table class="hf-availability-table">
               <thead><tr><th>Liga</th><th>Bitolas e aplicações</th></tr></thead>
               <tbody>
@@ -65,7 +65,7 @@ $af_seo_now = $af_lang === 'pt' ? $af_seo[$af_initial] : ['', ''];
             </table>
           </div>
           <div class="hf-availability-card">
-            <div class="hf-availability-head"><strong>Lote mínimo</strong><small>Compra direta de fábrica</small></div>
+            <div class="hf-availability-head"><h3 class="hf-availability-title">Lote mínimo</h3><small>Compra direta de fábrica</small></div>
             <table class="hf-availability-table">
               <thead><tr><th>Situação</th><th>Lote mínimo</th></tr></thead>
               <tbody>
@@ -78,7 +78,7 @@ $af_seo_now = $af_lang === 'pt' ? $af_seo[$af_initial] : ['', ''];
         </div>
         <div class="hf-spec-grid" style="margin-top:20px">
           <div class="hf-availability-card">
-            <div class="hf-availability-head"><strong>Prazo de entrega</strong><small>Confirmado em cada proposta</small></div>
+            <div class="hf-availability-head"><h3 class="hf-availability-title">Prazo de entrega</h3><small>Confirmado em cada proposta</small></div>
             <table class="hf-availability-table">
               <thead><tr><th>Material</th><th>Prazo</th></tr></thead>
               <tbody>
@@ -89,7 +89,7 @@ $af_seo_now = $af_lang === 'pt' ? $af_seo[$af_initial] : ['', ''];
             </table>
           </div>
           <div class="hf-availability-card">
-            <div class="hf-availability-head"><strong>Rolo ou spider</strong><small>Formas de fornecimento</small></div>
+            <div class="hf-availability-head"><h3 class="hf-availability-title">Rolo ou spider</h3><small>Formas de fornecimento</small></div>
             <table class="hf-availability-table">
               <thead><tr><th>Forma</th><th>Quando costuma ser indicada</th></tr></thead>
               <tbody>
