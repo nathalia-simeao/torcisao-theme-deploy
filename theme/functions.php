@@ -571,6 +571,7 @@ function torcisao_enrich_organization_schema($data, $context){
         'facebook'  => 'https://www.facebook.com/torcisaotrefilados/',
         'instagram' => 'https://www.instagram.com/torcisaotrefilados/',
         'linkedin'  => 'https://www.linkedin.com/company/torcisaotrefilados/',
+        'youtube'   => 'https://www.youtube.com/@Torcis%C3%A3oTrefilados',
     ];
 
     $same_as = isset($data['sameAs']) && is_array($data['sameAs']) ? $data['sameAs'] : [];
@@ -585,6 +586,8 @@ function torcisao_enrich_organization_schema($data, $context){
             $normalized_same_as[] = $official_socials['instagram'];
         } elseif (stripos($url, 'linkedin.com/') !== false) {
             $normalized_same_as[] = $official_socials['linkedin'];
+        } elseif (stripos($url, 'youtube.com/') !== false) {
+            $normalized_same_as[] = $official_socials['youtube'];
         } else {
             $normalized_same_as[] = $url;
         }

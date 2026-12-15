@@ -86,6 +86,7 @@ $t = $footer_copy[$footer_lang] ?? $footer_copy['pt'];
             <a href="https://www.instagram.com/torcisaotrefilados/" target="_blank" rel="noopener" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
             <a href="https://www.linkedin.com/company/torcisaotrefilados/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
             <a href="https://www.facebook.com/torcisaotrefilados/" target="_blank" rel="noopener" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+            <a href="https://www.youtube.com/@Torcis%C3%A3oTrefilados" target="_blank" rel="noopener" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
           </div>
           <div class="tor-footer-hours">
             <strong><i class="bi bi-clock"></i><?php echo esc_html($t['hours']); ?></strong>
