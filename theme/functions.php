@@ -571,7 +571,7 @@ function torcisao_enrich_organization_schema($data, $context){
         'facebook'  => 'https://www.facebook.com/torcisaotrefilados/',
         'instagram' => 'https://www.instagram.com/torcisaotrefilados/',
         'linkedin'  => 'https://www.linkedin.com/company/torcisaotrefilados/',
-        'youtube'   => 'https://www.youtube.com/@Torcis%C3%A3oTrefilados',
+        'youtube'   => 'https://www.youtube.com/@TorcisaoTrefilados',
     ];
 
     $same_as = isset($data['sameAs']) && is_array($data['sameAs']) ? $data['sameAs'] : [];

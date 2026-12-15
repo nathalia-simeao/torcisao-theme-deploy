@@ -94,7 +94,7 @@ html[data-bs-theme="dark"] .tor-it-kicker{background:rgba(239,123,48,.16)}
                 <div class="tor-it-actions">
                     <a class="tor-it-btn" href="<?php echo esc_url($whatsapp); ?>" target="_blank" rel="noopener"><i class="bi bi-whatsapp" aria-hidden="true"></i> Tirar uma dúvida</a>
                     <?php if ($contact_url) : ?><a class="tor-it-btn tor-it-btn--ghost" href="<?php echo esc_url($contact_url); ?>">Falar com a equipe</a><?php endif; ?>
-                    <a class="tor-it-btn tor-it-btn--ghost" href="https://www.youtube.com/@Torcis%C3%A3oTrefilados" target="_blank" rel="noopener"><i class="bi bi-youtube" aria-hidden="true"></i> Nosso canal</a>
+                    <a class="tor-it-btn tor-it-btn--ghost" href="https://www.youtube.com/@TorcisaoTrefilados" target="_blank" rel="noopener"><i class="bi bi-youtube" aria-hidden="true"></i> Nosso canal</a>
                 </div>
             </div>
         </article>
