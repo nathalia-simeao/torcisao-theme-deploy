@@ -31,17 +31,19 @@ function torcisao_aco_news_feeds() {
         return 'https://news.google.com/rss/search?' . http_build_query(['q' => $q, 'hl' => 'pt-BR', 'gl' => 'BR', 'ceid' => 'BR:pt-419']);
     };
     return apply_filters('torcisao_aco_news_feeds', [
+        // Economia e mercado do setor: preços, produção, demanda, investimentos, comércio exterior
         'direct' => [
-            $bing('siderurgia'),
-            $bing('siderúrgica'),
-            $bing('"indústria do aço"'),
+            $bing('"produção de aço" Brasil'),
+            $bing('"preço do aço"'),
             $bing('"mercado de aço"'),
-            $bing('"Aço Brasil"'),
-            $bing('vergalhão OR trefilado OR "fio-máquina"'),
+            $bing('"Aço Brasil" produção OR vendas OR consumo'),
+            $bing('siderurgia investimento OR expansão OR demanda'),
+            $bing('aço importação OR exportação OR tarifa OR antidumping'),
+            $bing('vergalhão OR "fio-máquina" OR trefilado preço OR demanda'),
         ],
         'fallback' => [
-            $gn('siderurgia OR siderúrgica OR siderúrgicas when:7d'),
-            $gn('"Aço Brasil" OR "mercado de aço" OR "preço do aço" when:7d'),
+            $gn('"produção de aço" OR "preço do aço" OR "mercado de aço" when:7d'),
+            $gn('siderurgia investimento OR demanda OR exportação OR tarifa when:7d'),
         ],
     ]);
 }
@@ -56,8 +58,17 @@ function torcisao_aco_news_item_source($item) {
     return '';
 }
 
+/**
+ * Notícias que não ajudam numa negociação: processos, dívidas, crises de empresa, acidentes,
+ * crimes, demissões e papo de Bolsa. Ficam de fora mesmo que sejam do setor.
+ */
+function torcisao_aco_news_is_negative($title) {
+    return (bool) preg_match('/process(o|a|ad)|justi[çc]a|judicial|tribunal|\\bstf\\b|\\bstj\\b|minist[ée]rio p[úu]blico|\\bmpf?\\b|den[úu]ncia|investiga|pol[íi]cia|(?<!\p{L})pres[oa]s?(?!\p{L})|pris[ãa]o|furto|roubo|crime|criminos|fraude|golpe|corrup|propina|esc[âa]ndalo|multa|autua|condena|indeniza|trabalho escravo|an[áa]log[oa] [àa] escravid|ditadura|viola[çc]|direitos humanos|acidente|explos|inc[êe]ndio|(?<!\p{L})mort[eoa]s?(?!\p{L})|(?<!\p{L})morr[eia]|(?<!\p{L})ferid|v[íi]tima|trag[ée]dia|vazamento|polui|desastre|d[íi]vida|endivid|credor|recupera[çc][ãa]o judicial|fal[êe]ncia|calote|inadimpl|reestrutura|preju[íi]zo|demiss|demit|demite|layoff|lay-off|cortes? de (vagas|empregos|funcion)|greve|paralisa|fechamento|fecha (f[áa]brica|unidade|usina)|desativ|crise|rombo|despenc|derrocada|colapso|(?<!\p{L})risco|alerta|amea[çc]a|\\ba[çc][õo]es\\b|(?<!\p{L})bolsa(?!\p{L})|ibovespa|dividend|\\b[a-z]{4}3\\b|\\b[a-z]{4}4\\b|\\b[a-z]{4}5\\b|vale a pena investir|recomenda[çc][ãa]o de compra|pre[çc]o-alvo/iu', $title);
+}
+
 /** Palavras que indicam que a matéria é mesmo do setor (filtra resultados soltos do Google). */
 function torcisao_aco_news_is_relevant($title) {
+    if (torcisao_aco_news_is_negative($title)) return false;
     return (bool) preg_match('/(?<!\p{L})a[çc]os?(?!\p{L})|sider[úu]rg|trefil|vergalh|arame|fio-m[áa]quina|min[ée]rio|metal[úu]rg|usiminas|gerdau|arcelor|\bcsn\b|ternium|aperam|sinobras|simec/iu', $title);
 }
 
@@ -126,7 +137,7 @@ function torcisao_aco_news_refresh() {
     usort($items, function ($a, $b) { return $b['date'] <=> $a['date']; });
     $items = array_slice($items, 0, TORCISAO_ACO_NEWS_MAX);
     update_option(TORCISAO_ACO_NEWS_OPTION, ['updated' => time(), 'items' => $items], false);
-    update_option('torcisao_aco_news_format', '2', false);
+    update_option('torcisao_aco_news_format', '3', false);
     torcisao_aco_news_clear_page_cache();
     return count($items);
 }
@@ -153,8 +164,8 @@ add_action('init', function () {
  */
 function torcisao_aco_news_maybe_refresh_now() {
     $data = torcisao_aco_news_get();
-    // Lista salva pela versão anterior (links do Google, lentos): troca já pelos links diretos
-    $old_format = get_option('torcisao_aco_news_format') !== '2';
+    // Lista salva por uma versão anterior das regras (links lentos ou sem o filtro de notícias negativas): refaz já
+    $old_format = get_option('torcisao_aco_news_format') !== '3';
     if ($data['updated'] > time() - 30 * HOUR_IN_SECONDS && !$old_format) return false;
     if (get_transient('torcisao_aco_news_lock')) return false;
     set_transient('torcisao_aco_news_lock', 1, 15 * MINUTE_IN_SECONDS);
