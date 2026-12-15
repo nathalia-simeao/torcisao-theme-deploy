@@ -904,6 +904,10 @@ if (file_exists($torcisao_bf2026_file)) require_once $torcisao_bf2026_file;
 $torcisao_autoria_file = get_template_directory().'/inc/torcisao-autoria-2026.php';
 if (file_exists($torcisao_autoria_file)) require_once $torcisao_autoria_file;
 
+/* 2026-12 · Instruções técnicas (vídeos de orientação) e Notícias, no menu ao lado do Blog */
+$torcisao_conteudos_file = get_template_directory().'/inc/torcisao-conteudos-2026.php';
+if (file_exists($torcisao_conteudos_file)) require_once $torcisao_conteudos_file;
+
 /* Blog: a consulta principal da página de posts usa os mesmos 6 posts por página
    da listagem do tema (page-blog.php). Com 10 (padrão de Configurações > Leitura),
    /blog/page/2/ dava 404 mesmo com o link "Próxima" aparecendo. */
