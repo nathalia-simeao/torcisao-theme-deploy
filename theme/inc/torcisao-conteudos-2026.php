@@ -140,10 +140,13 @@ add_action('wp_head', function () {
     echo '<script type="application/ld+json">' . wp_json_encode($data, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) . "</script>\n";
 }, 20);
 
-/* Menu "Conteúdos" do cabeçalho (desktop): abre ao passar o mouse e no clique/toque/Enter */
+/* Menu "Conteúdos" do cabeçalho (desktop): abre ao passar o mouse e no clique/toque/Enter.
+   z-index próprio: o hover de .tor-blog (global-polish) usa transform, e sem isso a
+   Calculadora de aço, que vem depois no HTML, ficava por cima do menu aberto. */
 add_action('wp_head', function () {
     echo '<style id="torcisao-content-menu">'
-        . '.tor-content-menu{position:relative;padding:0!important}'
+        . '.tor-content-menu{position:relative;z-index:1060;padding:0!important;transform:none!important}'
+        . '.tor-content-menu:hover .tor-content-trigger{color:var(--th-orange,#ef7b30)}'
         . '.tor-content-trigger{display:flex;align-items:center;gap:6px;padding:10px 2px;border:0;background:transparent;color:inherit;font:inherit;cursor:pointer;white-space:nowrap}'
         . '.tor-content-trigger svg{width:14px;height:14px;transition:transform .2s ease}'
         . '.tor-content-dropdown{position:absolute;top:100%;left:50%;z-index:1040;min-width:280px;margin-top:6px;padding:8px;display:grid;gap:2px;background:var(--th-card,#fff);border:1px solid var(--th-line,rgba(24,25,27,.1));border-radius:18px;box-shadow:0 18px 44px rgba(20,20,20,.14);opacity:0;visibility:hidden;transform:translate(-50%,6px);transition:opacity .18s ease,transform .18s ease,visibility 0s linear .18s}'
