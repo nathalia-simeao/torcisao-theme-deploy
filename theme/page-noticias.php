@@ -80,6 +80,7 @@ html[data-bs-theme="dark"] .tor-news-search input{color:#fff}
 html[data-bs-theme="dark"] .tor-news-hero p,html[data-bs-theme="dark"] .tor-news-meta,html[data-bs-theme="dark"] .tor-news-head small,html[data-bs-theme="dark"] .tor-news-empty{color:#b9bec3}
 html[data-bs-theme="dark"] .tor-news-own-list a{background:rgba(239,123,48,.12);color:#f7f7f7}html[data-bs-theme="dark"] .tor-news-own-list small{color:#d9b49c}
 html[data-bs-theme="dark"] .tor-news-kicker{background:rgba(239,123,48,.16)}
+@media(min-width:1400px){.tor-news-container{width:min(1560px,calc(100% - 96px))}.tor-news-grid,.tor-news-own-list{grid-template-columns:repeat(4,minmax(0,1fr))}.tor-news-hero .tor-news-container{width:min(1180px,calc(100% - 48px))}}
 @media(max-width:1000px){.tor-news-grid,.tor-news-own-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){.tor-news-page{padding-top:28px}.tor-news-container{width:min(100% - 28px,1180px)}.tor-news-grid,.tor-news-own-list{grid-template-columns:1fr}.tor-news-card{min-height:0}.tor-news-meta{margin-top:6px}.tor-news-card--lead{grid-column:auto}.tor-news-card--lead h3{font-size:1.25rem}.tor-news-search button{padding:13px 18px}.tor-news-body{padding-top:32px}}
 @media(prefers-reduced-motion:reduce){.tor-news-card{transition:none}}
