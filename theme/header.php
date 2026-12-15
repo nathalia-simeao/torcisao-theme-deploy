@@ -21,7 +21,23 @@
     </nav>
 
     <div class="tor-actions">
+      <?php
+      /* Conteúdos: Blog, Notícias e Instruções técnicas (as duas últimas só em português, quando a página existe) */
+      $tor_req_lang = function_exists('torcisao_request_language') ? torcisao_request_language() : 'pt';
+      $tor_news_url = ($tor_req_lang === 'pt' && function_exists('torcisao_conteudos_url')) ? torcisao_conteudos_url('noticias') : '';
+      $tor_howto_url = ($tor_req_lang === 'pt' && function_exists('torcisao_conteudos_url')) ? torcisao_conteudos_url('instrucoes') : '';
+      if ($tor_news_url || $tor_howto_url) : ?>
+      <div class="tor-blog tor-content-menu" data-content-menu>
+        <button type="button" class="tor-content-trigger" aria-expanded="false" aria-controls="torContentMenu">Conteúdos<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="tor-content-dropdown" id="torContentMenu">
+          <a href="<?php echo esc_url(home_url('/blog/')); ?>"><strong>Blog</strong><small>Artigos técnicos sobre aço e aplicações</small></a>
+          <?php if ($tor_news_url) : ?><a href="<?php echo esc_url($tor_news_url); ?>"><strong>Notícias</strong><small>Novidades da Torcisão</small></a><?php endif; ?>
+          <?php if ($tor_howto_url) : ?><a href="<?php echo esc_url($tor_howto_url); ?>"><strong>Instruções técnicas</strong><small>Vídeos de orientação sobre o material</small></a><?php endif; ?>
+        </div>
+      </div>
+      <?php else : ?>
       <a class="tor-blog" href="<?php echo esc_url(home_url('/blog/')); ?>">Blog</a>
+      <?php endif; ?>
       <?php
       /* Contato: em EN/ES só aparece quando a página traduzida existe */
       $tor_contact_lang = function_exists('torcisao_request_language') ? torcisao_request_language() : 'pt';
@@ -77,6 +93,20 @@
       <span>Blog</span>
       <span class="tor-mobile-link-arrow" aria-hidden="true">→</span>
     </a>
+    <?php if (!empty($tor_news_url)) : ?>
+    <a href="<?php echo esc_url($tor_news_url); ?>">
+      <span class="tor-mobile-link-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 6.5A1.5 1.5 0 0 1 5.5 5h10A1.5 1.5 0 0 1 17 6.5V18a1.5 1.5 0 0 0 1.5 1.5H6A2 2 0 0 1 4 17.5v-11Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M17 9h2.5a.5.5 0 0 1 .5.5V18a1.5 1.5 0 0 1-3 0M7.5 8.5h6v3.5h-6zM7.5 15h6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <span>Notícias</span>
+      <span class="tor-mobile-link-arrow" aria-hidden="true">→</span>
+    </a>
+    <?php endif; ?>
+    <?php if (!empty($tor_howto_url)) : ?>
+    <a href="<?php echo esc_url($tor_howto_url); ?>">
+      <span class="tor-mobile-link-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="14" rx="3" stroke="currentColor" stroke-width="1.7"/><path d="M10.5 9.5v5l4-2.5z" fill="currentColor"/></svg></span>
+      <span>Instruções técnicas</span>
+      <span class="tor-mobile-link-arrow" aria-hidden="true">→</span>
+    </a>
+    <?php endif; ?>
     <?php if (!empty($tor_contact_url)) : ?>
     <a href="<?php echo esc_url($tor_contact_url); ?>">
       <span class="tor-mobile-link-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4.5 5.5h15a1.5 1.5 0 0 1 1.5 1.5v8.5a1.5 1.5 0 0 1-1.5 1.5H10l-4.5 3.5V17h-1A1.5 1.5 0 0 1 3 15.5V7a1.5 1.5 0 0 1 1.5-1.5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M7.5 10h9M7.5 13.2h5.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span>

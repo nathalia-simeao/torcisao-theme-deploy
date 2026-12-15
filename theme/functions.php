@@ -571,6 +571,7 @@ function torcisao_enrich_organization_schema($data, $context){
         'facebook'  => 'https://www.facebook.com/torcisaotrefilados/',
         'instagram' => 'https://www.instagram.com/torcisaotrefilados/',
         'linkedin'  => 'https://www.linkedin.com/company/torcisaotrefilados/',
+        'youtube'   => 'https://www.youtube.com/@TorcisaoTrefilados',
     ];
 
     $same_as = isset($data['sameAs']) && is_array($data['sameAs']) ? $data['sameAs'] : [];
@@ -585,6 +586,8 @@ function torcisao_enrich_organization_schema($data, $context){
             $normalized_same_as[] = $official_socials['instagram'];
         } elseif (stripos($url, 'linkedin.com/') !== false) {
             $normalized_same_as[] = $official_socials['linkedin'];
+        } elseif (stripos($url, 'youtube.com/') !== false) {
+            $normalized_same_as[] = $official_socials['youtube'];
         } else {
             $normalized_same_as[] = $url;
         }
@@ -903,6 +906,10 @@ if (file_exists($torcisao_bf2026_file)) require_once $torcisao_bf2026_file;
 /* 2026-12 · Blog: quadro de autoria vira uma linha "Publicado e revisado por …" (sem bio) */
 $torcisao_autoria_file = get_template_directory().'/inc/torcisao-autoria-2026.php';
 if (file_exists($torcisao_autoria_file)) require_once $torcisao_autoria_file;
+
+/* 2026-12 · Instruções técnicas (vídeos de orientação) e Notícias, no menu ao lado do Blog */
+$torcisao_conteudos_file = get_template_directory().'/inc/torcisao-conteudos-2026.php';
+if (file_exists($torcisao_conteudos_file)) require_once $torcisao_conteudos_file;
 
 /* Blog: a consulta principal da página de posts usa os mesmos 6 posts por página
    da listagem do tema (page-blog.php). Com 10 (padrão de Configurações > Leitura),

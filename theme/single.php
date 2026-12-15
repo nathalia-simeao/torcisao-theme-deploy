@@ -22,7 +22,7 @@ $copy = [
 ];
 $t = $copy[$lang] ?? $copy['pt'];
 $blog_urls = [
-    'pt' => $blog_url,
+    'pt' => function_exists('torcisao_page_url') ? torcisao_page_url('blog', 'pt') : home_url('/blog/'),
     'en' => home_url('/en/torcisao-trefilados-blog/'),
     'es' => home_url('/es/blog-de-torcisao-trefilados/'),
 ];
@@ -58,6 +58,11 @@ while (have_posts()) : the_post();
     $share_url = rawurlencode($permalink);
     $share_title = rawurlencode($title);
     $whatsapp = 'https://wa.me/551123349989?text=' . rawurlencode(sprintf($t['wa'], $title));
+    /* Notícia (categoria "Notícias"): "Voltar" e "Ver todos" levam para /noticias/ */
+    if ($lang === 'pt' && function_exists('torcisao_is_noticia') && torcisao_is_noticia($post_id) && torcisao_conteudos_url('noticias')) {
+        $blog_url = torcisao_conteudos_url('noticias');
+        $t['back'] = 'Voltar para as notícias';
+    }
 ?>
 <main class="tor-article tor-article--gutenberg" id="conteudo">
     <header class="tor-article-head">
