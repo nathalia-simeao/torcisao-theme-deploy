@@ -44,10 +44,10 @@ function torcisao_app_products() {
             'summary' => 'Barra trefilada em aço ressulfurado 11SMn37, indicada principalmente quando usinabilidade, precisão dimensional e acabamento são critérios importantes.',
             'specs' => ['Aço 11SMn37', 'Bitola 4,76 a 15,88 mm', 'Perfil redondo', 'Tolerância sob consulta']],
         /* Hastes de aterramento: mesmos dados publicados em /haste-de-aterramento/ */
-        'haste_baixa' => ['name' => 'Haste de Aterramento - Baixa Camada', 'short' => 'Baixa Camada · até 20 µm', 'line' => 'haste', 'kind' => 'baixa', 'img' => get_template_directory_uri() . '/assets/hastebaixa.webp',
+        'haste_baixa' => ['name' => 'Haste de Aterramento - Baixa Camada', 'short' => 'Baixa Camada · até 20 µm', 'line' => 'haste', 'kind' => 'baixa', 'img' => get_template_directory_uri() . '/assets/produtos/haste-baixa-camada.webp',
             'summary' => 'Haste de aterramento de aço cobreado com camada de cobre de até 20 µm.',
             'specs' => ['Camada de cobre de até 20 µm', 'Diâmetros de 9,00 a 15,40 mm', 'Comprimentos de 1,00 a 3,00 m', 'Lote mínimo de 100 peças']],
-        'haste_alta' => ['name' => 'Haste de Aterramento - Alta Camada', 'short' => 'Alta Camada · 254 µm', 'line' => 'haste', 'kind' => 'alta', 'img' => get_template_directory_uri() . '/assets/hastealta.png',
+        'haste_alta' => ['name' => 'Haste de Aterramento - Alta Camada', 'short' => 'Alta Camada · 254 µm', 'line' => 'haste', 'kind' => 'alta', 'img' => get_template_directory_uri() . '/assets/produtos/haste-alta-camada.webp',
             'summary' => 'Haste de aterramento de aço cobreado com camada de cobre de 254 µm.',
             'specs' => ['Camada de cobre de 254 µm', 'Bitolas de 1/2”, 5/8” e 3/4”', 'Comprimentos de 2,40 m e 3,00 m', 'Lote mínimo de 30 peças']],
     ];

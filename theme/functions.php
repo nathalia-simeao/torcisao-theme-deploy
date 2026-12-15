@@ -344,13 +344,14 @@ function torcisao_preload_barra_lcp_image(){
     if (!is_page(1622)) return;
     $requested = isset($_GET['tipo']) ? sanitize_key(wp_unslash($_GET['tipo'])) : 'btc';
     $map = [
-        'btc' => 'assets/barra1.webp',
-        'mtc' => 'assets/barra2.webp',
-        'atc' => 'assets/barra3.jpg',
-        'ressulfurado' => 'assets/barra4.jpg',
+        /* mesmas fotos recortadas (fundo transparente) que o template mostra no carregamento */
+        'btc' => 'barratrefiladabtca1.png',
+        'mtc' => 'barratrefiladamtca1.png',
+        'atc' => 'barratrefiladaatca1.png',
+        'ressulfurado' => 'barratrefiladaressulfuradoa1.png',
     ];
     $kind = isset($map[$requested]) ? $requested : 'btc';
-    $href = get_template_directory_uri().'/'.$map[$kind];
+    $href = 'https://torcisao.com.br/wp-content/uploads/2026/09/'.$map[$kind];
     echo '<link rel="preload" as="image" href="'.esc_url($href).'" fetchpriority="high">'."\n";
 }
 add_action('wp_head','torcisao_preload_barra_lcp_image',2);
@@ -652,7 +653,7 @@ function torcisao_output_product_schema(){
             'name' => 'Haste de Aterramento',
             'description' => 'Fabricante de hastes de aterramento de baixa e alta camada, com opções de 20 e 254 mícrons, medidas, conectores e suporte técnico para cotação.',
             'category' => 'Hastes de aterramento',
-            'image' => [get_template_directory_uri().'/assets/hastebaixa.webp',get_template_directory_uri().'/assets/hastealta.png'],
+            'image' => ['https://torcisao.com.br/wp-content/uploads/2026/09/baixacamada.png','https://torcisao.com.br/wp-content/uploads/2026/09/altacamada.png'],
             'variesBy' => ['espessura da camada de cobre'],
             'additionalProperty' => [
                 ['@type'=>'PropertyValue','name'=>'Camadas disponíveis','value'=>'Baixa camada de até 20 µm e alta camada de 254 µm'],
@@ -667,7 +668,7 @@ function torcisao_output_product_schema(){
             'name' => 'Grounding Rod',
             'description' => 'Explore Torcisão grounding rods with low and high copper coating options, technical specifications and support for your project.',
             'category' => 'Grounding rods',
-            'image' => [get_template_directory_uri().'/assets/hastebaixa.webp',get_template_directory_uri().'/assets/hastealta.png'],
+            'image' => ['https://torcisao.com.br/wp-content/uploads/2026/09/baixacamada.png','https://torcisao.com.br/wp-content/uploads/2026/09/altacamada.png'],
             'variesBy' => ['copper coating thickness'],
             'additionalProperty' => [
                 ['@type'=>'PropertyValue','name'=>'Available coatings','value'=>'Low coating up to 20 µm and high coating of 254 µm'],
@@ -682,7 +683,7 @@ function torcisao_output_product_schema(){
             'name' => 'Varilla de Puesta a Tierra',
             'description' => 'Fabricante de varillas de puesta a tierra de baja y alta capa, con opciones de 20 y 254 micras, medidas, conectores y soporte técnico para cotización.',
             'category' => 'Varillas de puesta a tierra',
-            'image' => [get_template_directory_uri().'/assets/hastebaixa.webp',get_template_directory_uri().'/assets/hastealta.png'],
+            'image' => ['https://torcisao.com.br/wp-content/uploads/2026/09/baixacamada.png','https://torcisao.com.br/wp-content/uploads/2026/09/altacamada.png'],
             'variesBy' => ['espesor de la capa de cobre'],
             'additionalProperty' => [
                 ['@type'=>'PropertyValue','name'=>'Capas disponibles','value'=>'Baja capa de hasta 20 µm y alta capa de 254 µm'],
@@ -699,7 +700,7 @@ function torcisao_output_product_schema(){
             'name' => 'Barra Trefilada de Aço',
             'description' => 'Conheça barras trefiladas BTC, MTC, ATC e aço ressulfurado 11SMn37 da Torcisão, com precisão dimensional, acabamento e suporte técnico para cotação.',
             'category' => 'Barras trefiladas de aço',
-            'image' => [get_template_directory_uri().'/assets/barra1.webp',get_template_directory_uri().'/assets/barra2.webp',get_template_directory_uri().'/assets/barra3.jpg',get_template_directory_uri().'/assets/barra4.jpg'],
+            'image' => ['https://torcisao.com.br/wp-content/uploads/2026/09/barratrefiladabtca1.png','https://torcisao.com.br/wp-content/uploads/2026/09/barratrefiladamtca1.png','https://torcisao.com.br/wp-content/uploads/2026/09/barratrefiladaatca1.png','https://torcisao.com.br/wp-content/uploads/2026/09/barratrefiladaressulfuradoa1.png'],
             'variesBy' => ['https://schema.org/material'],
             'additionalProperty' => [
                 ['@type'=>'PropertyValue','name'=>'Classes disponíveis','value'=>'BTC, MTC, ATC e aço ressulfurado 11SMn37'],
@@ -716,7 +717,7 @@ function torcisao_output_product_schema(){
             'name' => 'Drawn Steel Bar',
             'description' => 'Explore Torcisão drawn bar solutions in low, medium and high carbon and resulfurized steel for demanding industrial applications.',
             'category' => 'Drawn steel bars',
-            'image' => [get_template_directory_uri().'/assets/barra1.webp',get_template_directory_uri().'/assets/barra2.webp',get_template_directory_uri().'/assets/barra3.jpg',get_template_directory_uri().'/assets/barra4.jpg'],
+            'image' => ['https://torcisao.com.br/wp-content/uploads/2026/09/barratrefiladabtca1.png','https://torcisao.com.br/wp-content/uploads/2026/09/barratrefiladamtca1.png','https://torcisao.com.br/wp-content/uploads/2026/09/barratrefiladaatca1.png','https://torcisao.com.br/wp-content/uploads/2026/09/barratrefiladaressulfuradoa1.png'],
             'variesBy' => ['https://schema.org/material'],
             'additionalProperty' => [
                 ['@type'=>'PropertyValue','name'=>'Available classes','value'=>'BTC, MTC, ATC and 11SMn37 resulfurized steel'],
@@ -733,7 +734,7 @@ function torcisao_output_product_schema(){
             'name' => 'Barra de Acero Trefilada',
             'description' => 'Conozca barras trefiladas BTC, MTC, ATC y acero resulfurado 11SMn37 de Torcisão, con precisión dimensional, acabado y soporte técnico para cotización.',
             'category' => 'Barras de acero trefiladas',
-            'image' => [get_template_directory_uri().'/assets/barra1.webp',get_template_directory_uri().'/assets/barra2.webp',get_template_directory_uri().'/assets/barra3.jpg',get_template_directory_uri().'/assets/barra4.jpg'],
+            'image' => ['https://torcisao.com.br/wp-content/uploads/2026/09/barratrefiladabtca1.png','https://torcisao.com.br/wp-content/uploads/2026/09/barratrefiladamtca1.png','https://torcisao.com.br/wp-content/uploads/2026/09/barratrefiladaatca1.png','https://torcisao.com.br/wp-content/uploads/2026/09/barratrefiladaressulfuradoa1.png'],
             'variesBy' => ['https://schema.org/material'],
             'additionalProperty' => [
                 ['@type'=>'PropertyValue','name'=>'Clases disponibles','value'=>'BTC, MTC, ATC y acero resulfurado 11SMn37'],

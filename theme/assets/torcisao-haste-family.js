@@ -23,7 +23,7 @@ const data={
    kicker:'Haste de aterramento',
    title:'Baixa Camada · 20 µm',
    lead:'Núcleo sólido de aço-carbono SAE 1010/1020 com revestimento de cobre de 20 µm. Consulte as combinações disponíveis de diâmetro e comprimento para a sua especificação.',
-   image:'assets/hastebaixa.webp',
+   image:(window.TorcisaoImg||String)('https://torcisao.com.br/wp-content/uploads/2026/09/baixacamada.png'),
    facts:[['Camada','20 µm'],['Material','SAE 1010/1020'],['Perfil','Redondo'],['Acabamento','Trefilado / cobre']],
    specs:[['Revestimento','Cobre · 20 µm'],['Núcleo','Aço-carbono SAE 1010/1020'],['Perfil','Redondo'],['Acabamento','Trefilado / cobre']],
    availability:[
@@ -40,7 +40,7 @@ const data={
    kicker:'Haste de aterramento',
    title:'Alta Camada · 254 µm',
    lead:'Núcleo de aço-carbono SAE 1010/1020 com revestimento eletrolítico de cobre, pureza ≥ 99,9% e camada de 254 µm, conforme ABNT NBR 13571.',
-   image:'assets/hastealta.png',
+   image:(window.TorcisaoImg||String)('https://torcisao.com.br/wp-content/uploads/2026/09/altacamada.png'),
    facts:[['Camada','254 µm'],['Material','SAE 1010/1020'],['Cobre','Pureza ≥ 99,9%'],['Norma','ABNT NBR 13571']],
    specs:[['Revestimento','Cobre eletrolítico · 254 µm'],['Pureza do cobre','≥ 99,9%'],['Núcleo','Aço-carbono SAE 1010/1020'],['Norma','ABNT NBR 13571'],['Tolerância','Sob consulta'],['Perfil','Redondo'],['Acabamento','Trefilado / cobre']],
    availability:[
