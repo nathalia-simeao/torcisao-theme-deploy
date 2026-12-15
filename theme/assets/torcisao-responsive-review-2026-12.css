@@ -68,3 +68,25 @@
     transform:translateX(-50%)!important;
   }
 }
+
+/* 4) Formas de pagamento do rodapé: logos em SVG (Visa, Mastercard, Elo,
+ *    Boleto, Pix, BNDES), todos na mesma caixa de 48x24 dentro do cartão
+ *    branco, centralizados. Valem nos modos claro e escuro. */
+html body .tor-footer-v2 .tor-pay.tor-pay-logo{
+  display:grid!important;
+  place-items:center!important;
+  padding:0!important;
+  background:#fff!important;
+  border:1px solid rgba(20,20,20,.08)!important;
+  color:#1d1d1f!important;
+  font-size:0!important;
+  line-height:0!important;
+}
+html body .tor-footer-v2 .tor-pay.tor-pay-logo svg{
+  display:block!important;
+  width:48px!important;
+  height:24px!important;
+  max-width:none!important;
+  max-height:none!important;
+}
+html body .tor-footer-v2 .tor-pay.tor-pay-logo:hover{border-color:rgba(239,123,48,.95)!important}
