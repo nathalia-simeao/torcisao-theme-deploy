@@ -157,7 +157,7 @@ function torcisao_theme_assets(){
     wp_enqueue_script('torcisao-phase8',$uri.'/assets/torcisao-phase8.js',['torcisao-header'], $ver, true);
     if ($is_home) {
         if ($is_home_pt) {
-            wp_enqueue_script('torcisao-home-lazy-runtime',$uri.'/assets/torcisao-home-lazy-runtime.js',['torcisao-phase8'],'20261215-1',true);
+            wp_enqueue_script('torcisao-home-lazy-runtime',$uri.'/assets/torcisao-home-lazy-runtime.js',['torcisao-phase8'],'20261215-2',true);
         } else {
             wp_enqueue_script('torcisao-products-explorer',$uri.'/assets/torcisao-products-explorer.js',['torcisao-phase8'], $ver, true);
             wp_enqueue_script('torcisao-explorer-image-calibration',$uri.'/assets/torcisao-explorer-image-calibration.js',['torcisao-products-explorer'], $ver, true);
