@@ -919,6 +919,10 @@ if (file_exists($torcisao_noticias_aco_file)) require_once $torcisao_noticias_ac
 $torcisao_favicon_file = get_template_directory().'/inc/torcisao-favicon.php';
 if (file_exists($torcisao_favicon_file)) require_once $torcisao_favicon_file;
 
+/* 2026-12 · Mapa do rodapé sob demanda (carrega quando aparece na tela) */
+$torcisao_footer_map_file = get_template_directory().'/inc/torcisao-footer-map.php';
+if (file_exists($torcisao_footer_map_file)) require_once $torcisao_footer_map_file;
+
 /* Blog: a consulta principal da página de posts usa os mesmos 6 posts por página
    da listagem do tema (page-blog.php). Com 10 (padrão de Configurações > Leitura),
    /blog/page/2/ dava 404 mesmo com o link "Próxima" aparecendo. */
