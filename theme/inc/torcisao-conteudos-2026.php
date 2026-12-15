@@ -6,9 +6,9 @@
  *  - Instruções técnicas (/instrucoes-tecnicas/): vídeos de orientação sobre o material.
  *    Os vídeos ficam em torcisao_instrucoes_videos(); para incluir outro, acrescente uma
  *    linha com o ID do YouTube. O texto digitado no editor da página aparece abaixo dos vídeos.
- *  - Notícias (/noticias/): mesma listagem do blog (page-blog.php), só com os posts da
- *    categoria "Notícias". Para publicar uma notícia, crie um post normal e marque a
- *    categoria "Notícias". Esses posts saem da listagem do Blog.
+ *  - Notícias (/noticias/): notícias da indústria do aço, atualizadas sozinhas todo dia
+ *    (inc/torcisao-noticias-aco.php). Posts do site com a categoria "Notícias" aparecem
+ *    antes, em "Da Torcisão", e saem da listagem do Blog.
  *
  * As páginas e a categoria são criadas uma vez, na primeira visita de um administrador ao
  * painel depois do deploy. Se uma delas for apagada de propósito, não é recriada.
@@ -30,8 +30,8 @@ function torcisao_conteudos_pages() {
             'title' => 'Notícias',
             'slug' => 'noticias',
             'template' => 'page-noticias.php',
-            'seo_title' => 'Notícias | Torcisão Trefilados',
-            'seo_desc' => 'Novidades da Torcisão Trefilados: feiras, lançamentos, certificações e acontecimentos da fábrica.',
+            'seo_title' => 'Notícias do Aço | Siderurgia e mercado de aço | Torcisão Trefilados',
+            'seo_desc' => 'Notícias da siderurgia e da indústria do aço no Brasil, atualizadas todos os dias pela Torcisão Trefilados.',
         ],
     ];
 }

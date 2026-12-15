@@ -31,7 +31,7 @@
         <button type="button" class="tor-content-trigger" aria-expanded="false" aria-controls="torContentMenu">Conteúdos<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         <div class="tor-content-dropdown" id="torContentMenu">
           <a href="<?php echo esc_url(home_url('/blog/')); ?>"><strong>Blog</strong><small>Artigos técnicos sobre aço e aplicações</small></a>
-          <?php if ($tor_news_url) : ?><a href="<?php echo esc_url($tor_news_url); ?>"><strong>Notícias</strong><small>Novidades da Torcisão</small></a><?php endif; ?>
+          <?php if ($tor_news_url) : ?><a href="<?php echo esc_url($tor_news_url); ?>"><strong>Notícias</strong><small>Notícias da indústria do aço, todo dia</small></a><?php endif; ?>
           <?php if ($tor_howto_url) : ?><a href="<?php echo esc_url($tor_howto_url); ?>"><strong>Instruções técnicas</strong><small>Vídeos de orientação sobre o material</small></a><?php endif; ?>
         </div>
       </div>
