@@ -53,7 +53,7 @@
     cv.style.position='absolute';cv.style.top='-60px';cv.style.display='block';cv.style.pointerEvents='none';cv.style.zIndex='5';cv.style.maxWidth='none';
     var area=box.closest('section')||box;
     var calmo=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var FOLGA=60,W=0,H=0,CW=0,CH=0,CX=0,CY=0,S=1,dpr=1;
+    var FOLGA=60,W=0,H=0,CW=0,CH=0,CX=0,CY=0,BL=0,S=1,dpr=1,dorme=-1;
     var vis=false,raf=0,ult=-1,t=calmo?99:0,comecou=calmo;
     var yaw=POSE_YAW,pitch=POSE_PITCH,mouse={x:0,y:0,on:false},brilho=-1,proxBrilho=0;
 
@@ -65,7 +65,7 @@
       cv.style.left=(-b.left)+'px';cv.style.width=CW+'px';cv.style.height=CH+'px';
       cv.width=Math.round(CW*dpr);cv.height=Math.round(CH*dpr);cx.setTransform(dpr,0,0,dpr,0,0);
       S=Math.min(H*0.80/LH,W*0.80/(LW+ESPESSURA));
-      CX=b.left+W/2;CY=FOLGA+H/2-6;
+      CX=b.left+W/2;CY=FOLGA+H/2-6;BL=b.left;
     }
 
     /* projeção com perspectiva; z negativo = mais perto de quem olha */
@@ -176,11 +176,12 @@
         cx.lineWidth=2.2;cx.globalAlpha=some;
         var cab=null;
         /* entrada: da borda esquerda até a ponta da bandeira */
-        var ini=FR[N-1],fe=easeIO(t/T.fio);
+        /* o fio nasce na borda esquerda da coluna da logo, para não passar por cima do texto */
+        var ini=FR[N-1],fe=easeIO(t/T.fio),x0=Math.min(BL,ini.x-40);
         if(t<T.fio+0.35){
           var cauda=Math.max(0,(t-T.fio)/0.35);
-          cx.beginPath();cx.moveTo(-10+(ini.x+10)*cauda,ini.y);cx.lineTo(-10+(ini.x+10)*fe,ini.y);cx.stroke();
-          if(t<T.fio)cab={x:-10+(ini.x+10)*fe,y:ini.y};
+          cx.beginPath();cx.moveTo(x0+(ini.x-x0)*cauda,ini.y);cx.lineTo(x0+(ini.x-x0)*fe,ini.y);cx.stroke();
+          if(t<T.fio)cab={x:x0+(ini.x-x0)*fe,y:ini.y};
         }
         if(tf>0){
           var s=easeIO(tt)*PERIM;
@@ -214,12 +215,13 @@
       var mexendo=Math.abs(yaw-(POSE_YAW+(mouse.on?mouse.x*INCLINA_X:0)))>0.002||Math.abs(pitch-(POSE_PITCH+(mouse.on?mouse.y*INCLINA_Y:0)))>0.002;
       var ativo=t<fim+1||brilho>=0||mexendo||t>CICLO-SAI;
       if(vis&&ativo)raf=requestAnimationFrame(quadro);
-      else{ult=-1;if(vis)agendar();}
+      else{ult=-1;if(vis){dorme=performance.now();agendar();}}
     }
     var tb=0;
     /* parada, a peça não gasta processamento: só acorda para o brilho e para recomeçar */
-    function agendar(){clearTimeout(tb);var prox=Math.min(proxBrilho>t?proxBrilho:CICLO,CICLO-SAI);tb=setTimeout(function(){t=Math.max(t,prox);ligar();},Math.max(200,(prox-t)*1000));}
-    function ligar(){if(!raf){ult=-1;raf=requestAnimationFrame(quadro);}}
+    function agendar(){clearTimeout(tb);var prox=Math.min(proxBrilho>t?proxBrilho:CICLO,CICLO-SAI);tb=setTimeout(function(){ligar();},Math.max(200,(prox-t)*1000));}
+    /* o tempo parado também conta, para o ciclo de 15 s ficar certo mesmo com o mouse */
+    function ligar(){if(!raf){if(dorme>=0){t+=(performance.now()-dorme)/1000;dorme=-1;}ult=-1;raf=requestAnimationFrame(quadro);}}
     function mover(e){
       /* só vira com o mouse em cima da peça */
       var b=box.getBoundingClientRect(),bx=b.left+b.width/2,by=b.top+b.height/2;
@@ -243,7 +245,7 @@
     if('MutationObserver' in window)new MutationObserver(function(){if(calmo)desenhar(0);else ligar();}).observe(document.documentElement,{attributes:true,attributeFilter:['data-bs-theme']});
     if(calmo){desenhar(0);return;}
     if('IntersectionObserver' in window){
-      new IntersectionObserver(function(es){vis=es[0].isIntersecting;if(vis){comecou=true;clearTimeout(tb);ligar();}else{clearTimeout(tb);}},{threshold:0.35}).observe(box);
+      new IntersectionObserver(function(es){vis=es[0].isIntersecting;if(vis){comecou=true;clearTimeout(tb);ligar();}else{clearTimeout(tb);dorme=-1;}},{threshold:0.35}).observe(box);
     }else{vis=true;comecou=true;ligar();}
   });
 })();

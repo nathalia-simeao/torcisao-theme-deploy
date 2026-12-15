@@ -105,7 +105,7 @@
     }
     if(!base) return;
     var s = document.createElement('script');
-    s.src = base + 'torcisao-about-logo3d.js?v=20261215-2';
+    s.src = base + 'torcisao-about-logo3d.js?v=20261215-3';
     s.defer = true;
     document.body.appendChild(s);
   })();
