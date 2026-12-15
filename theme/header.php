@@ -10,9 +10,16 @@
 <?php wp_body_open(); ?>
 <header class="tor-header" id="torHeader">
   <div class="tor-header-row">
-    <a class="tor-logo" href="<?php echo esc_url(home_url('/')); ?>" aria-label="Torcisão Trefilados - início">
+    <a class="tor-logo tor-logo--animada" id="torLogo" href="<?php echo esc_url(home_url('/')); ?>" aria-label="Torcisão Trefilados - início">
       <img src="<?php echo torcisao_asset('assets/lgcabecalho400.png'); ?>" alt="Torcisão Trefilados" width="500" height="160">
+      <span class="tor-logo-anim" aria-hidden="true"><svg viewBox="0 0 1000 250" preserveAspectRatio="xMinYMid meet" focusable="false"><path class="tor-logo-fio" pathLength="1" d="M0 90 L106 90 L196 4 L198 5 L198 90 L230 90 L246 94 L257 100 L267 106 L278 119 L277 122 L263 114 L249 110 L232 112 L216 120 L206 130 L200 140 L196 154 L198 172 L204 186 L213 198 L225 206 L238 210 L254 210 L269 204 L277 198 L280 200 L261 218 L248 226 L233 230 L211 230 L199 226 L188 222 L179 216 L168 204 L160 192 L152 169 L152 91Z"/></svg><span class="tor-logo-simbolo"></span><span class="tor-logo-nome"></span></span>
     </a>
+    <script>/* Logo animada (inc/torcisao-logo-animada.php): toca antes da primeira pintura, para a logo parada não piscar. */
+    (function(){var UMA_VEZ_POR_VISITA=true,DURACAO=2300,l=document.getElementById('torLogo');if(!l||!window.matchMedia||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    var t=0,fim=0;function tocar(){var a=Date.now();if(a<fim)return;fim=a+DURACAO+600;l.classList.remove('is-tocando');void l.offsetWidth;l.classList.add('is-tocando');clearTimeout(t);t=setTimeout(function(){l.classList.remove('is-tocando');},DURACAO);}
+    var primeira=true;if(UMA_VEZ_POR_VISITA){try{primeira=!sessionStorage.getItem('torLogoAnimada');sessionStorage.setItem('torLogoAnimada','1');}catch(e){}}
+    if(primeira)tocar();if(matchMedia('(hover: hover)').matches)l.addEventListener('mouseenter',tocar);})();
+    </script>
 
     <nav class="tor-nav" aria-label="Linhas de produtos">
       <a href="<?php echo esc_url(home_url('/aramebtc/')); ?>"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="9" cy="12" r="5" stroke="currentColor" stroke-width="1.8"/><path d="M14 12h7M4 12h1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Arame Trefilado</a>
