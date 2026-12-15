@@ -51,7 +51,7 @@ if ($bf_ssr) {
     }
 }
 ?>
-<link rel="stylesheet" href="<?php echo esc_url($bf_assets . '/assets/torcisao-haste-family.css'); ?>?v=20260906">
+<link rel="stylesheet" href="<?php echo esc_url($bf_assets . '/assets/torcisao-haste-family.css'); ?>?v=20261215">
 <link rel="stylesheet" href="<?php echo esc_url($bf_assets . '/assets/torcisao-haste-aeo-v1.css'); ?>?v=20260921-2">
 <main class="hf-page bf-page" id="barra-trefilada" data-initial-kind="<?php echo esc_attr($bf_initial); ?>">
   <section class="hf-top"><div class="hf-wrap">
@@ -90,7 +90,7 @@ if ($bf_ssr) {
         <div class="hf-section-head" style="margin-bottom:18px"><span class="hf-section-kicker">Resumo técnico</span><h2 class="hf-section-title" style="font-size:clamp(1.5rem,2.2vw,2.1rem)">Barras trefiladas direto da fábrica, com entrega rápida</h2><p class="hf-section-intro">A Torcisão Trefilados fabrica barras de aço trefiladas de baixo, médio e alto teor de carbono e em aço ressulfurado 11SMn37, com venda direta para indústrias de usinagem, autopeças, válvulas e sistemas hidráulicos em todo o Brasil. Perfil redondo, feixes embalados, acabamento trefilado comum ou reendireitado e polido.</p></div>
         <div class="hf-spec-grid">
           <div class="hf-availability-card">
-            <div class="hf-availability-head"><strong>Ligas e bitolas</strong><small>Faixas de aço SAE e diâmetros disponíveis</small></div>
+            <div class="hf-availability-head"><h3 class="hf-availability-title">Ligas e bitolas</h3><small>Faixas de aço SAE e diâmetros disponíveis</small></div>
             <table class="hf-availability-table">
               <thead><tr><th>Liga</th><th>Bitolas</th></tr></thead>
               <tbody>
@@ -102,7 +102,7 @@ if ($bf_ssr) {
             </table>
           </div>
           <div class="hf-availability-card">
-            <div class="hf-availability-head"><strong>Prazo de entrega e lote mínimo</strong><small>Compra direta de fábrica · prazo confirmado em cada proposta</small></div>
+            <div class="hf-availability-head"><h3 class="hf-availability-title">Prazo de entrega e lote mínimo</h3><small>Compra direta de fábrica · prazo confirmado em cada proposta</small></div>
             <table class="hf-availability-table">
               <thead><tr><th>Condição</th><th>Prazo / lote</th></tr></thead>
               <tbody>

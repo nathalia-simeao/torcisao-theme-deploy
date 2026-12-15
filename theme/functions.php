@@ -992,3 +992,7 @@ add_action('wp_head', function(){
 /* 2026-12 · Revisão de celular e tablet (menu no tablet deitado, rodapé e galerias no celular) */
 $torcisao_responsive_review_file = get_template_directory().'/inc/torcisao-responsive-review.php';
 if (file_exists($torcisao_responsive_review_file)) require_once $torcisao_responsive_review_file;
+
+/* 2026-12 · Yoast analisa o texto real das páginas do tema e og:image para páginas sem imagem */
+$torcisao_yoast_template_file = get_template_directory().'/inc/torcisao-yoast-template-analysis.php';
+if (file_exists($torcisao_yoast_template_file)) require_once $torcisao_yoast_template_file;

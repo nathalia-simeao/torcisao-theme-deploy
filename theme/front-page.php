@@ -269,23 +269,23 @@ $home_assets = get_template_directory_uri();
     <div class="th-container">
       <div class="th-section-head th-section-head-split">
         <div><span class="th-kicker">Fornecimento B2B</span><h2>Fabricante de barras e arames trefilados com atendimento comercial direto</h2></div>
-        <p>A Torcisão atende compras industriais de <a class="th-context-link" href="<?php echo esc_url(torcisao_page_url('barra')); ?>">barra redonda trefilada</a> e arames trefilados. A especificação do material orienta a análise de disponibilidade, prazo e condição comercial.</p>
+        <p>A Torcisão atende compras industriais de <a class="th-context-link" href="<?php echo esc_url(torcisao_page_url('barra')); ?>">barra redonda trefilada</a> e arames trefilados. Em geral, é a especificação do material que orienta a análise de disponibilidade, prazo e condição comercial.</p>
       </div>
       <div class="th-diff-grid">
         <article>
           <i class="bi bi-building-check"></i>
           <h3>Venda direta para empresas</h3>
-          <p>A Torcisão fabrica e fornece barras e arames trefilados para clientes B2B. A equipe comercial valida produto, bitola, quantidade, aplicação e requisitos do pedido antes da proposta.</p>
+          <p>Como fabricante, a Torcisão fornece barras e arames trefilados direto para clientes B2B. Além disso, a equipe comercial valida produto, bitola, quantidade, aplicação e requisitos do pedido antes da proposta.</p>
         </article>
         <article>
           <i class="bi bi-lightning-charge"></i>
           <h3>Como agilizar uma cotação</h3>
-          <p>Informe aço, perfil ou bitola, quantidade, acabamento, aplicação e local de entrega. Quando houver tolerância, propriedade mecânica, laudo ou outro requisito, envie a informação já no primeiro contato.</p>
+          <p>Informe aço, perfil ou bitola, quantidade, acabamento, aplicação e local de entrega. Sempre que houver tolerância, propriedade mecânica, laudo ou outro requisito, envie a informação já no primeiro contato.</p>
         </article>
         <article>
           <i class="bi bi-clipboard-check"></i>
           <h3>Contratos e fornecimento recorrente</h3>
-          <p>Para compras de longo prazo, compare qualidade, repetibilidade dimensional, rastreabilidade, capacidade produtiva, histórico de entrega, contingência, suporte e custo total. O menor preço isolado não resume o risco do fornecimento.</p>
+          <p>Para compras de longo prazo, compare qualidade, repetibilidade dimensional, rastreabilidade, capacidade produtiva, histórico de entrega, contingência, suporte e custo total. Afinal, o menor preço isolado não resume o risco do fornecimento.</p>
         </article>
       </div>
     </div>

@@ -28,7 +28,7 @@ $ta_chips = [
 ];
 get_header();
 ?>
-<link rel="stylesheet" href="<?php echo esc_url($ta_assets . '/assets/torcisao-haste-family.css'); ?>?v=20260906">
+<link rel="stylesheet" href="<?php echo esc_url($ta_assets . '/assets/torcisao-haste-family.css'); ?>?v=20261215">
 <link rel="stylesheet" href="<?php echo esc_url($ta_assets . '/assets/torcisao-haste-aeo-v1.css'); ?>?v=20260921-2">
 <link rel="stylesheet" href="<?php echo esc_url($ta_assets . '/assets/torcisao-application-page.css'); ?>?v=20261105-5">
 <main class="hf-page ta-page" id="aplicacao" data-ta-key="<?php echo esc_attr($ta_key); ?>" data-ta-line="<?php echo esc_attr($ta_line); ?>">
@@ -153,7 +153,7 @@ get_header();
 
   <section class="hf-cta"><div class="hf-wrap"><div class="hf-cta-box">
     <div class="hf-cta-copy"><span class="hf-section-kicker">Atendimento comercial</span>
-      <h2>Vamos cotar <?php echo $ta_is_haste ? 'a sua' : 'o seu'; ?> <?php echo esc_html(mb_strtolower($ta_line_name)); ?> para <?php echo esc_html($ta['app']); ?>?</h2>
+      <h2>Vamos cotar <?php echo $ta_line === 'arame' ? 'o seu' : 'a sua'; ?> <?php echo esc_html(mb_strtolower($ta_line_name)); ?> para <?php echo esc_html($ta['app']); ?>?</h2>
       <p>Envie <?php echo esc_html($ta_quote_fields); ?>. O time Torcisão valida a especificação e retorna com preço e prazo.</p></div>
     <div class="hf-cta-side ta-cta-side">
       <a class="hf-btn hf-btn-primary js-ta-form-link" href="#cotacao" data-analytics-origin="aplicacao_cta" data-analytics-product="<?php echo esc_attr($ta_key); ?>"><i class="bi bi-clipboard-check"></i> Preencher formulário</a>

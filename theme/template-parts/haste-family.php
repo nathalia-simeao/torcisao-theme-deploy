@@ -16,7 +16,7 @@ $hf_seo = [
 ];
 $hf_seo_now = $hf_lang === 'pt' ? $hf_seo[$hf_initial] : ['', ''];
 ?>
-<link rel="stylesheet" href="<?php echo esc_url($hf_assets . '/assets/torcisao-haste-family.css'); ?>?v=20260905">
+<link rel="stylesheet" href="<?php echo esc_url($hf_assets . '/assets/torcisao-haste-family.css'); ?>?v=20261215">
 <link rel="stylesheet" href="<?php echo esc_url($hf_assets . '/assets/torcisao-haste-aeo-v1.css'); ?>?v=20260921-1">
 <main class="hf-page" id="haste-aterramento" data-initial-kind="<?php echo esc_attr($hf_initial); ?>">
   <section class="hf-top">
@@ -90,7 +90,7 @@ $hf_seo_now = $hf_lang === 'pt' ? $hf_seo[$hf_initial] : ['', ''];
         <div class="hf-section-head" style="margin-bottom:18px"><span class="hf-section-kicker">Resumo técnico</span><h2 class="hf-section-title" style="font-size:clamp(1.5rem,2.2vw,2.1rem)">Hastes de aterramento direto da fábrica</h2><p class="hf-section-intro">A Torcisão Trefilados fabrica hastes de aterramento cobreadas de alta camada (254 µm) e baixa camada (20 µm), com venda direta para distribuidores, atacadistas, construtoras e instaladores de SPDA em todo o Brasil. Perfil redondo, acabamento trefilado com cobre, pacotes com 10 unidades. Tolerâncias sob consulta.</p></div>
         <div class="hf-spec-grid">
           <div class="hf-availability-card">
-            <div class="hf-availability-head"><strong>Haste alta camada · 254 µm</strong><small>Núcleo de aço-carbono SAE 1010/1020, cobre eletrolítico com pureza ≥ 99,9%, conforme ABNT NBR 13571</small></div>
+            <div class="hf-availability-head"><h3 class="hf-availability-title">Haste alta camada · 254 µm</h3><small>Núcleo de aço-carbono SAE 1010/1020, cobre eletrolítico com pureza ≥ 99,9%, conforme ABNT NBR 13571</small></div>
             <table class="hf-availability-table">
               <thead><tr><th>Bitola</th><th>Comprimentos</th></tr></thead>
               <tbody>
@@ -102,7 +102,7 @@ $hf_seo_now = $hf_lang === 'pt' ? $hf_seo[$hf_initial] : ['', ''];
             </table>
           </div>
           <div class="hf-availability-card">
-            <div class="hf-availability-head"><strong>Haste baixa camada · 20 µm</strong><small>Mesmo núcleo sólido de aço-carbono SAE 1010/1020 e mesmo processo de banho da alta camada</small></div>
+            <div class="hf-availability-head"><h3 class="hf-availability-title">Haste baixa camada · 20 µm</h3><small>Mesmo núcleo sólido de aço-carbono SAE 1010/1020 e mesmo processo de banho da alta camada</small></div>
             <table class="hf-availability-table">
               <thead><tr><th>Diâmetro</th><th>Comprimentos</th></tr></thead>
               <tbody>
@@ -118,7 +118,7 @@ $hf_seo_now = $hf_lang === 'pt' ? $hf_seo[$hf_initial] : ['', ''];
         </div>
         <div class="hf-spec-grid" style="margin-top:20px">
           <div class="hf-availability-card">
-            <div class="hf-availability-head"><strong>Lote mínimo</strong><small>Compra direta de fábrica</small></div>
+            <div class="hf-availability-head"><h3 class="hf-availability-title">Lote mínimo</h3><small>Compra direta de fábrica</small></div>
             <table class="hf-availability-table">
               <thead><tr><th>Item</th><th>Lote mínimo</th></tr></thead>
               <tbody>
@@ -129,7 +129,7 @@ $hf_seo_now = $hf_lang === 'pt' ? $hf_seo[$hf_initial] : ['', ''];
             </table>
           </div>
           <div class="hf-availability-card">
-            <div class="hf-availability-head"><strong>Prazo de entrega</strong><small>Confirmado em cada proposta</small></div>
+            <div class="hf-availability-head"><h3 class="hf-availability-title">Prazo de entrega</h3><small>Confirmado em cada proposta</small></div>
             <table class="hf-availability-table">
               <thead><tr><th>Situação do material</th><th>Prazo</th></tr></thead>
               <tbody>
