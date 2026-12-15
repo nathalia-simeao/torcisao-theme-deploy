@@ -55,11 +55,24 @@ $home_assets = get_template_directory_uri();
   .tvh-btn-o{background:var(--o);color:#fff;border:1.5px solid var(--o)}.tvh-btn-o:hover{background:var(--th-orange-dark,#c9611e);border-color:var(--th-orange-dark,#c9611e);color:#fff}
   .tvh-btn-l{background:transparent;color:var(--tvh-ink);border:1.5px solid var(--tvh-btn-l)}.tvh-btn-l:hover{border-color:var(--tvh-ink);color:var(--tvh-ink)}
   .tvh-stage{position:relative;align-self:stretch;min-height:420px}
-  .tvh-ring{position:absolute;left:50%;top:46%;width:min(440px,80%);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;border:2px solid rgba(239,123,48,.55)}
-  .tvh-ring+.tvh-ring{width:min(530px,96%);border:1px dashed var(--tvh-dash)}
-  .tvh-prod{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%) scale(.94);transition:transform 1.2s ease;filter:drop-shadow(0 36px 36px var(--tvh-shadow))}
+  /* Círculos: o laranja gira devagar com um trecho mais forte (um "cometa"); o pontilhado gira ao contrário com um ponto laranja em órbita */
+  .tvh-ring{position:absolute;left:50%;top:46%;width:min(440px,80%);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;border:2px solid rgba(239,123,48,.38);animation:tvhSpin 26s linear infinite}
+  .tvh-ring:after{content:"";position:absolute;inset:-2px;border-radius:50%;border:2px solid transparent;border-top-color:var(--o);border-right-color:rgba(239,123,48,.7);filter:drop-shadow(0 0 6px rgba(239,123,48,.55))}
+  .tvh-ring+.tvh-ring{width:min(530px,96%);border:1px dashed var(--tvh-dash);animation:tvhSpinBack 60s linear infinite}
+  .tvh-ring+.tvh-ring:after{inset:auto;left:50%;top:-5px;width:9px;height:9px;margin-left:-4.5px;border:0;background:var(--o);box-shadow:0 0 0 4px rgba(239,123,48,.18),0 0 14px rgba(239,123,48,.7);filter:none}
+  @keyframes tvhSpin{from{transform:translate(-50%,-50%) rotate(0)}to{transform:translate(-50%,-50%) rotate(360deg)}}
+  @keyframes tvhSpinBack{from{transform:translate(-50%,-50%) rotate(0)}to{transform:translate(-50%,-50%) rotate(-360deg)}}
+  .tvh-stage:before{content:"";position:absolute;left:50%;top:46%;width:min(380px,70%);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(239,123,48,.22),rgba(239,123,48,0) 68%);animation:tvhGlow 6s ease-in-out infinite;pointer-events:none}
+  @keyframes tvhGlow{0%,100%{opacity:.55;transform:translate(-50%,-50%) scale(.92)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.06)}}
+  /* Produto: entra com leve zoom e, com o mouse por cima, inclina em 3D com sombra e brilho que acompanham o cursor */
+  .tvh-prod{--rx:0deg;--ry:0deg;--tx:0px;--ty:0px;--sx:0px;--sy:36px;--lx:50%;--ly:30%;--sheen:0;position:absolute;left:50%;top:46%;transform:translate(-50%,-50%) scale(.94);transition:transform 1.2s ease;filter:drop-shadow(var(--sx) var(--sy) 36px var(--tvh-shadow))}
   .tvh-slide.is-active .tvh-prod{transform:translate(-50%,-50%) scale(1)}
+  .tvh-prod-in{position:relative;display:block;transform:perspective(1100px) rotateX(var(--rx)) rotateY(var(--ry)) translate3d(var(--tx),var(--ty),0);transform-style:preserve-3d;transition:transform .5s cubic-bezier(.22,.61,.36,1)}
+  .tvh-prod.is-tilting .tvh-prod-in{transition:transform .12s ease-out}
   .tvh-prod img{display:block;width:100%;height:auto}
+  .tvh-prod-in:after{content:"";position:absolute;inset:0;pointer-events:none;opacity:var(--sheen);transition:opacity .3s ease;background:radial-gradient(circle at var(--lx) var(--ly),rgba(255,255,255,.55),rgba(255,255,255,0) 42%);mix-blend-mode:soft-light;-webkit-mask:var(--tvh-mask) center/100% 100% no-repeat;mask:var(--tvh-mask) center/100% 100% no-repeat}
+  .tvh-chip{transition:transform .5s cubic-bezier(.22,.61,.36,1)}
+  .tvh-stage.is-tilting .tvh-chip{transition-duration:.15s}
   .tvh-prod-barra{width:min(560px,100%)}.tvh-prod-haste{width:min(520px,96%)}.tvh-prod-arame{width:min(300px,56%)}
   .tvh-chip{position:absolute;z-index:2;background:var(--tvh-glass);border:1px solid var(--tvh-glass-b);box-shadow:0 10px 30px rgba(0,0,0,.08);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);padding:10px 16px;border-radius:12px;font-size:13px;font-weight:600;color:var(--tvh-ink)}
   .tvh-chip small{display:block;color:var(--o);font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;margin-bottom:3px}
@@ -87,7 +100,7 @@ $home_assets = get_template_directory_uri();
     .tvh-chip{font-size:11px;padding:8px 11px}.tvh-chip small{font-size:9px}.tvh-chip-1{top:4%}.tvh-chip-2{bottom:6%}
     .tvh-tab{flex-direction:column;gap:4px;padding:8px 6px;text-align:center;font-size:12px}.tvh-tab small{display:none}.tvh-tab img{width:34px;height:28px}
   }
-  @media(prefers-reduced-motion:reduce){.tvh-slide,.tvh-prod,.tvh-btn{transition:none}.tvh-tab.is-active i{animation:none;width:100%}}
+  @media(prefers-reduced-motion:reduce){.tvh-slide,.tvh-prod,.tvh-prod-in,.tvh-chip,.tvh-btn{transition:none}.tvh-ring,.tvh-ring+.tvh-ring,.tvh-stage:before{animation:none}.tvh-tab.is-active i{animation:none;width:100%}}
   </style>
   <section class="tvh" id="thHeroVitrine" aria-roledescription="carousel" aria-label="Torcisão Trefilados">
     <div class="tvh-grid" aria-hidden="true"></div>
@@ -105,7 +118,7 @@ $home_assets = get_template_directory_uri();
         </div>
         <div class="tvh-stage">
           <div class="tvh-ring" aria-hidden="true"></div><div class="tvh-ring" aria-hidden="true"></div>
-          <a class="tvh-prod tvh-prod-<?php echo esc_attr($s['key']); ?>" href="<?php echo esc_url($href); ?>" tabindex="-1"><img src="<?php echo esc_url($src . '.webp'); ?>" srcset="<?php echo esc_url($src . '-480.webp'); ?> 480w, <?php echo esc_url($src . '.webp'); ?> <?php echo (int) $s['w']; ?>w" sizes="(max-width:991px) 80vw, 560px" width="<?php echo (int) $s['w']; ?>" height="<?php echo (int) $s['h']; ?>" alt="<?php echo esc_attr($s['t1'] . ' ' . $s['t2'] . ' Torcisão'); ?>" <?php echo $i === 0 ? 'fetchpriority="high"' : 'loading="lazy"'; ?> decoding="async"></a>
+          <a class="tvh-prod tvh-prod-<?php echo esc_attr($s['key']); ?>" href="<?php echo esc_url($href); ?>" tabindex="-1" style="--tvh-mask:url('<?php echo esc_url($src . '-480.webp'); ?>')"><span class="tvh-prod-in"><img src="<?php echo esc_url($src . '.webp'); ?>" srcset="<?php echo esc_url($src . '-480.webp'); ?> 480w, <?php echo esc_url($src . '.webp'); ?> <?php echo (int) $s['w']; ?>w" sizes="(max-width:991px) 80vw, 560px" width="<?php echo (int) $s['w']; ?>" height="<?php echo (int) $s['h']; ?>" alt="<?php echo esc_attr($s['t1'] . ' ' . $s['t2'] . ' Torcisão'); ?>" <?php echo $i === 0 ? 'fetchpriority="high"' : 'loading="lazy"'; ?> decoding="async"></span></a>
           <div class="tvh-chip tvh-chip-1"><small><?php echo esc_html($s['c1'][0]); ?></small><?php echo esc_html($s['c1'][1]); ?></div>
           <div class="tvh-chip tvh-chip-2"><small><?php echo esc_html($s['c2'][0]); ?></small><?php echo esc_html($s['c2'][1]); ?></div>
         </div>
@@ -133,6 +146,22 @@ $home_assets = get_template_directory_uri();
     root.addEventListener('mouseleave',function(){root.classList.remove('is-paused');});
     root.addEventListener('focusin',function(){root.classList.add('is-paused');});
     root.addEventListener('focusout',function(){root.classList.remove('is-paused');});
+    /* Efeito 3D do produto: só com mouse (não no toque) e sem "reduzir movimento" */
+    var fine=window.matchMedia&&window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    if(fine&&!still){root.querySelectorAll('.tvh-stage').forEach(function(stage){
+      var prod=stage.querySelector('.tvh-prod'),chips=stage.querySelectorAll('.tvh-chip'),raf=0,px=0,py=0;
+      if(!prod)return;
+      function paint(){raf=0;var x=px,y=py;
+        prod.style.setProperty('--ry',(x*14).toFixed(2)+'deg');prod.style.setProperty('--rx',(-y*10).toFixed(2)+'deg');
+        prod.style.setProperty('--tx',(x*10).toFixed(1)+'px');prod.style.setProperty('--ty',(y*8).toFixed(1)+'px');
+        prod.style.setProperty('--sx',(-x*22).toFixed(1)+'px');prod.style.setProperty('--sy',(36-y*14).toFixed(1)+'px');
+        prod.style.setProperty('--lx',(50+x*50).toFixed(1)+'%');prod.style.setProperty('--ly',(50+y*50).toFixed(1)+'%');
+        chips.forEach(function(c,i){var k=i?-1:1;c.style.transform='translate3d('+(-x*12*k).toFixed(1)+'px,'+(-y*10).toFixed(1)+'px,0)';});}
+      stage.addEventListener('pointermove',function(e){if(e.pointerType!=='mouse')return;var r=stage.getBoundingClientRect();
+        px=Math.max(-1,Math.min(1,(e.clientX-r.left)/r.width*2-1));py=Math.max(-1,Math.min(1,(e.clientY-r.top)/r.height*2-1));
+        prod.classList.add('is-tilting');stage.classList.add('is-tilting');prod.style.setProperty('--sheen','1');if(!raf)raf=requestAnimationFrame(paint);});
+      stage.addEventListener('pointerleave',function(){px=0;py=0;prod.classList.remove('is-tilting');stage.classList.remove('is-tilting');prod.style.setProperty('--sheen','0');if(!raf)raf=requestAnimationFrame(paint);});
+    });}
     show(0);play();
   })();
   </script>
