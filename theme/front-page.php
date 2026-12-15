@@ -8,28 +8,130 @@ $home_lang = function_exists('torcisao_request_language') ? torcisao_request_lan
 if (!in_array($home_lang, ['pt','en','es'], true)) $home_lang = 'pt';
 $home_blog_url = function_exists('torcisao_page_url') ? torcisao_page_url('blog', $home_lang) : home_url('/blog/');
 $home_assets = get_template_directory_uri();
-$hero_barra = wp_get_attachment_image_url(1556, 'full') ?: 'https://torcisao.com.br/wp-content/uploads/2026/09/Hero-Torcisao-Barras.png';
-$hero_haste = wp_get_attachment_image_url(1557, 'full') ?: 'https://torcisao.com.br/wp-content/uploads/2026/09/Hero-Torcisao-Hastes.png';
-$hero_arame = wp_get_attachment_image_url(1555, 'full') ?: 'https://torcisao.com.br/wp-content/uploads/2026/09/Hero-Torcisao-Arames.png';
 ?>
 <main class="th-home" id="home">
-  <section class="th-hero" aria-label="Torcisão Trefilados">
-    <div class="th-hero-track" id="thHeroTrack">
-      <article class="th-hero-slide is-active" data-home-hero-slide><img src="<?php echo esc_url($hero_barra); ?>" alt="Barras trefiladas Torcisão" width="199" height="112" fetchpriority="high" decoding="async"></article>
-      <article class="th-hero-slide" data-home-hero-slide><img src="<?php echo esc_url($hero_haste); ?>" alt="Hastes de aterramento Torcisão" width="199" height="112" loading="lazy" decoding="async"></article>
-      <article class="th-hero-slide" data-home-hero-slide><img src="<?php echo esc_url($hero_arame); ?>" alt="Arames trefilados Torcisão" width="199" height="112" loading="lazy" decoding="async"></article>
+  <?php
+  $hero_img = $home_assets . '/assets/hero/';
+  $hero_url = function ($key, $fallback) use ($home_lang) {
+    return function_exists('torcisao_page_url') ? torcisao_page_url($key, $home_lang) : home_url($fallback);
+  };
+  $hero_t = [
+    'pt' => ['eyebrow'=>'O aço que move o seu projeto','quote'=>'Faça uma cotação','nav'=>'Linhas de produto','slides'=>[
+      ['key'=>'barra','url'=>'/barra-trefilada/','img'=>'barra-polida','w'=>900,'h'=>731,'t1'=>'Barras','t2'=>'trefiladas','p'=>'Precisão dimensional para usinagem, eixos e peças técnicas, em aço baixo, médio e alto carbono.','cta'=>'Conhecer as barras','tab'=>'Barras','tabs'=>'Trefiladas','c1'=>['Linhas','BTC · MTC · ATC'],'c2'=>['Tolerância','h9 · h10 · h11']],
+      ['key'=>'haste','url'=>'/haste-de-aterramento/','img'=>'haste-feixe','w'=>900,'h'=>605,'t1'=>'Hastes de','t2'=>'aterramento','p'=>'Hastes para sistemas de aterramento elétrico, com opções de alta e baixa camada e conectores.','cta'=>'Conhecer as hastes','tab'=>'Hastes','tabs'=>'Aterramento','c1'=>['Camada','Alta e baixa'],'c2'=>['Linha completa','Hastes e conectores']],
+      ['key'=>'arame','url'=>'/arame-trefilado/','img'=>'arame-spider','w'=>650,'h'=>900,'t1'=>'Arames','t2'=>'trefilados','p'=>'Arames em aço baixo, médio e alto carbono, fornecidos em rolo ou em spider.','cta'=>'Conhecer os arames','tab'=>'Arames','tabs'=>'Trefilados','c1'=>['Linhas','BTC · MTC · ATC'],'c2'=>['Formato','Rolo e spider']],
+    ]],
+    'en' => ['eyebrow'=>'The steel that moves your project','quote'=>'Request a quote','nav'=>'Product lines','slides'=>[
+      ['key'=>'barra','url'=>'/barra-trefilada/','img'=>'barra-polida','w'=>900,'h'=>731,'t1'=>'Cold drawn','t2'=>'bars','p'=>'Dimensional precision for machining, shafts and technical parts, in low, medium and high carbon steel.','cta'=>'See the bars','tab'=>'Bars','tabs'=>'Cold drawn','c1'=>['Lines','BTC · MTC · ATC'],'c2'=>['Tolerance','h9 · h10 · h11']],
+      ['key'=>'haste','url'=>'/haste-de-aterramento/','img'=>'haste-feixe','w'=>900,'h'=>605,'t1'=>'Grounding','t2'=>'rods','p'=>'Rods for electrical grounding systems, with high and low coating options and connectors.','cta'=>'See the rods','tab'=>'Rods','tabs'=>'Grounding','c1'=>['Coating','High and low'],'c2'=>['Full line','Rods and connectors']],
+      ['key'=>'arame','url'=>'/arame-trefilado/','img'=>'arame-spider','w'=>650,'h'=>900,'t1'=>'Drawn','t2'=>'wire','p'=>'Low, medium and high carbon steel wire, supplied in coils or on spiders.','cta'=>'See the wire','tab'=>'Wire','tabs'=>'Drawn','c1'=>['Lines','BTC · MTC · ATC'],'c2'=>['Format','Coil and spider']],
+    ]],
+    'es' => ['eyebrow'=>'El acero que mueve su proyecto','quote'=>'Solicitar cotización','nav'=>'Líneas de producto','slides'=>[
+      ['key'=>'barra','url'=>'/barra-trefilada/','img'=>'barra-polida','w'=>900,'h'=>731,'t1'=>'Barras','t2'=>'trefiladas','p'=>'Precisión dimensional para mecanizado, ejes y piezas técnicas, en acero de bajo, medio y alto carbono.','cta'=>'Ver las barras','tab'=>'Barras','tabs'=>'Trefiladas','c1'=>['Líneas','BTC · MTC · ATC'],'c2'=>['Tolerancia','h9 · h10 · h11']],
+      ['key'=>'haste','url'=>'/haste-de-aterramento/','img'=>'haste-feixe','w'=>900,'h'=>605,'t1'=>'Varillas de','t2'=>'puesta a tierra','p'=>'Varillas para sistemas de puesta a tierra, con opciones de alta y baja capa y conectores.','cta'=>'Ver las varillas','tab'=>'Varillas','tabs'=>'Puesta a tierra','c1'=>['Capa','Alta y baja'],'c2'=>['Línea completa','Varillas y conectores']],
+      ['key'=>'arame','url'=>'/arame-trefilado/','img'=>'arame-spider','w'=>650,'h'=>900,'t1'=>'Alambres','t2'=>'trefilados','p'=>'Alambres de acero de bajo, medio y alto carbono, en rollo o en spider.','cta'=>'Ver los alambres','tab'=>'Alambres','tabs'=>'Trefilados','c1'=>['Líneas','BTC · MTC · ATC'],'c2'=>['Formato','Rollo y spider']],
+    ]],
+  ][$home_lang];
+  ?>
+  <style id="torcisao-hero-vitrine">
+  .tvh{--o:var(--th-orange,#ef7b30);--tvh-ink:#17191c;--tvh-muted:#5d6267;--tvh-line:rgba(23,25,28,.06);--tvh-glass:rgba(255,255,255,.86);--tvh-glass-b:rgba(23,25,28,.10);--tvh-tab:rgba(255,255,255,.7);--tvh-tab-h:#fff;--tvh-btn-l:rgba(23,25,28,.3);--tvh-shadow:rgba(60,30,10,.28);--tvh-dash:rgba(23,25,28,.14);position:relative;overflow:hidden;color:var(--tvh-ink);font-family:'Montserrat',sans-serif;background:radial-gradient(circle at 72% 46%,rgba(239,123,48,.22),rgba(239,123,48,0) 36%),linear-gradient(120deg,#f4f2ef,#ece8e3 60%,#f2f0ee)}
+  html[data-bs-theme="dark"] .tvh{--tvh-ink:#fff;--tvh-muted:#b8bcc0;--tvh-line:rgba(255,255,255,.035);--tvh-glass:rgba(20,21,23,.82);--tvh-glass-b:rgba(255,255,255,.14);--tvh-tab:rgba(255,255,255,.05);--tvh-tab-h:rgba(255,255,255,.09);--tvh-btn-l:rgba(255,255,255,.32);--tvh-shadow:rgba(0,0,0,.6);--tvh-dash:rgba(255,255,255,.12);background:radial-gradient(circle at 72% 46%,rgba(239,123,48,.30),rgba(239,123,48,0) 36%),linear-gradient(120deg,#0f1011,#1c1d1f 60%,#141516)}
+  .tvh-grid{position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(var(--tvh-line) 1px,transparent 1px),linear-gradient(90deg,var(--tvh-line) 1px,transparent 1px);background-size:64px 64px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 55%);mask-image:linear-gradient(90deg,transparent,#000 55%)}
+  .tvh-slides{position:relative;display:grid}
+  .tvh-slide{grid-area:1/1;max-width:1240px;width:100%;margin:0 auto;padding:0 40px;min-height:clamp(470px,40vw,560px);display:grid;grid-template-columns:1fr 1.05fr;align-items:center;gap:20px;opacity:0;visibility:hidden;transition:opacity .7s ease,visibility 0s linear .7s}
+  .tvh-slide.is-active{opacity:1;visibility:visible;transition:opacity .7s ease}
+  .tvh-copy{padding:30px 0 100px}
+  .tvh-eb{display:flex;gap:12px;align-items:center;color:var(--o);font-weight:700;font-size:13px;letter-spacing:.16em;text-transform:uppercase}.tvh-eb:before{content:"";width:28px;height:2px;background:var(--o)}
+  .tvh h1,.tvh h2{margin:18px 0;font-size:clamp(2.5rem,4.6vw,4.2rem);line-height:1;font-weight:800;letter-spacing:-.04em;color:var(--tvh-ink)}
+  .tvh h1 span,.tvh h2 span{display:block;color:var(--o)}
+  .tvh-copy p{margin:0;max-width:470px;color:var(--tvh-muted);font-size:clamp(1rem,1.2vw,1.08rem);line-height:1.6}
+  .tvh-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+  .tvh-btn{display:inline-flex;align-items:center;gap:8px;padding:15px 26px;border-radius:999px;font:700 14px/1 'Montserrat',sans-serif;text-decoration:none;cursor:pointer;transition:transform .2s ease,background .2s ease,border-color .2s ease}
+  .tvh-btn:hover{transform:translateY(-2px)}
+  .tvh-btn-o{background:var(--o);color:#fff;border:1.5px solid var(--o)}.tvh-btn-o:hover{background:var(--th-orange-dark,#c9611e);border-color:var(--th-orange-dark,#c9611e);color:#fff}
+  .tvh-btn-l{background:transparent;color:var(--tvh-ink);border:1.5px solid var(--tvh-btn-l)}.tvh-btn-l:hover{border-color:var(--tvh-ink);color:var(--tvh-ink)}
+  .tvh-stage{position:relative;align-self:stretch;min-height:420px}
+  .tvh-ring{position:absolute;left:50%;top:46%;width:min(440px,80%);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;border:2px solid rgba(239,123,48,.55)}
+  .tvh-ring+.tvh-ring{width:min(530px,96%);border:1px dashed var(--tvh-dash)}
+  .tvh-prod{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%) scale(.94);transition:transform 1.2s ease;filter:drop-shadow(0 36px 36px var(--tvh-shadow))}
+  .tvh-slide.is-active .tvh-prod{transform:translate(-50%,-50%) scale(1)}
+  .tvh-prod img{display:block;width:100%;height:auto}
+  .tvh-prod-barra{width:min(560px,100%)}.tvh-prod-haste{width:min(520px,96%)}.tvh-prod-arame{width:min(300px,56%)}
+  .tvh-chip{position:absolute;z-index:2;background:var(--tvh-glass);border:1px solid var(--tvh-glass-b);box-shadow:0 10px 30px rgba(0,0,0,.08);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);padding:10px 16px;border-radius:12px;font-size:13px;font-weight:600;color:var(--tvh-ink)}
+  .tvh-chip small{display:block;color:var(--o);font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;margin-bottom:3px}
+  .tvh-chip-1{left:2%;top:16%}.tvh-chip-2{right:0;bottom:26%}
+  .tvh-tabs{position:absolute;z-index:3;left:50%;bottom:24px;transform:translateX(-50%);display:flex;gap:10px}
+  .tvh-tab{position:relative;overflow:hidden;display:flex;align-items:center;gap:10px;width:210px;padding:9px 12px;border-radius:14px;background:var(--tvh-tab);border:1px solid var(--tvh-glass-b);color:var(--tvh-ink);font:700 14px/1.2 'Montserrat',sans-serif;text-align:left;cursor:pointer;transition:background .2s ease,border-color .2s ease}
+  .tvh-tab:hover{background:var(--tvh-tab-h)}
+  .tvh-tab img{width:40px;height:34px;object-fit:contain;flex:none}
+  .tvh-tab small{display:block;color:var(--tvh-muted);font-weight:500;font-size:11px}
+  .tvh-tab.is-active{background:rgba(239,123,48,.14);border-color:var(--o)}
+  .tvh-tab i{position:absolute;left:0;bottom:0;height:3px;width:0;background:var(--o)}
+  .tvh-tab.is-active i{animation:tvhBar var(--tvh-ms,6500ms) linear forwards}
+  .tvh.is-paused .tvh-tab.is-active i{animation-play-state:paused}
+  @keyframes tvhBar{to{width:100%}}
+  @media(max-width:991.98px){
+    .tvh-slide{grid-template-columns:1fr;min-height:0;padding:0 22px;text-align:center;gap:0}
+    .tvh-copy{padding:34px 0 0}.tvh-eb{justify-content:center}.tvh-copy p{margin:0 auto}.tvh-actions{justify-content:center}
+    .tvh-stage{min-height:0;aspect-ratio:1/.8;max-width:520px;width:100%;margin:0 auto 104px}
+    .tvh-tabs{width:calc(100% - 28px);justify-content:center}.tvh-tab{width:auto;flex:1;max-width:210px}
+  }
+  @media(max-width:575.98px){
+    .tvh h1,.tvh h2{font-size:clamp(2.1rem,10vw,2.6rem)}.tvh-eb{font-size:11px}
+    .tvh-btn{padding:13px 18px;font-size:13px}
+    .tvh-stage{aspect-ratio:1/.92;margin-bottom:84px}
+    .tvh-chip{font-size:11px;padding:8px 11px}.tvh-chip small{font-size:9px}.tvh-chip-1{top:4%}.tvh-chip-2{bottom:6%}
+    .tvh-tab{flex-direction:column;gap:4px;padding:8px 6px;text-align:center;font-size:12px}.tvh-tab small{display:none}.tvh-tab img{width:34px;height:28px}
+  }
+  @media(prefers-reduced-motion:reduce){.tvh-slide,.tvh-prod,.tvh-btn{transition:none}.tvh-tab.is-active i{animation:none;width:100%}}
+  </style>
+  <section class="tvh" id="thHeroVitrine" aria-roledescription="carousel" aria-label="Torcisão Trefilados">
+    <div class="tvh-grid" aria-hidden="true"></div>
+    <div class="tvh-slides">
+      <?php foreach ($hero_t['slides'] as $i => $s): $href = $hero_url($s['key'], $s['url']); $src = $hero_img . $s['img']; $tag = $i === 0 ? 'h1' : 'h2'; ?>
+      <article class="tvh-slide<?php echo $i === 0 ? ' is-active' : ''; ?>" data-tvh-slide aria-roledescription="slide"<?php echo $i === 0 ? '' : ' aria-hidden="true"'; ?>>
+        <div class="tvh-copy">
+          <div class="tvh-eb"><?php echo esc_html($hero_t['eyebrow']); ?></div>
+          <<?php echo $tag; ?>><?php echo esc_html($s['t1']); ?> <span><?php echo esc_html($s['t2']); ?></span></<?php echo $tag; ?>>
+          <p><?php echo esc_html($s['p']); ?></p>
+          <div class="tvh-actions">
+            <a class="tvh-btn tvh-btn-o" href="<?php echo esc_url($href); ?>"><?php echo esc_html($s['cta']); ?> <span aria-hidden="true">→</span></a>
+            <button type="button" class="tvh-btn tvh-btn-l js-home-quote" data-origin="home_hero_<?php echo esc_attr($s['key']); ?>"><?php echo esc_html($hero_t['quote']); ?></button>
+          </div>
+        </div>
+        <div class="tvh-stage">
+          <div class="tvh-ring" aria-hidden="true"></div><div class="tvh-ring" aria-hidden="true"></div>
+          <a class="tvh-prod tvh-prod-<?php echo esc_attr($s['key']); ?>" href="<?php echo esc_url($href); ?>" tabindex="-1"><img src="<?php echo esc_url($src . '.webp'); ?>" srcset="<?php echo esc_url($src . '-480.webp'); ?> 480w, <?php echo esc_url($src . '.webp'); ?> <?php echo (int) $s['w']; ?>w" sizes="(max-width:991px) 80vw, 560px" width="<?php echo (int) $s['w']; ?>" height="<?php echo (int) $s['h']; ?>" alt="<?php echo esc_attr($s['t1'] . ' ' . $s['t2'] . ' Torcisão'); ?>" <?php echo $i === 0 ? 'fetchpriority="high"' : 'loading="lazy"'; ?> decoding="async"></a>
+          <div class="tvh-chip tvh-chip-1"><small><?php echo esc_html($s['c1'][0]); ?></small><?php echo esc_html($s['c1'][1]); ?></div>
+          <div class="tvh-chip tvh-chip-2"><small><?php echo esc_html($s['c2'][0]); ?></small><?php echo esc_html($s['c2'][1]); ?></div>
+        </div>
+      </article>
+      <?php endforeach; ?>
     </div>
-    <div class="th-hero-shade"></div>
-    <div class="th-container th-hero-content">
-      <span class="th-eyebrow th-eyebrow-light">O aço que move o seu projeto começa aqui</span>
-      <h1>Descubra as soluções da <strong>Torcisão Trefilados</strong></h1>
-    </div>
-    <div class="th-hero-dots" aria-label="Navegação do destaque">
-      <button type="button" class="is-active" data-home-hero-dot="0" aria-label="Barras Trefiladas"></button>
-      <button type="button" data-home-hero-dot="1" aria-label="Haste de Aterramento"></button>
-      <button type="button" data-home-hero-dot="2" aria-label="Arames Trefilados"></button>
+    <div class="tvh-tabs" role="group" aria-label="<?php echo esc_attr($hero_t['nav']); ?>">
+      <?php foreach ($hero_t['slides'] as $i => $s): ?>
+      <button type="button" class="tvh-tab<?php echo $i === 0 ? ' is-active' : ''; ?>" data-tvh-tab="<?php echo (int) $i; ?>" aria-pressed="<?php echo $i === 0 ? 'true' : 'false'; ?>"><img src="<?php echo esc_url($hero_img . $s['img'] . '-thumb.webp'); ?>" alt="" width="40" height="34" decoding="async"><span><?php echo esc_html($s['tab']); ?><small><?php echo esc_html($s['tabs']); ?></small></span><i aria-hidden="true"></i></button>
+      <?php endforeach; ?>
     </div>
   </section>
+  <script>
+  (function(){
+    var root=document.getElementById('thHeroVitrine');if(!root)return;
+    var slides=root.querySelectorAll('[data-tvh-slide]'),tabs=root.querySelectorAll('[data-tvh-tab]'),ms=6500,cur=0,timer=null;
+    var still=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    root.style.setProperty('--tvh-ms',ms+'ms');
+    function show(i){cur=(i+slides.length)%slides.length;
+      slides.forEach(function(s,n){var on=n===cur;s.classList.toggle('is-active',on);if(on)s.removeAttribute('aria-hidden');else s.setAttribute('aria-hidden','true');s.querySelectorAll('a,button').forEach(function(el){if(on)el.removeAttribute('tabindex');else el.setAttribute('tabindex','-1');});});
+      tabs.forEach(function(t,n){var on=n===cur;t.setAttribute('aria-pressed',on?'true':'false');t.classList.remove('is-active');if(on){void t.offsetWidth;t.classList.add('is-active');}});}
+    function play(){clearInterval(timer);if(!still)timer=setInterval(function(){if(!root.classList.contains('is-paused'))show(cur+1);},ms);}
+    tabs.forEach(function(t,n){t.addEventListener('click',function(){show(n);play();});});
+    root.addEventListener('mouseenter',function(){root.classList.add('is-paused');});
+    root.addEventListener('mouseleave',function(){root.classList.remove('is-paused');});
+    root.addEventListener('focusin',function(){root.classList.add('is-paused');});
+    root.addEventListener('focusout',function(){root.classList.remove('is-paused');});
+    show(0);play();
+  })();
+  </script>
 
   <section class="th-section th-tools" id="ferramentas-tecnicas">
     <div class="th-container">
