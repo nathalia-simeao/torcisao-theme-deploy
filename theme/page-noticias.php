@@ -71,8 +71,16 @@ function torcisao_noticias_ago($ts) {
 .tor-news-empty{padding:34px;border-radius:22px;background:#fff;border:1px dashed rgba(24,25,27,.18);color:#5f656b;text-align:center}
 .tor-news-note{margin:26px 0 0;color:#8a8f94;font-size:.8rem;text-align:center}
 html[data-bs-theme="dark"] .tor-news-page{background:#101112;color:#f7f7f7}
-html[data-bs-theme="dark"] .tor-news-card,html[data-bs-theme="dark"] html[data-bs-theme="dark"] .tor-news-card--lead{background:linear-gradient(135deg,#2a1a10,#1c1d1f);border-color:rgba(239,123,48,.3)}
-html[data-bs-theme="dark"] html[data-bs-theme="dark"] .tor-news-live,html[data-bs-theme="dark"] .tor-news-meta,html[data-bs-theme="dark"] .tor-news-empty{color:#b9bec3}
+html[data-bs-theme="dark"] .tor-news-card{background:#232428;border-color:rgba(255,255,255,.09);box-shadow:0 14px 34px rgba(0,0,0,.35);color:#f4f4f5}
+html[data-bs-theme="dark"] .tor-news-card .tor-news-source{color:#ff9a57}
+html[data-bs-theme="dark"] .tor-news-card:hover{background:#2a2b30;border-color:#ef7b30;box-shadow:0 18px 44px rgba(0,0,0,.45),0 0 0 1px rgba(239,123,48,.35),0 0 28px rgba(239,123,48,.18)}
+html[data-bs-theme="dark"] .tor-news-card--lead{background:linear-gradient(135deg,#f08a3f,#d45d1c);border-color:transparent;color:#fff}
+html[data-bs-theme="dark"] .tor-news-card--lead .tor-news-source,html[data-bs-theme="dark"] .tor-news-card--lead .tor-news-meta,html[data-bs-theme="dark"] .tor-news-card--lead .tor-news-meta span:last-child{color:#fff}
+html[data-bs-theme="dark"] .tor-news-card--lead .tor-news-meta span:first-child{color:rgba(255,255,255,.82)}
+html[data-bs-theme="dark"] .tor-news-card h3,html[data-bs-theme="dark"] .tor-news-card h3 a{color:#f4f4f5}html[data-bs-theme="dark"] .tor-news-card--lead h3,html[data-bs-theme="dark"] .tor-news-card--lead h3 a{color:#fff}
+html[data-bs-theme="dark"] .tor-news-card--lead:hover{background:linear-gradient(135deg,#f39650,#dc6524);border-color:transparent;box-shadow:0 20px 48px rgba(239,123,48,.35)}
+html[data-bs-theme="dark"] .tor-news-empty{background:#232428;border-color:rgba(255,255,255,.12)}
+html[data-bs-theme="dark"] .tor-news-live,html[data-bs-theme="dark"] .tor-news-meta,html[data-bs-theme="dark"] .tor-news-empty{color:#b9bec3}
 html[data-bs-theme="dark"] .tor-news-own-list a{background:rgba(239,123,48,.12);color:#f7f7f7}html[data-bs-theme="dark"] .tor-news-own-list small{color:#d9b49c}
 html[data-bs-theme="dark"] .tor-news-live strong{color:#4ade80}
 @media(min-width:1400px){.tor-news-container{width:min(1560px,calc(100% - 96px))}.tor-news-grid,.tor-news-own-list{grid-template-columns:repeat(4,minmax(0,1fr))}}
