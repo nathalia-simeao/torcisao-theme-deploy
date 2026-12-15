@@ -388,6 +388,16 @@ body.home .tor-about-art .tz-particulas canvas{
   pointer-events:none;
   z-index:5;
 }
+/* Sem a linha cinza entre Missão/Visão/Valores e "Nosso crescimento..." e com
+ * menos espaço entre os dois blocos (dez/2026). */
+body.home .tor-about-container .tor-history{
+  border-top:0!important;
+  margin-top:28px!important;
+  padding-top:0!important;
+}
+@media(max-width:760px){
+  body.home .tor-about-container .tor-history{margin-top:22px!important}
+}
 @media(min-width:1051px){
   /* mantém a faixa livre à direita para a orelha de cotação */
   body.home .tor-about-art{padding-right:78px}
