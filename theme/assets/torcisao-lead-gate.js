@@ -23,6 +23,7 @@ const SID_KEY='torcisao_lead_sid_v1';
 const ENDPOINT='/wp-json/torcisao/v1/lead';
 const HISTORY_ENDPOINT='/wp-json/torcisao/v1/lead/history';
 const PHONE='551123349989';
+const LEAD_TTL=120*24*60*60*1000; /* 120 dias */
 
 /* ---------- idioma ---------- */
 function lang(){
@@ -134,8 +135,9 @@ function getLead(){
   if(memoryLead)return memoryLead;
   try{
     const raw=JSON.parse(localStorage.getItem(STORE_KEY)||'null');
-    /* identificação vale 30 dias (mesmo prazo do vínculo com o lead no servidor) */
-    if(raw&&raw.token&&raw.at&&Date.now()-raw.at<30*24*60*60*1000){memoryLead=raw;return raw;}
+    /* identificação vale 120 dias: quem já preencheu não precisa preencher
+       de novo nesse período; depois disso o cadastro é pedido outra vez */
+    if(raw&&raw.token&&raw.at&&Date.now()-raw.at<LEAD_TTL){memoryLead=raw;return raw;}
     if(raw)localStorage.removeItem(STORE_KEY);
   }catch(e){}
   return null;
