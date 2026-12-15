@@ -69,7 +69,7 @@ get_header();
       <article class="ta-product">
         <div class="ta-product-img"><img src="<?php echo esc_url($p['img']); ?>" alt="<?php echo esc_attr($p['name']); ?>" loading="lazy" decoding="async"></div>
         <div class="ta-product-body">
-          <small><?php echo esc_html($ta_line_name); ?></small>
+          <small class="ta-product-kicker"><?php echo esc_html($ta_line_name); ?></small>
           <h3><?php echo esc_html($p['short']); ?></h3>
           <p><?php echo esc_html($p['summary']); ?></p>
           <ul class="ta-specs"><?php foreach ($p['specs'] as $s): ?><li><?php echo esc_html($s); ?></li><?php endforeach; ?></ul>
@@ -112,7 +112,7 @@ get_header();
     <div class="ta-form-copy">
       <span class="hf-section-kicker">Cotação</span>
       <h2 class="hf-section-title">Solicite sua cotação</h2>
-      <p>Preencha o formulário com <?php echo esc_html($ta_quote_fields); ?>. O time comercial valida a especificação e retorna com preço e prazo.</p>
+      <p>Preencha o formulário com <?php echo esc_html($ta_quote_fields); ?>. Em seguida, o time comercial valida a especificação e retorna com preço e prazo.</p>
       <ul class="ta-check">
         <li><i class="bi bi-check2-circle"></i>Atendimento direto com a fábrica</li>
         <li><i class="bi bi-check2-circle"></i>Validação técnica da especificação</li>
@@ -154,7 +154,7 @@ get_header();
   <section class="hf-cta"><div class="hf-wrap"><div class="hf-cta-box">
     <div class="hf-cta-copy"><span class="hf-section-kicker">Atendimento comercial</span>
       <h2>Vamos cotar <?php echo $ta_line === 'arame' ? 'o seu' : 'a sua'; ?> <?php echo esc_html(mb_strtolower($ta_line_name)); ?> para <?php echo esc_html($ta['app']); ?>?</h2>
-      <p>Envie <?php echo esc_html($ta_quote_fields); ?>. O time Torcisão valida a especificação e retorna com preço e prazo.</p></div>
+      <p>Envie <?php echo esc_html($ta_quote_fields); ?>. Assim, o time Torcisão valida a especificação e retorna com preço e prazo.</p></div>
     <div class="hf-cta-side ta-cta-side">
       <a class="hf-btn hf-btn-primary js-ta-form-link" href="#cotacao" data-analytics-origin="aplicacao_cta" data-analytics-product="<?php echo esc_attr($ta_key); ?>"><i class="bi bi-clipboard-check"></i> Preencher formulário</a>
       <a class="hf-btn hf-btn-secondary" href="<?php echo esc_url($ta_wa); ?>" target="_blank" rel="noopener" data-analytics-origin="aplicacao_cta_whatsapp" data-analytics-product="<?php echo esc_attr($ta_key); ?>"><i class="bi bi-whatsapp"></i> Falar no WhatsApp</a>

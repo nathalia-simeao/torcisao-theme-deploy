@@ -80,14 +80,14 @@ $hf_seo_now = $hf_lang === 'pt' ? $hf_seo[$hf_initial] : ['', ''];
       <?php if ($hf_lang === 'pt') : ?>
       <div class="hf-aeo-quick" aria-label="Comparação rápida entre baixa e alta camada">
         <div class="hf-aeo-quick-title"><small>Comparação rápida</small><strong>Baixa camada x alta camada</strong></div>
-        <div class="hf-aeo-quick-item"><span>Baixa camada</span><strong>até 20 µm</strong><p>Opção com menor espessura de cobre. A escolha depende da aplicação e da especificação técnica do projeto.</p></div>
-        <div class="hf-aeo-quick-item"><span>Alta camada</span><strong>254 µm</strong><p>Camada nominal mais espessa de cobre, indicada quando essa condição é exigida na especificação do sistema.</p></div>
-        <div class="hf-aeo-quick-note"><strong>Referências técnicas</strong><p>Para SPDA, consulte a ABNT NBR 5419:2026. Para hastes de aço cobreado, verifique também a ABNT NBR 13571. Nos conectores da linha Torcisão, a referência publicada é a ABNT NBR 5370.</p></div>
+        <div class="hf-aeo-quick-item"><span>Baixa camada</span><strong>até 20 µm</strong><p>Opção com menor espessura de cobre. Em todo o caso, a escolha depende da aplicação e da especificação técnica do projeto.</p></div>
+        <div class="hf-aeo-quick-item"><span>Alta camada</span><strong>254 µm</strong><p>Por outro lado, tem camada nominal mais espessa de cobre, indicada quando essa condição é exigida na especificação do sistema.</p></div>
+        <div class="hf-aeo-quick-note"><strong>Referências técnicas</strong><p>Para SPDA, consulte primeiramente a ABNT NBR 5419:2026. Além disso, para hastes de aço cobreado, verifique a ABNT NBR 13571. Por fim, nos conectores da linha Torcisão, a referência publicada é a ABNT NBR 5370.</p></div>
       </div>
 
       <?php /* AEO: resumo técnico em texto fixo no HTML, para leitura por buscadores e assistentes de IA (não depende do JS do seletor). */ ?>
       <div class="hf-aeo-summary" id="resumo-tecnico" style="margin-top:28px">
-        <div class="hf-section-head" style="margin-bottom:18px"><span class="hf-section-kicker">Resumo técnico</span><h2 class="hf-section-title" style="font-size:clamp(1.5rem,2.2vw,2.1rem)">Hastes de aterramento direto da fábrica</h2><p class="hf-section-intro">A Torcisão Trefilados fabrica hastes de aterramento cobreadas de alta camada (254 µm) e baixa camada (20 µm), com venda direta para distribuidores, atacadistas, construtoras e instaladores de SPDA em todo o Brasil. Perfil redondo, acabamento trefilado com cobre, pacotes com 10 unidades. Tolerâncias sob consulta.</p></div>
+        <div class="hf-section-head" style="margin-bottom:18px"><span class="hf-section-kicker">Resumo técnico</span><h2 class="hf-section-title" style="font-size:clamp(1.5rem,2.2vw,2.1rem)">Hastes de aterramento direto da fábrica</h2><p class="hf-section-intro">A Torcisão Trefilados fabrica hastes de aterramento cobreadas de alta camada (254 µm) e baixa camada (20 µm), com venda direta para distribuidores, atacadistas, construtoras e instaladores de SPDA em todo o Brasil. Todas têm perfil redondo e acabamento trefilado com cobre; além disso, vêm em pacotes com 10 unidades. Tolerâncias sob consulta.</p></div>
         <div class="hf-spec-grid">
           <div class="hf-availability-card">
             <div class="hf-availability-head"><h3 class="hf-availability-title">Haste alta camada · 254 µm</h3><small>Núcleo de aço-carbono SAE 1010/1020, cobre eletrolítico com pureza ≥ 99,9%, conforme ABNT NBR 13571</small></div>
@@ -102,7 +102,7 @@ $hf_seo_now = $hf_lang === 'pt' ? $hf_seo[$hf_initial] : ['', ''];
             </table>
           </div>
           <div class="hf-availability-card">
-            <div class="hf-availability-head"><h3 class="hf-availability-title">Haste baixa camada · 20 µm</h3><small>Mesmo núcleo sólido de aço-carbono SAE 1010/1020 e mesmo processo de banho da alta camada</small></div>
+            <div class="hf-availability-head"><h3 class="hf-availability-title">Haste baixa camada · 20 µm</h3><small>Mesmo núcleo sólido de aço-carbono SAE 1010/1020, bem como o mesmo processo de banho da alta camada</small></div>
             <table class="hf-availability-table">
               <thead><tr><th>Diâmetro</th><th>Comprimentos</th></tr></thead>
               <tbody>
@@ -124,7 +124,7 @@ $hf_seo_now = $hf_lang === 'pt' ? $hf_seo[$hf_initial] : ['', ''];
               <tbody>
                 <tr><td>Haste alta camada (254 µm)</td><td>30 peças</td></tr>
                 <tr><td>Haste baixa camada (20 µm)</td><td>100 peças</td></tr>
-                <tr><td>Conectores grampo e olhal (ABNT NBR 5370)</td><td>Cotados no mesmo pedido das hastes</td></tr>
+                <tr><td>Conectores grampo e olhal (ABNT NBR 5370)</td><td>Cotados juntamente com as hastes, no mesmo pedido</td></tr>
               </tbody>
             </table>
           </div>
@@ -135,7 +135,7 @@ $hf_seo_now = $hf_lang === 'pt' ? $hf_seo[$hf_initial] : ['', ''];
               <tbody>
                 <tr><td>Material em estoque</td><td>Despacho conforme disponibilidade da bitola, do comprimento e da quantidade</td></tr>
                 <tr><td>Material sob produção</td><td>Conforme a programação da linha de trefilação e do banho de cobre</td></tr>
-                <tr><td>Pedido com urgência</td><td>Informe a data necessária na cotação: a equipe avalia uma condição de atendimento prioritário</td></tr>
+                <tr><td>Pedido com urgência</td><td>Para que a equipe avalie uma condição de atendimento prioritário, informe a data necessária na cotação</td></tr>
               </tbody>
             </table>
           </div>
@@ -158,11 +158,11 @@ $hf_seo_now = $hf_lang === 'pt' ? $hf_seo[$hf_initial] : ['', ''];
         <div class="hf-mini-faq-grid">
           <details>
             <summary>Qual a diferença entre baixa e alta camada?</summary>
-            <p>A Torcisão trabalha com opções de baixa camada, de até 20 mícrons, e alta camada, de 254 mícrons. A escolha deve seguir a especificação técnica e a condição de instalação do projeto; em aplicações de SPDA, confirme a exigência normativa com o responsável técnico.</p>
+            <p>A Torcisão trabalha com opções de baixa camada, de até 20 mícrons, e alta camada, de 254 mícrons. De qualquer forma, a escolha deve seguir a especificação técnica e a condição de instalação do projeto; em aplicações de SPDA, confirme a exigência normativa com o responsável técnico.</p>
           </details>
           <details>
             <summary>Quais normas consultar em projetos de SPDA?</summary>
-            <p>A ABNT NBR 5419:2026 trata da proteção contra descargas atmosféricas. Para hastes de aço cobreado, consulte também a ABNT NBR 13571. Para os conectores da linha Torcisão, a referência publicada é a ABNT NBR 5370. O memorial e o responsável técnico devem definir os requisitos aplicáveis ao projeto.</p>
+            <p>Em primeiro lugar, a ABNT NBR 5419:2026 trata da proteção contra descargas atmosféricas. Além disso, para hastes de aço cobreado, consulte a ABNT NBR 13571. Por fim, para os conectores da linha Torcisão, a referência publicada é a ABNT NBR 5370. Em todo o caso, o memorial e o responsável técnico devem definir os requisitos aplicáveis ao projeto.</p>
           </details>
           <details>
             <summary>O que informar para solicitar cotação?</summary>
@@ -178,7 +178,7 @@ $hf_seo_now = $hf_lang === 'pt' ? $hf_seo[$hf_initial] : ['', ''];
           </details>
           <details>
             <summary>Qual o prazo de entrega das hastes?</summary>
-            <p>O prazo é confirmado em cada proposta. Hastes em estoque têm o atendimento mais rápido; itens que dependem de trefilação ou banho de cobre seguem a programação da linha. Em caso de urgência, informe a data necessária na cotação para a equipe avaliar uma condição prioritária.</p>
+            <p>O prazo é confirmado em cada proposta. Hastes em estoque têm o atendimento mais rápido; itens que dependem de trefilação ou banho de cobre seguem a programação da linha. Em caso de urgência, informe a data necessária na cotação para que a equipe avalie uma condição prioritária.</p>
           </details>
           <details>
             <summary>A Torcisão vende direto para distribuidoras e revendas?</summary>
@@ -186,19 +186,19 @@ $hf_seo_now = $hf_lang === 'pt' ? $hf_seo[$hf_initial] : ['', ''];
           </details>
           <details>
             <summary>O que é haste de aterramento cobreada?</summary>
-            <p>É uma haste com núcleo sólido de aço-carbono revestido por uma camada de cobre. Na Torcisão, o núcleo é de aço SAE 1010/1020 e a camada de cobre pode ser baixa, de até 20 µm, ou alta, de 254 µm. A camada correta é a que o projeto especifica.</p>
+            <p>É uma haste com núcleo sólido de aço-carbono revestido por uma camada de cobre. Na Torcisão, o núcleo é de aço SAE 1010/1020 e a camada de cobre pode ser baixa, de até 20 µm, ou alta, de 254 µm. Em resumo, a camada correta é a que o projeto especifica.</p>
           </details>
           <details>
             <summary>A Torcisão fabrica haste de aterramento 5/8 x 2,40 m e 5/8 x 3,00 m?</summary>
-            <p>Sim. A haste de alta camada (254 µm) é fabricada em 5/8”, 1/2” e 3/4”, com 2,40 m e 3,00 m. O comprimento de 2,00 m é sob consulta. Na baixa camada (20 µm), os diâmetros vão de 9,00 a 15,40 mm.</p>
+            <p>Sim. A haste de alta camada (254 µm) é fabricada em 5/8”, 1/2” e 3/4”, com 2,40 m e 3,00 m. No entanto, o comprimento de 2,00 m é sob consulta. Por outro lado, na baixa camada (20 µm), os diâmetros vão de 9,00 a 15,40 mm.</p>
           </details>
           <details>
             <summary>Quando usar a haste de aterramento de 254 mícrons?</summary>
-            <p>A haste de alta camada, com 254 µm de cobre, é indicada quando essa condição é exigida na especificação do sistema. Em SPDA, confirme a exigência com o responsável técnico e com a ABNT NBR 5419:2026; para hastes de aço cobreado, consulte também a ABNT NBR 13571.</p>
+            <p>A haste de alta camada, com 254 µm de cobre, é indicada sempre que essa condição é exigida na especificação do sistema. Por isso, em SPDA, confirme a exigência com o responsável técnico e com a ABNT NBR 5419:2026; para hastes de aço cobreado, consulte também a ABNT NBR 13571.</p>
           </details>
           <details>
             <summary>Qual o preço da haste de aterramento?</summary>
-            <p>O preço depende da camada de cobre, da bitola, do comprimento e da quantidade. A Torcisão vende direto da fábrica, com lote mínimo de 30 peças na alta camada e de 100 peças na baixa camada. Envie esses dados na cotação para receber preço e prazo.</p>
+            <p>O preço depende da camada de cobre, da bitola, do comprimento e da quantidade. Além disso, a Torcisão vende direto da fábrica, com lote mínimo de 30 peças na alta camada e de 100 peças na baixa camada. Então, envie esses dados na cotação para receber preço e prazo.</p>
           </details>
         </div>
       </div>

@@ -83,7 +83,7 @@ if ($bf_ssr) {
     </div>
   </div></div></section>
 
-  <section class="hf-section" id="especificacoes"><div class="hf-wrap"><div class="hf-section-head"><span class="hf-section-kicker">Especificações</span><h2 class="hf-section-title">Dados técnicos para avaliar a aplicação</h2><p class="hf-section-intro">As referências abaixo reproduzem as informações publicadas pela Torcisão. Tolerâncias, composição, tratamento e demais requisitos devem ser confirmados conforme o desenho ou memorial do projeto.</p></div><div class="hf-spec-grid"><div class="hf-spec-card" id="bfSpecs"><?php if ($bf_ssr) : foreach ($bf_ssr['specs'] as $bf_spec) : ?><div class="hf-spec-row"><small><?php echo esc_html($bf_spec[0]); ?></small><strong><?php echo esc_html($bf_spec[1]); ?></strong></div><?php endforeach; endif; ?></div><div class="hf-availability-card"><div class="hf-availability-head"><strong>Faixa e fornecimento</strong><small>Referências da opção selecionada</small></div><div id="bfAvailability"><?php if ($bf_ssr) : ?><table class="hf-availability-table"><thead><tr><th>Referência</th><th>Informação</th></tr></thead><tbody><?php foreach ($bf_ssr['availability'] as $bf_row) : ?><tr><td><?php echo esc_html($bf_row[0]); ?></td><td><?php echo esc_html($bf_row[1]); ?></td></tr><?php endforeach; ?></tbody></table><?php endif; ?></div></div></div><?php if ($bf_lang === 'pt') : ?><div class="hf-aeo-quick" aria-label="Comparação rápida de acabamento e usinagem em barras trefiladas"><div class="hf-aeo-quick-title"><small>Comparação rápida</small><strong>Acabamento e usinagem</strong></div><div class="hf-aeo-quick-item"><span>Barra trefilada</span><strong>Precisão dimensional</strong><p>O trabalho a frio melhora acabamento e controle dimensional. A tolerância final deve seguir o desenho e a especificação do pedido.</p></div><div class="hf-aeo-quick-item"><span>Polida / reendireitada</span><strong>Etapa adicional</strong><p>Pode ser avaliada quando o projeto exige condição adicional de superfície ou retilineidade. Confirme acabamento e tolerância na cotação.</p></div><div class="hf-aeo-quick-item"><span>11SMn37</span><strong>Usinabilidade melhorada</strong><p>O aço ressulfurado favorece a formação e a quebra do cavaco em usinagem seriada. Bitola, tolerância e acabamento continuam sendo especificados separadamente.</p></div></div>
+  <section class="hf-section" id="especificacoes"><div class="hf-wrap"><div class="hf-section-head"><span class="hf-section-kicker">Especificações</span><h2 class="hf-section-title">Dados técnicos para avaliar a aplicação</h2><p class="hf-section-intro">As referências abaixo reproduzem as informações publicadas pela Torcisão. Tolerâncias, composição, tratamento e demais requisitos devem ser confirmados conforme o desenho ou memorial do projeto.</p></div><div class="hf-spec-grid"><div class="hf-spec-card" id="bfSpecs"><?php if ($bf_ssr) : foreach ($bf_ssr['specs'] as $bf_spec) : ?><div class="hf-spec-row"><small><?php echo esc_html($bf_spec[0]); ?></small><strong><?php echo esc_html($bf_spec[1]); ?></strong></div><?php endforeach; endif; ?></div><div class="hf-availability-card"><div class="hf-availability-head"><strong>Faixa e fornecimento</strong><small>Referências da opção selecionada</small></div><div id="bfAvailability"><?php if ($bf_ssr) : ?><table class="hf-availability-table"><thead><tr><th>Referência</th><th>Informação</th></tr></thead><tbody><?php foreach ($bf_ssr['availability'] as $bf_row) : ?><tr><td><?php echo esc_html($bf_row[0]); ?></td><td><?php echo esc_html($bf_row[1]); ?></td></tr><?php endforeach; ?></tbody></table><?php endif; ?></div></div></div><?php if ($bf_lang === 'pt') : ?><div class="hf-aeo-quick" aria-label="Comparação rápida de acabamento e usinagem em barras trefiladas"><div class="hf-aeo-quick-title"><small>Comparação rápida</small><strong>Acabamento e usinagem</strong></div><div class="hf-aeo-quick-item"><span>Barra trefilada</span><strong>Precisão dimensional</strong><p>O trabalho a frio melhora acabamento e controle dimensional. Contudo, a tolerância final deve seguir o desenho e a especificação do pedido.</p></div><div class="hf-aeo-quick-item"><span>Polida / reendireitada</span><strong>Etapa adicional</strong><p>Pode ser avaliada quando o projeto exige condição adicional de superfície ou retilineidade. Por isso, confirme acabamento e tolerância na cotação.</p></div><div class="hf-aeo-quick-item"><span>11SMn37</span><strong>Usinabilidade melhorada</strong><p>O aço ressulfurado favorece a formação e a quebra do cavaco em usinagem seriada. Ainda assim, bitola, tolerância e acabamento continuam sendo especificados separadamente.</p></div></div>
 
       <?php /* AEO: resumo técnico em texto fixo no HTML, para leitura por buscadores e assistentes de IA (não depende do JS do seletor). */ ?>
       <div class="hf-aeo-summary" id="resumo-tecnico" style="margin-top:28px">
@@ -108,7 +108,7 @@ if ($bf_ssr) {
               <tbody>
                 <tr><td>Material em estoque</td><td>Despacho conforme disponibilidade da liga, da bitola e do acabamento</td></tr>
                 <tr><td>Material sob produção</td><td>Conforme a programação da linha; reendireitado e polido exige etapas adicionais</td></tr>
-                <tr><td>Pedido com urgência</td><td>Informe a data necessária na cotação: a equipe avalia uma condição de atendimento prioritário</td></tr>
+                <tr><td>Pedido com urgência</td><td>Para que a equipe avalie uma condição de atendimento prioritário, informe a data necessária na cotação</td></tr>
                 <tr><td>Lote mínimo</td><td>500 kg por pedido</td></tr>
                 <tr><td>Tolerância</td><td>Sob consulta</td></tr>
               </tbody>
@@ -126,31 +126,31 @@ if ($bf_ssr) {
   <div class="hf-mini-faq-grid">
     <details>
       <summary>O que é barra trefilada e como ela é produzida?</summary>
-      <p>Barra trefilada é um perfil de aço obtido por trefilação a frio. Nesse processo, o material passa por uma matriz para reduzir e controlar sua seção, melhorando precisão dimensional e acabamento superficial. A escolha do aço, da bitola, da tolerância e do acabamento deve seguir a aplicação da peça.</p>
+      <p>Barra trefilada é um perfil de aço obtido por trefilação a frio. Nesse processo, o material passa por uma matriz para reduzir e controlar sua seção, melhorando precisão dimensional e acabamento superficial. Assim, a escolha do aço, da bitola, da tolerância e do acabamento deve seguir a aplicação da peça.</p>
     </details>
     <details>
       <summary>A Torcisão fabrica barra redonda trefilada?</summary>
-      <p>Sim. Toda a linha de barras trefiladas da Torcisão é em perfil redondo: baixo teor de carbono (SAE 1004 a 1020), de 2,00 a 15,88 mm; médio (SAE 1035 a 1050), alto (SAE 1060 a 1090) e aço ressulfurado 11SMn37, de 4,76 a 15,88 mm. Tolerância e acabamento são confirmados na cotação.</p>
+      <p>Sim. Toda a linha de barras trefiladas da Torcisão é em perfil redondo: baixo teor de carbono (SAE 1004 a 1020), de 2,00 a 15,88 mm; médio (SAE 1035 a 1050), alto (SAE 1060 a 1090) e aço ressulfurado 11SMn37, de 4,76 a 15,88 mm. Além disso, tolerância e acabamento são confirmados na cotação.</p>
     </details>
     <details>
       <summary>A Torcisão fornece aço trefilado 1020 redondo?</summary>
-      <p>Sim. O aço SAE 1020 faz parte da linha de baixo teor de carbono (SAE 1004 a 1020), fornecida como barra redonda trefilada em bitolas de 2,00 a 15,88 mm. Informe bitola, comprimento, quantidade e acabamento para confirmar disponibilidade e prazo.</p>
+      <p>Sim. O aço SAE 1020 faz parte da linha de baixo teor de carbono (SAE 1004 a 1020), fornecida como barra redonda trefilada em bitolas de 2,00 a 15,88 mm. Então, informe bitola, comprimento, quantidade e acabamento para confirmar disponibilidade e prazo.</p>
     </details>
     <details>
       <summary>Barra trefilada é o mesmo que ferro trefilado?</summary>
-      <p>No dia a dia, muita gente chama a barra de aço trefilada de ferro trefilado ou ferro redondo trefilado. O material é aço-carbono trefilado a frio. Na cotação, o que define o produto é o aço, a bitola e o acabamento.</p>
+      <p>No dia a dia, muita gente chama a barra de aço trefilada de ferro trefilado ou ferro redondo trefilado. Contudo, o material é aço-carbono trefilado a frio. Por isso, na cotação, o que define o produto é o aço, a bitola e o acabamento.</p>
     </details>
     <details>
       <summary>Quais as vantagens do aço 11SMn37 na usinagem?</summary>
-      <p>O 11SMn37 é um aço ressulfurado de usinabilidade melhorada. O enxofre controlado favorece inclusões de sulfeto de manganês, que ajudam na formação e na quebra do cavaco durante operações de corte. Em usinagem seriada, isso pode contribuir para maior estabilidade do processo e produtividade. O resultado final também depende da peça, ferramenta, lubrificação, parâmetros de usinagem e condição de fornecimento.</p>
+      <p>O 11SMn37 é um aço ressulfurado de usinabilidade melhorada. O enxofre controlado favorece inclusões de sulfeto de manganês, que ajudam na formação e na quebra do cavaco durante operações de corte. Assim, em usinagem seriada, isso pode contribuir para maior estabilidade do processo e produtividade. Contudo, o resultado final também depende da peça, ferramenta, lubrificação, parâmetros de usinagem e condição de fornecimento.</p>
     </details>
     <details>
       <summary>Qual a diferença entre barra trefilada, polida e reendireitada?</summary>
-      <p>A barra trefilada passa por trabalho a frio para melhorar controle dimensional e condição superficial. Quando o projeto exige requisitos adicionais de retilineidade ou superfície, podem ser avaliadas etapas de reendireitamento e polimento. Diâmetro, ovalização, retilineidade, rugosidade, comprimento e tolerância devem seguir o desenho e a especificação do pedido.</p>
+      <p>A barra trefilada passa por trabalho a frio para melhorar controle dimensional e condição superficial. Quando o projeto exige requisitos adicionais de retilineidade ou superfície, podem ser avaliadas etapas de reendireitamento e polimento. Em todo o caso, diâmetro, ovalização, retilineidade, rugosidade, comprimento e tolerância devem seguir o desenho e a especificação do pedido.</p>
     </details>
     <details>
       <summary>Como escolher entre barras BTC, MTC e ATC?</summary>
-      <p>O teor de carbono é um dos fatores de seleção. Aços de baixo teor de carbono costumam ser avaliados quando conformabilidade, ductilidade ou soldabilidade têm maior peso. Faixas intermediárias podem equilibrar resistência e processamento. Aços de maior teor de carbono entram em aplicações que exigem maior dureza, resistência ao desgaste ou resposta a tratamento térmico. Para peças críticas, considere também fadiga, usinagem, acabamento e propriedades finais.</p>
+      <p>O teor de carbono é um dos fatores de seleção. Aços de baixo teor de carbono costumam ser avaliados quando conformabilidade, ductilidade ou soldabilidade têm maior peso. Por outro lado, faixas intermediárias podem equilibrar resistência e processamento. Aços de maior teor de carbono entram em aplicações que exigem maior dureza, resistência ao desgaste ou resposta a tratamento térmico. Além disso, para peças críticas, considere fadiga, usinagem, acabamento e propriedades finais.</p>
     </details>
     <details>
       <summary>O que enviar para uma cotação técnica de barras trefiladas?</summary>
@@ -158,11 +158,11 @@ if ($bf_ssr) {
     </details>
     <details>
       <summary>Onde comprar barra trefilada 11SMn37 no Brasil?</summary>
-      <p>A Torcisão fabrica e fornece barras trefiladas em aço ressulfurado 11SMn37 para clientes industriais. A empresa está localizada em São Paulo e atende demandas B2B em diferentes regiões. Na linha 11SMn37, trabalha com perfil redondo e bitolas de 4,76 mm a 15,88 mm. Tolerância, acabamento, quantidade, disponibilidade e prazo são confirmados em cada cotação.</p>
+      <p>A Torcisão fabrica e fornece barras trefiladas em aço ressulfurado 11SMn37 para clientes industriais. A empresa está localizada em São Paulo e atende demandas B2B em diferentes regiões. Na linha 11SMn37, trabalha com perfil redondo e bitolas de 4,76 mm a 15,88 mm. Por fim, tolerância, acabamento, quantidade, disponibilidade e prazo são confirmados em cada cotação.</p>
     </details>
     <details>
       <summary>Existe barra 11SMn37 a pronta entrega?</summary>
-      <p>Estoque industrial é dinâmico. Por isso, a Torcisão verifica a disponibilidade real da bitola, acabamento e quantidade no momento da consulta. Quando o prazo for crítico, informe isso já na cotação.</p>
+      <p>Estoque industrial é dinâmico. Por isso, a Torcisão verifica a disponibilidade real da bitola, acabamento e quantidade no momento da consulta. Sempre que o prazo for crítico, informe isso já na cotação.</p>
     </details>
     <details>
       <summary>Qual o prazo de entrega de barras trefiladas para pedidos urgentes?</summary>
@@ -174,7 +174,7 @@ if ($bf_ssr) {
     </details>
     <details>
       <summary>Quais aplicações usam barras trefiladas?</summary>
-      <p>Barras trefiladas podem ser avaliadas para pinos, pistões, bujões, válvulas, porcas, componentes automotivos e itens de sistemas hidráulicos e pneumáticos. O aço e a condição de fornecimento devem acompanhar os requisitos mecânicos, de usinagem e acabamento da peça.</p>
+      <p>Barras trefiladas podem ser avaliadas para pinos, pistões, bujões, válvulas, porcas, componentes automotivos e itens de sistemas hidráulicos e pneumáticos. De todo modo, o aço e a condição de fornecimento devem acompanhar os requisitos mecânicos, de usinagem e acabamento da peça.</p>
     </details>
     <details>
       <summary>Como comparar custo-benefício entre fabricantes?</summary>
