@@ -398,6 +398,15 @@ body.home .tor-about-container .tor-history{
 @media(max-width:760px){
   body.home .tor-about-container .tor-history{margin-top:22px!important}
 }
+/* Ícone de Missão/Visão/Valores limpo, sem o quadradinho/sombra de fundo
+ * (aparecia principalmente no modo escuro). Vale para normal, hover e foco. */
+html body.home .tor-about-copy .tor-mvv-list .tor-mvv-btn i,
+html body.home .tor-about-copy .tor-mvv-list .tor-mvv-btn:hover i,
+html body.home .tor-about-copy .tor-mvv-list .tor-mvv-btn:focus-visible i{
+  background:transparent!important;
+  box-shadow:none!important;
+  border-radius:0!important;
+}
 @media(min-width:1051px){
   /* mantém a faixa livre à direita para a orelha de cotação */
   body.home .tor-about-art{padding-right:78px}
