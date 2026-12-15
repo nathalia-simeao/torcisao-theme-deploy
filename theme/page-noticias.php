@@ -39,19 +39,15 @@ function torcisao_noticias_ago($ts) {
 }
 ?>
 <style>
-.tor-news-page{padding-top:40px;background:var(--th-bg,#f5f3f1);color:var(--th-ink,#18191b);min-height:70vh}
+.tor-news-page{padding-top:0;background:var(--th-bg,#f5f3f1);color:var(--th-ink,#18191b);min-height:70vh}
 .tor-news-container{width:min(1180px,calc(100% - 48px));margin:0 auto}
-.tor-news-hero{padding:26px 0 22px;border-bottom:1px solid rgba(24,25,27,.08)}
 .tor-news-sr{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .tor-news-live{display:inline-flex;align-items:baseline;flex-wrap:wrap;row-gap:2px;gap:9px;margin-top:10px;color:#5f656b;font-size:.82rem;font-weight:600}
 .tor-news-live strong{white-space:nowrap;color:#1f9d55;font-weight:800;letter-spacing:.04em;text-transform:uppercase;font-size:.72rem}
 .tor-news-live i{align-self:center;position:relative;width:9px;height:9px;border-radius:50%;background:#22c55e;flex:0 0 9px}
 .tor-news-live i:after{content:"";position:absolute;inset:0;border-radius:50%;background:#22c55e;animation:torNewsPulse 1.8s ease-out infinite}
 @keyframes torNewsPulse{0%{transform:scale(1);opacity:.65}100%{transform:scale(2.8);opacity:0}}
-.tor-news-search{max-width:640px;margin:0 auto;display:flex;background:#fff;border:1px solid rgba(24,25,27,.10);border-radius:999px;padding:6px;box-shadow:0 14px 35px rgba(24,25,27,.07)}
-.tor-news-search input{flex:1;min-width:0;border:0;background:transparent;padding:0 18px;font:500 .95rem/1.2 Montserrat,sans-serif;outline:0;color:#18191b}
-.tor-news-search button{border:0;border-radius:999px;background:#ef7b30;color:#fff;font-weight:800;padding:14px 24px;cursor:pointer}
-.tor-news-body{padding:34px 0 74px}
+.tor-news-body{padding:28px 0 74px}
 .tor-news-head{display:flex;flex-direction:column;align-items:flex-start;margin:0 0 22px}
 .tor-news-head h2{margin:0;font-size:clamp(1.6rem,3vw,2.3rem);font-weight:800;letter-spacing:-.03em}
 .tor-news-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
@@ -75,27 +71,19 @@ function torcisao_noticias_ago($ts) {
 .tor-news-empty{padding:34px;border-radius:22px;background:#fff;border:1px dashed rgba(24,25,27,.18);color:#5f656b;text-align:center}
 .tor-news-note{margin:26px 0 0;color:#8a8f94;font-size:.8rem;text-align:center}
 html[data-bs-theme="dark"] .tor-news-page{background:#101112;color:#f7f7f7}
-html[data-bs-theme="dark"] .tor-news-card,html[data-bs-theme="dark"] .tor-news-search,html[data-bs-theme="dark"] .tor-news-empty{background:#1c1d1f;border-color:rgba(255,255,255,.1)}
-html[data-bs-theme="dark"] .tor-news-card--lead{background:linear-gradient(135deg,#2a1a10,#1c1d1f);border-color:rgba(239,123,48,.3)}
-html[data-bs-theme="dark"] .tor-news-search input{color:#fff}
-html[data-bs-theme="dark"] .tor-news-live,html[data-bs-theme="dark"] .tor-news-meta,html[data-bs-theme="dark"] .tor-news-empty{color:#b9bec3}
+html[data-bs-theme="dark"] .tor-news-card,html[data-bs-theme="dark"] html[data-bs-theme="dark"] .tor-news-card--lead{background:linear-gradient(135deg,#2a1a10,#1c1d1f);border-color:rgba(239,123,48,.3)}
+html[data-bs-theme="dark"] html[data-bs-theme="dark"] .tor-news-live,html[data-bs-theme="dark"] .tor-news-meta,html[data-bs-theme="dark"] .tor-news-empty{color:#b9bec3}
 html[data-bs-theme="dark"] .tor-news-own-list a{background:rgba(239,123,48,.12);color:#f7f7f7}html[data-bs-theme="dark"] .tor-news-own-list small{color:#d9b49c}
 html[data-bs-theme="dark"] .tor-news-live strong{color:#4ade80}
 @media(min-width:1400px){.tor-news-container{width:min(1560px,calc(100% - 96px))}.tor-news-grid,.tor-news-own-list{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:1000px){.tor-news-grid,.tor-news-own-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:640px){.tor-news-page{padding-top:28px}.tor-news-container{width:min(100% - 28px,1180px)}.tor-news-grid,.tor-news-own-list{grid-template-columns:1fr}.tor-news-card{min-height:0}.tor-news-meta{margin-top:6px}.tor-news-card--lead{grid-column:auto}.tor-news-card--lead h3{font-size:1.25rem}.tor-news-search button{padding:13px 18px}.tor-news-body{padding-top:32px}}
+@media(max-width:640px){.tor-news-page{padding-top:0}.tor-news-container{width:min(100% - 28px,1180px)}.tor-news-grid,.tor-news-own-list{grid-template-columns:1fr}.tor-news-card{min-height:0}.tor-news-meta{margin-top:6px}.tor-news-card--lead{grid-column:auto}.tor-news-card--lead h3{font-size:1.25rem}.tor-news-body{padding-top:22px}}
 @media(prefers-reduced-motion:reduce){.tor-news-card{transition:none}.tor-news-live i:after{animation:none}}
 </style>
 <main class="tor-news-page">
-    <section class="tor-news-hero"><div class="tor-news-container">
-        <h1 class="tor-news-sr">Notícias do Aço: siderurgia e indústria do aço no Brasil</h1>
-        <form class="tor-news-search" role="search" method="get" action="<?php echo esc_url(get_permalink()); ?>">
-            <input type="text" name="busca" placeholder="Buscar nas notícias..." aria-label="Buscar nas notícias" value="<?php echo esc_attr($search); ?>">
-            <button type="submit">Buscar</button>
-        </form>
-    </div></section>
 
     <section class="tor-news-body"><div class="tor-news-container">
+        <h1 class="tor-news-sr">Notícias do Aço: siderurgia e indústria do aço no Brasil</h1>
         <?php if ($own && $own->have_posts()) : ?>
         <div class="tor-news-own">
             <div class="tor-news-head"><h2>Da Torcisão</h2></div>
