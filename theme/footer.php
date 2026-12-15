@@ -116,7 +116,13 @@ $t = $footer_copy[$footer_lang] ?? $footer_copy['pt'];
             Rua Francisco Pedroso de Toledo, 138/166<br>Vila Liviero - São Paulo/SP<br>CEP: 04185-150
           </a>
           <div class="tor-footer-map" aria-label="Mapa interativo da Torcisão Trefilados">
-            <iframe title="Localização da Torcisão Trefilados" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen src="https://www.google.com/maps?q=Rua%20Francisco%20Pedroso%20de%20Toledo%20138%2C%20Vila%20Livieiro%2C%20S%C3%A3o%20Paulo%20SP%2004185-150&z=16&output=embed"></iframe>
+            <?php /* Mapa sob demanda: o iframe do Google só entra quando o rodapé aparece na tela
+                     (ou no clique). Antes ele carregava junto com a página, deixava tudo lento e,
+                     montado com o rodapé ainda sem largura final, aparecia cortado numa faixa. */ ?>
+            <button type="button" class="tor-footer-map-facade" data-map-src="https://www.google.com/maps?q=Rua%20Francisco%20Pedroso%20de%20Toledo%20138%2C%20Vila%20Livieiro%2C%20S%C3%A3o%20Paulo%20SP%2004185-150&amp;z=16&amp;output=embed" aria-label="Carregar mapa da Torcisão Trefilados">
+              <span class="tor-footer-map-pin" aria-hidden="true"><i class="bi bi-geo-alt-fill"></i></span>
+              <span class="tor-footer-map-cta">Ver no mapa</span>
+            </button>
           </div>
           <div class="tor-footer-map-hint"><i class="bi bi-arrows-move"></i> Arraste o mapa e use os controles para ampliar ou reduzir.</div>
         </section>
