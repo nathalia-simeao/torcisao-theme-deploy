@@ -64,7 +64,7 @@ near('#produtos',async()=>{
 near('#qualidade',()=>load('torcisao-quality-recovery.js','20260924-1'),'420px');
 near('#numeros',()=>load('torcisao-social-proof.js','20260924-1'),'420px');
 near('#quem-somos',async()=>{
-  await load('torcisao-about-history.js','20261215-3');
+  await load('torcisao-about-history.js','20261215-mvv1');
   await load('torcisao-timeline-mobile.js','20260924-1');
 },'420px');
 
