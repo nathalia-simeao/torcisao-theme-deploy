@@ -915,6 +915,10 @@ if (file_exists($torcisao_conteudos_file)) require_once $torcisao_conteudos_file
 $torcisao_noticias_aco_file = get_template_directory().'/inc/torcisao-noticias-aco.php';
 if (file_exists($torcisao_noticias_aco_file)) require_once $torcisao_noticias_aco_file;
 
+/* 2026-12 · Favicon: logo escura no navegador claro, branca no navegador escuro */
+$torcisao_favicon_file = get_template_directory().'/inc/torcisao-favicon.php';
+if (file_exists($torcisao_favicon_file)) require_once $torcisao_favicon_file;
+
 /* Blog: a consulta principal da página de posts usa os mesmos 6 posts por página
    da listagem do tema (page-blog.php). Com 10 (padrão de Configurações > Leitura),
    /blog/page/2/ dava 404 mesmo com o link "Próxima" aparecendo. */
