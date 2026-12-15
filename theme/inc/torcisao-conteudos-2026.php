@@ -41,8 +41,9 @@ function torcisao_instrucoes_videos() {
     return apply_filters('torcisao_instrucoes_videos', [
         [
             'id' => 'NOKKsdAQGbk',
-            'title' => 'Vídeo de orientação Torcisão',
-            'text' => 'Orientações da equipe Torcisão sobre o nosso material, para você aproveitar ao máximo a qualidade de cada produto.',
+            'title' => 'Identificação das pontas para desbobinamento',
+            'text' => 'Como encontrar a ponta certa do rolo de arame trefilado antes de desbobinar. A identificação feita na fábrica, dentro do padrão de qualidade Torcisão, faz o arame sair sem embaraçar, evita perda de material e paradas na sua produção.',
+            'product' => ['label' => 'Arame trefilado', 'url' => '/arame-trefilado/'],
         ],
     ]);
 }
@@ -127,7 +128,7 @@ add_action('wp_head', function () {
             '@type' => 'VideoObject',
             'name' => $v['title'],
             'description' => $v['text'],
-            'thumbnailUrl' => 'https://i.ytimg.com/vi/' . $v['id'] . '/hqdefault.jpg',
+            'thumbnailUrl' => 'https://i.ytimg.com/vi/' . $v['id'] . '/maxresdefault.jpg',
             'embedUrl' => 'https://www.youtube-nocookie.com/embed/' . $v['id'],
             'contentUrl' => 'https://www.youtube.com/watch?v=' . $v['id'],
             'uploadDate' => get_the_date('c', get_queried_object_id()),

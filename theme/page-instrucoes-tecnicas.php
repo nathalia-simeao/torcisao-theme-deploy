@@ -25,7 +25,7 @@ if (!function_exists('torcisao_instrucoes_video_html')) {
         ob_start(); ?>
         <div class="tor-it-player" data-yt="<?php echo esc_attr($id); ?>">
             <button type="button" class="tor-it-play" aria-label="<?php echo esc_attr('Assistir: ' . $title); ?>">
-                <img src="https://i.ytimg.com/vi/<?php echo esc_attr($id); ?>/hqdefault.jpg" alt="" width="480" height="360" <?php echo $eager ? 'fetchpriority="high"' : 'loading="lazy"'; ?> decoding="async">
+                <img src="https://i.ytimg.com/vi/<?php echo esc_attr($id); ?>/maxresdefault.jpg" onload="if(this.naturalWidth<200&&!this.dataset.f){this.dataset.f=1;this.src=this.src.replace('maxresdefault','sddefault');}" onerror="if(!this.dataset.f){this.dataset.f=1;this.src=this.src.replace('maxresdefault','sddefault');}" alt="" width="1280" height="720" <?php echo $eager ? 'fetchpriority="high"' : 'loading="lazy"'; ?> decoding="async">
                 <span class="tor-it-play-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span>
             </button>
             <noscript><a href="https://www.youtube.com/watch?v=<?php echo esc_attr($id); ?>" target="_blank" rel="noopener">Assistir no YouTube</a></noscript>
@@ -42,21 +42,25 @@ if (!function_exists('torcisao_instrucoes_video_html')) {
 .tor-it-hero h1{margin:16px 0 0;font-size:clamp(2.2rem,4vw,3.25rem);line-height:1.05;font-weight:800;letter-spacing:-.04em;color:#ef7b30}
 .tor-it-hero p{max-width:680px;margin:18px auto 0;color:#747a80;font-size:1.05rem;line-height:1.6}
 .tor-it-main{padding:8px 0 74px}
-.tor-it-feature{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(280px,1fr);gap:0;background:#fff;border:1px solid rgba(24,25,27,.09);border-radius:28px;overflow:hidden;box-shadow:0 16px 38px rgba(24,25,27,.06)}
+.tor-it-feature{display:grid;grid-template-columns:1fr;max-width:1000px;margin:0 auto;background:#fff;border:1px solid rgba(24,25,27,.09);border-radius:28px;overflow:hidden;box-shadow:0 16px 38px rgba(24,25,27,.06)}
 .tor-it-player{position:relative;aspect-ratio:16/9;background:#111;min-width:0}
 .tor-it-player iframe,.tor-it-play,.tor-it-play img{position:absolute;inset:0;width:100%;height:100%;border:0}
 .tor-it-play{padding:0;cursor:pointer;background:#111;display:block}
-.tor-it-play img{object-fit:cover;opacity:.92;transition:opacity .2s ease}
+.tor-it-play img{object-fit:cover;opacity:.96;transition:opacity .2s ease}
+.tor-it-tags{display:flex;flex-wrap:wrap;gap:8px}
+.tor-it-kicker--product{background:#ef7b30;color:#fff;text-decoration:none}.tor-it-kicker--product:hover{background:#e0661c;color:#fff}
+.tor-it-kicker--soft{background:rgba(24,25,27,.06);color:#5f656b}
 .tor-it-play:hover img,.tor-it-play:focus-visible img{opacity:1}
 .tor-it-play-icon{position:absolute;left:50%;top:50%;width:76px;height:76px;transform:translate(-50%,-50%);display:grid;place-items:center;border-radius:50%;background:#ef7b30;color:#fff;box-shadow:0 14px 34px rgba(0,0,0,.28);transition:transform .2s ease}
 .tor-it-play-icon svg{width:32px;height:32px;margin-left:4px}
 .tor-it-play:hover .tor-it-play-icon,.tor-it-play:focus-visible .tor-it-play-icon{transform:translate(-50%,-50%) scale(1.07)}
 .tor-it-play:focus-visible{outline:3px solid #ef7b30;outline-offset:-3px}
-.tor-it-feature-body{padding:32px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.tor-it-feature-body{padding:30px 34px 34px;display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:12px 40px;align-items:start}
+.tor-it-feature-copy{display:flex;flex-direction:column;align-items:flex-start;min-width:0}
 .tor-it-feature-body h2{margin:12px 0 10px;font-size:1.6rem;line-height:1.15;font-weight:800;letter-spacing:-.02em}
 .tor-it-feature-body p{margin:0;color:#5f656b;line-height:1.7}
-.tor-it-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px;align-self:stretch}
-.tor-it-btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;border-radius:999px;padding:0 22px;font-weight:800;font-size:.9rem;text-decoration:none;background:#ef7b30;color:#fff}
+.tor-it-actions{display:grid;grid-template-columns:1fr;gap:10px;align-self:center}
+.tor-it-btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border-radius:999px;padding:0 22px;font-weight:800;font-size:.9rem;text-decoration:none;background:#ef7b30;color:#fff}
 .tor-it-btn--ghost{background:transparent;color:#ef6f21;border:1px solid rgba(239,123,48,.45)}
 .tor-it-btn:hover{filter:brightness(1.05);color:#fff}.tor-it-btn--ghost:hover{background:#fff1e8;color:#ef6f21}
 .tor-it-more{margin-top:46px}
@@ -71,9 +75,9 @@ html[data-bs-theme="dark"] .tor-it-page{background:#101112;color:#f7f7f7}
 html[data-bs-theme="dark"] .tor-it-feature,html[data-bs-theme="dark"] .tor-it-card,html[data-bs-theme="dark"] .tor-it-content{background:#1c1d1f;border-color:rgba(255,255,255,.1)}
 html[data-bs-theme="dark"] .tor-it-hero p,html[data-bs-theme="dark"] .tor-it-feature-body p,html[data-bs-theme="dark"] .tor-it-card-body p,html[data-bs-theme="dark"] .tor-it-content{color:#b9bec3}
 html[data-bs-theme="dark"] .tor-it-content h2,html[data-bs-theme="dark"] .tor-it-content h3{color:#f7f7f7}
-html[data-bs-theme="dark"] .tor-it-kicker{background:rgba(239,123,48,.16)}
-@media(max-width:900px){.tor-it-page{padding-top:28px}.tor-it-feature{grid-template-columns:1fr}.tor-it-feature-body{padding:24px}}
-@media(max-width:620px){.tor-it-container{width:min(100% - 28px,1180px)}.tor-it-hero{padding:34px 0 26px}.tor-it-play-icon{width:62px;height:62px}.tor-it-content{padding:22px}.tor-it-btn{flex:1 1 100%;justify-content:center}}
+html[data-bs-theme="dark"] .tor-it-kicker{background:rgba(239,123,48,.16)}html[data-bs-theme="dark"] .tor-it-kicker--product{background:#ef7b30;color:#fff}html[data-bs-theme="dark"] .tor-it-kicker--soft{background:rgba(255,255,255,.08);color:#c9cdd1}
+@media(max-width:900px){.tor-it-page{padding-top:28px}.tor-it-feature-body{grid-template-columns:1fr;padding:24px}.tor-it-actions{margin-top:12px}}
+@media(max-width:620px){.tor-it-container{width:min(100% - 28px,1180px)}.tor-it-hero{padding:34px 0 26px}.tor-it-play-icon{width:62px;height:62px}.tor-it-content{padding:22px}}
 @media(prefers-reduced-motion:reduce){.tor-it-play img,.tor-it-play-icon{transition:none}}
 </style>
 <main class="tor-it-page">
@@ -88,9 +92,14 @@ html[data-bs-theme="dark"] .tor-it-kicker{background:rgba(239,123,48,.16)}
         <article class="tor-it-feature">
             <?php echo torcisao_instrucoes_video_html($featured, true); ?>
             <div class="tor-it-feature-body">
-                <span class="tor-it-kicker">Vídeo</span>
+                <div class="tor-it-feature-copy">
+                <div class="tor-it-tags">
+                    <?php if (!empty($featured['product'])) : ?><a class="tor-it-kicker tor-it-kicker--product" href="<?php echo esc_url(home_url($featured['product']['url'])); ?>"><?php echo esc_html($featured['product']['label']); ?></a><?php endif; ?>
+                    <span class="tor-it-kicker tor-it-kicker--soft">Vídeo</span>
+                </div>
                 <h2><?php echo esc_html($featured['title']); ?></h2>
                 <p><?php echo esc_html($featured['text']); ?></p>
+                </div>
                 <div class="tor-it-actions">
                     <a class="tor-it-btn" href="<?php echo esc_url($whatsapp); ?>" target="_blank" rel="noopener"><i class="bi bi-whatsapp" aria-hidden="true"></i> Tirar uma dúvida</a>
                     <?php if ($contact_url) : ?><a class="tor-it-btn tor-it-btn--ghost" href="<?php echo esc_url($contact_url); ?>">Falar com a equipe</a><?php endif; ?>
