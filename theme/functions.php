@@ -911,6 +911,10 @@ if (file_exists($torcisao_autoria_file)) require_once $torcisao_autoria_file;
 $torcisao_conteudos_file = get_template_directory().'/inc/torcisao-conteudos-2026.php';
 if (file_exists($torcisao_conteudos_file)) require_once $torcisao_conteudos_file;
 
+/* 2026-12 · Notícias do aço: feeds do setor lidos uma vez por dia e mostrados em /noticias/ */
+$torcisao_noticias_aco_file = get_template_directory().'/inc/torcisao-noticias-aco.php';
+if (file_exists($torcisao_noticias_aco_file)) require_once $torcisao_noticias_aco_file;
+
 /* Blog: a consulta principal da página de posts usa os mesmos 6 posts por página
    da listagem do tema (page-blog.php). Com 10 (padrão de Configurações > Leitura),
    /blog/page/2/ dava 404 mesmo com o link "Próxima" aparecendo. */
