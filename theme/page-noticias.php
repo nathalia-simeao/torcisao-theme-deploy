@@ -10,18 +10,17 @@
  */
 get_header();
 
+/* Lista vazia ou velha: busca agora mesmo (não depende do WP-Cron) */
+if (function_exists('torcisao_aco_news_maybe_refresh_now')) torcisao_aco_news_maybe_refresh_now();
 $data = function_exists('torcisao_aco_news_get') ? torcisao_aco_news_get() : ['updated' => 0, 'items' => []];
+/* Sem notícias: não deixa o WP Fastest Cache guardar a página vazia */
+if (!$data['items'] && !defined('DONOTCACHEPAGE')) define('DONOTCACHEPAGE', true);
 $items = $data['items'];
 $search = isset($_GET['busca']) ? sanitize_text_field(wp_unslash($_GET['busca'])) : '';
 if ($search !== '') {
     $items = array_values(array_filter($items, function ($i) use ($search) {
         return mb_stripos($i['title'] . ' ' . $i['source'], $search) !== false;
     }));
-}
-/* Página sem notícias ainda: pede a primeira carga em segundo plano */
-if (!$data['items'] && function_exists('torcisao_aco_news_refresh') && !get_transient('torcisao_aco_news_trying')) {
-    set_transient('torcisao_aco_news_trying', 1, HOUR_IN_SECONDS);
-    wp_schedule_single_event(time(), 'torcisao_aco_news_refresh_now');
 }
 
 $own = null;
@@ -128,6 +127,13 @@ html[data-bs-theme="dark"] .tor-news-kicker{background:rgba(239,123,48,.16)}
         <div class="tor-news-empty">Nenhuma notícia encontrada para “<?php echo esc_html($search); ?>”.</div>
         <?php else : ?>
         <div class="tor-news-empty">As notícias do setor estão sendo carregadas. Volte em alguns minutos.</div>
+        <?php if (current_user_can('manage_options')) : $log = get_option('torcisao_aco_news_log'); ?>
+        <div class="tor-news-empty" style="margin-top:14px;text-align:left;font-size:.85rem">
+            <strong>Só administradores veem este quadro.</strong> Resultado da última busca<?php echo !empty($log['time']) ? ' (' . esc_html(wp_date('d/m/Y H:i', $log['time'])) . ')' : ''; ?>:
+            <ul style="margin:8px 0 0;padding-left:18px"><?php foreach ((array) ($log['lines'] ?? ['ainda não rodou']) as $line) echo '<li>' . esc_html($line) . '</li>'; ?></ul>
+            <p style="margin:10px 0 0"><a href="<?php echo esc_url(admin_url('?torcisao_noticias_refresh=1')); ?>">Buscar de novo agora</a></p>
+        </div>
+        <?php endif; ?>
         <?php endif; ?>
     </div></section>
 </main>
