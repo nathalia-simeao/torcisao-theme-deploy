@@ -36,6 +36,10 @@ $home_assets = get_template_directory_uri();
   <style id="torcisao-hero-vitrine">
   .tvh{--o:var(--th-orange,#ef7b30);--tvh-ink:#17191c;--tvh-muted:#5d6267;--tvh-line:rgba(23,25,28,.06);--tvh-glass:rgba(255,255,255,.86);--tvh-glass-b:rgba(23,25,28,.10);--tvh-tab:rgba(255,255,255,.7);--tvh-tab-h:#fff;--tvh-btn-l:rgba(23,25,28,.3);--tvh-shadow:rgba(60,30,10,.28);--tvh-dash:rgba(23,25,28,.14);position:relative;overflow:hidden;color:var(--tvh-ink);font-family:'Montserrat',sans-serif;background:radial-gradient(circle at 72% 46%,rgba(239,123,48,.22),rgba(239,123,48,0) 36%),linear-gradient(120deg,#f4f2ef,#ece8e3 60%,#f2f0ee)}
   html[data-bs-theme="dark"] .tvh{--tvh-ink:#fff;--tvh-muted:#b8bcc0;--tvh-line:rgba(255,255,255,.035);--tvh-glass:rgba(20,21,23,.82);--tvh-glass-b:rgba(255,255,255,.14);--tvh-tab:rgba(255,255,255,.05);--tvh-tab-h:rgba(255,255,255,.09);--tvh-btn-l:rgba(255,255,255,.32);--tvh-shadow:rgba(0,0,0,.6);--tvh-dash:rgba(255,255,255,.12);background:radial-gradient(circle at 72% 46%,rgba(239,123,48,.30),rgba(239,123,48,0) 36%),linear-gradient(120deg,#0f1011,#1c1d1f 60%,#141516)}
+  /* O conteúdo da home começa 180px abaixo do topo (124px no celular) para não ficar sob o cabeçalho fixo,
+     que é mais baixo que isso. O fundo do banner sobe até atrás do cabeçalho para não sobrar faixa vazia. */
+  body.home .th-home>.tvh{margin-top:-180px;padding-top:180px}
+  @media(max-width:991.98px){body.home .th-home>.tvh{margin-top:-124px;padding-top:124px}}
   .tvh-grid{position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(var(--tvh-line) 1px,transparent 1px),linear-gradient(90deg,var(--tvh-line) 1px,transparent 1px);background-size:64px 64px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 55%);mask-image:linear-gradient(90deg,transparent,#000 55%)}
   .tvh-slides{position:relative;display:grid}
   .tvh-slide{grid-area:1/1;max-width:1240px;width:100%;margin:0 auto;padding:0 40px;min-height:clamp(470px,40vw,560px);display:grid;grid-template-columns:1fr 1.05fr;align-items:center;gap:20px;opacity:0;visibility:hidden;transition:opacity .7s ease,visibility 0s linear .7s}
