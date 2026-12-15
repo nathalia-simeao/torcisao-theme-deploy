@@ -996,3 +996,7 @@ if (file_exists($torcisao_responsive_review_file)) require_once $torcisao_respon
 /* 2026-12 · Yoast analisa o texto real das páginas do tema e og:image para páginas sem imagem */
 $torcisao_yoast_template_file = get_template_directory().'/inc/torcisao-yoast-template-analysis.php';
 if (file_exists($torcisao_yoast_template_file)) require_once $torcisao_yoast_template_file;
+
+/* 2026-12 · Logo do cabeçalho animada, igual à assinatura de e-mail */
+$torcisao_logo_animada_file = get_template_directory().'/inc/torcisao-logo-animada.php';
+if (file_exists($torcisao_logo_animada_file)) require_once $torcisao_logo_animada_file;
