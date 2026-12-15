@@ -34,12 +34,19 @@ $home_assets = get_template_directory_uri();
   ][$home_lang];
   ?>
   <style id="torcisao-hero-vitrine">
-  .tvh{--o:var(--th-orange,#ef7b30);--tvh-ink:#17191c;--tvh-muted:#5d6267;--tvh-line:rgba(23,25,28,.06);--tvh-glass:rgba(255,255,255,.86);--tvh-glass-b:rgba(23,25,28,.10);--tvh-tab:rgba(255,255,255,.7);--tvh-tab-h:#fff;--tvh-btn-l:rgba(23,25,28,.3);--tvh-shadow:rgba(60,30,10,.28);--tvh-dash:rgba(23,25,28,.14);position:relative;overflow:hidden;color:var(--tvh-ink);font-family:'Montserrat',sans-serif;background:radial-gradient(circle at 72% 46%,rgba(239,123,48,.22),rgba(239,123,48,0) 36%),linear-gradient(120deg,#f4f2ef,#ece8e3 60%,#f2f0ee)}
-  html[data-bs-theme="dark"] .tvh{--tvh-ink:#fff;--tvh-muted:#b8bcc0;--tvh-line:rgba(255,255,255,.035);--tvh-glass:rgba(20,21,23,.82);--tvh-glass-b:rgba(255,255,255,.14);--tvh-tab:rgba(255,255,255,.05);--tvh-tab-h:rgba(255,255,255,.09);--tvh-btn-l:rgba(255,255,255,.32);--tvh-shadow:rgba(0,0,0,.6);--tvh-dash:rgba(255,255,255,.12);background:radial-gradient(circle at 72% 46%,rgba(239,123,48,.30),rgba(239,123,48,0) 36%),linear-gradient(120deg,#0f1011,#1c1d1f 60%,#141516)}
+  .tvh{--o:var(--th-orange,#ef7b30);--tvh-ink:#17191c;--tvh-muted:#5d6267;--tvh-line:rgba(23,25,28,.06);--tvh-glass:rgba(255,255,255,.86);--tvh-glass-b:rgba(23,25,28,.10);--tvh-tab:rgba(255,255,255,.7);--tvh-tab-h:#fff;--tvh-btn-l:rgba(23,25,28,.3);--tvh-shadow:rgba(60,30,10,.28);--tvh-dash:rgba(23,25,28,.14);position:relative;color:var(--tvh-ink);font-family:'Montserrat',sans-serif;--tvh-paint:radial-gradient(circle at 72% 46%,rgba(239,123,48,.22),rgba(239,123,48,0) 36%),linear-gradient(120deg,#f4f2ef,#ece8e3 60%,#f2f0ee);background:transparent}
+  html[data-bs-theme="dark"] .tvh{--tvh-ink:#fff;--tvh-muted:#b8bcc0;--tvh-line:rgba(255,255,255,.035);--tvh-glass:rgba(20,21,23,.82);--tvh-glass-b:rgba(255,255,255,.14);--tvh-tab:rgba(255,255,255,.05);--tvh-tab-h:rgba(255,255,255,.09);--tvh-btn-l:rgba(255,255,255,.32);--tvh-shadow:rgba(0,0,0,.6);--tvh-dash:rgba(255,255,255,.12);--tvh-paint:radial-gradient(circle at 72% 46%,rgba(239,123,48,.30),rgba(239,123,48,0) 36%),linear-gradient(120deg,#0f1011,#1c1d1f 60%,#141516)}
   /* O conteúdo da home começa 180px abaixo do topo (124px no celular) para não ficar sob o cabeçalho fixo,
      que é mais baixo que isso. O fundo do banner sobe até atrás do cabeçalho para não sobrar faixa vazia. */
   body.home .th-home>.tvh{margin-top:-180px;padding-top:180px}
   @media(max-width:991.98px){body.home .th-home>.tvh{margin-top:-124px;padding-top:124px}}
+  /* Fundo do banner (brilho laranja + quadradinhos): sobe por trás do cabeçalho e desce um pouco sobre a seção
+     seguinte, sumindo aos poucos, para não haver corte seco entre o banner e o resto da página */
+  .tvh-bg{position:absolute;left:0;right:0;top:0;bottom:-180px;pointer-events:none;background:var(--tvh-paint);-webkit-mask-image:linear-gradient(180deg,#000 0,#000 calc(100% - 420px),rgba(0,0,0,.45) calc(100% - 200px),transparent 100%);mask-image:linear-gradient(180deg,#000 0,#000 calc(100% - 420px),rgba(0,0,0,.45) calc(100% - 200px),transparent 100%)}
+  html body.home .th-home>.tvh~.th-tools{position:relative;z-index:1;border-top:0!important}
+  /* Cabeçalho transparente enquanto a página está no topo; ao rolar, volta o fundo normal */
+  html.tvh-at-top body.home .tor-header:not(.is-compact),html.tvh-at-top[data-bs-theme="dark"] body.home .tor-header:not(.is-compact){background:transparent!important;border-bottom-color:transparent!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+  body.home .tor-header{transition:height .32s cubic-bezier(.22,.61,.36,1),background-color .3s ease,border-color .3s ease,box-shadow .3s ease!important}
   .tvh-grid{position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(var(--tvh-line) 1px,transparent 1px),linear-gradient(90deg,var(--tvh-line) 1px,transparent 1px);background-size:64px 64px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 55%);mask-image:linear-gradient(90deg,transparent,#000 55%)}
   .tvh-slides{position:relative;display:grid}
   .tvh-slide{grid-area:1/1;max-width:1240px;width:100%;margin:0 auto;padding:0 40px;min-height:clamp(470px,40vw,560px);display:grid;grid-template-columns:1fr 1.05fr;align-items:center;gap:20px;opacity:0;visibility:hidden;transition:opacity .7s ease,visibility 0s linear .7s}
@@ -103,7 +110,7 @@ $home_assets = get_template_directory_uri();
   @media(prefers-reduced-motion:reduce){.tvh-slide,.tvh-prod,.tvh-prod-in,.tvh-chip,.tvh-btn{transition:none}.tvh-ring,.tvh-ring+.tvh-ring,.tvh-stage:before{animation:none}.tvh-tab.is-active i{animation:none;width:100%}}
   </style>
   <section class="tvh" id="thHeroVitrine" aria-roledescription="carousel" aria-label="Torcisão Trefilados">
-    <div class="tvh-grid" aria-hidden="true"></div>
+    <div class="tvh-bg" aria-hidden="true"><div class="tvh-grid"></div></div>
     <div class="tvh-slides">
       <?php foreach ($hero_t['slides'] as $i => $s): $href = $hero_url($s['key'], $s['url']); $src = $hero_img . $s['img']; $tag = $i === 0 ? 'h1' : 'h2'; ?>
       <article class="tvh-slide<?php echo $i === 0 ? ' is-active' : ''; ?>" data-tvh-slide aria-roledescription="slide"<?php echo $i === 0 ? '' : ' aria-hidden="true"'; ?>>
@@ -132,6 +139,11 @@ $home_assets = get_template_directory_uri();
     </div>
   </section>
   <script>
+  (function(){
+    var h=document.documentElement,t=0;
+    function top(){t=0;h.classList.toggle('tvh-at-top',(window.scrollY||window.pageYOffset)<8);}
+    top();window.addEventListener('scroll',function(){if(!t)t=requestAnimationFrame(top);},{passive:true});
+  })();
   (function(){
     var root=document.getElementById('thHeroVitrine');if(!root)return;
     var slides=root.querySelectorAll('[data-tvh-slide]'),tabs=root.querySelectorAll('[data-tvh-tab]'),ms=6500,cur=0,timer=null;
