@@ -47,7 +47,7 @@ $af_seo_now = $af_lang === 'pt' ? $af_seo[$af_initial] : ['', ''];
     </div>
   </div></div></section>
 
-  <section class="hf-section" id="especificacoes"><div class="hf-wrap"><div class="hf-section-head"><span class="hf-section-kicker">Especificações</span><h2 class="hf-section-title">Características da opção selecionada</h2><p class="hf-section-intro">Consulte faixa de aço, bitola, perfil, acabamento e forma de fornecimento. A tolerância deve ser confirmada conforme a especificação do pedido.</p></div><div class="hf-spec-grid"><div class="hf-spec-card" id="afSpecs"></div><div class="hf-availability-card"><div class="hf-availability-head"><strong>Faixa e fornecimento</strong><small>Referências da opção selecionada</small></div><div id="afAvailability"></div></div></div><?php if ($af_lang === 'pt') : ?><div class="hf-aeo-quick" aria-label="Comparação rápida entre arames BTC, MTC e ATC"><div class="hf-aeo-quick-title"><small>Comparação rápida</small><strong>BTC x MTC x ATC</strong></div><div class="hf-aeo-quick-item"><span>BTC</span><strong>SAE 1004 a 1020</strong><p>Faixa de baixo teor de carbono, usualmente avaliada quando a conformabilidade é relevante, como em displays, utilidades, linha branca e racks.</p></div><div class="hf-aeo-quick-item"><span>MTC</span><strong>SAE 1035 a 1050</strong><p>Faixa intermediária de carbono, indicada para aplicações que exigem equilíbrio entre conformação e maior resistência mecânica.</p></div><div class="hf-aeo-quick-item"><span>ATC</span><strong>SAE 1060 a 1090</strong><p>Faixa de alto teor de carbono, usada em aplicações que exigem maior resistência, como molas, cabos de aço e componentes industriais.</p></div></div>
+  <section class="hf-section" id="especificacoes"><div class="hf-wrap"><div class="hf-section-head"><span class="hf-section-kicker">Especificações</span><h2 class="hf-section-title">Características da opção selecionada</h2><p class="hf-section-intro">Consulte faixa de aço, bitola, perfil, acabamento e forma de fornecimento. A tolerância deve ser confirmada conforme a especificação do pedido.</p></div><div class="hf-spec-grid"><div class="hf-spec-card" id="afSpecs"></div><div class="hf-availability-card"><div class="hf-availability-head"><strong>Faixa e fornecimento</strong><small>Referências da opção selecionada</small></div><div id="afAvailability"></div></div></div><?php if ($af_lang === 'pt') : ?><div class="hf-aeo-quick" aria-label="Comparação rápida entre arames BTC, MTC e ATC"><div class="hf-aeo-quick-title"><small>Comparação rápida</small><strong>BTC x MTC x ATC</strong></div><div class="hf-aeo-quick-item"><span>BTC</span><strong>SAE 1004 a 1020</strong><p>Faixa de baixo teor de carbono, geralmente avaliada quando a conformabilidade é relevante, como em displays, utilidades, linha branca e racks.</p></div><div class="hf-aeo-quick-item"><span>MTC</span><strong>SAE 1035 a 1050</strong><p>Faixa intermediária de carbono, indicada para aplicações que exigem equilíbrio entre conformação e maior resistência mecânica.</p></div><div class="hf-aeo-quick-item"><span>ATC</span><strong>SAE 1060 a 1090</strong><p>Faixa de alto teor de carbono, usada sobretudo em aplicações que exigem maior resistência, como molas, cabos de aço e componentes industriais.</p></div></div>
 
       <?php /* AEO: resumo técnico em texto fixo no HTML, para leitura por buscadores e assistentes de IA (não depende do JS do seletor). */ ?>
       <div class="hf-aeo-summary" id="resumo-tecnico" style="margin-top:28px">
@@ -84,7 +84,7 @@ $af_seo_now = $af_lang === 'pt' ? $af_seo[$af_initial] : ['', ''];
               <tbody>
                 <tr><td>Material em estoque</td><td>Despacho conforme disponibilidade da liga, da bitola e da forma de fornecimento (rolo ou spider)</td></tr>
                 <tr><td>Material sob produção</td><td>Conforme a programação da linha de trefilação</td></tr>
-                <tr><td>Pedido com urgência</td><td>Informe a data necessária na cotação: a equipe avalia uma condição de atendimento prioritário</td></tr>
+                <tr><td>Pedido com urgência</td><td>Para que a equipe avalie uma condição de atendimento prioritário, informe a data necessária na cotação</td></tr>
               </tbody>
             </table>
           </div>
@@ -93,7 +93,7 @@ $af_seo_now = $af_lang === 'pt' ? $af_seo[$af_initial] : ['', ''];
             <table class="hf-availability-table">
               <thead><tr><th>Forma</th><th>Quando costuma ser indicada</th></tr></thead>
               <tbody>
-                <tr><td>Spider</td><td>Arame em suporte metálico, para alimentação contínua da linha e manuseio com empilhadeira. Comum em displays, linha branca e telas de alto volume.</td></tr>
+                <tr><td>Spider</td><td>Arame em suporte metálico, para alimentação contínua da linha e manuseio com empilhadeira. É comum, por exemplo, em displays, linha branca e telas de alto volume.</td></tr>
                 <tr><td>Rolo</td><td>Arame em bobina amarrada, para volumes menores, desbobinador próprio ou quando o material é fracionado.</td></tr>
               </tbody>
             </table>
@@ -110,19 +110,19 @@ $af_seo_now = $af_lang === 'pt' ? $af_seo[$af_initial] : ['', ''];
   <div class="hf-mini-faq-grid">
     <details>
       <summary>Qual a diferença entre arame BTC, MTC e ATC?</summary>
-      <p>BTC, MTC e ATC representam faixas de baixo, médio e alto teor de carbono. O BTC SAE 1004 a 1020 costuma ser avaliado quando conformação e ductilidade têm maior peso. O MTC SAE 1035 a 1050 atende situações intermediárias. Já o ATC SAE 1060 a 1090 entra em aplicações que exigem maior resistência, como molas, cabos de aço e componentes industriais. A seleção final deve seguir o desenho, o processo e as propriedades exigidas para a peça.</p>
+      <p>BTC, MTC e ATC representam faixas de baixo, médio e alto teor de carbono. O BTC SAE 1004 a 1020 costuma ser avaliado quando conformação e ductilidade têm maior peso. Por outro lado, o MTC SAE 1035 a 1050 atende situações intermediárias. Já o ATC SAE 1060 a 1090 entra em aplicações que exigem maior resistência, como molas, cabos de aço e componentes industriais. Em todo o caso, a seleção final deve seguir o desenho, o processo e as propriedades exigidas para a peça.</p>
     </details>
     <details>
       <summary>Rolo ou spider: qual acondicionamento escolher?</summary>
-      <p>Rolo e spider são formas diferentes de acondicionar o arame. A escolha depende do sistema de alimentação da linha, manuseio, armazenamento e continuidade do processo. A Torcisão confirma a forma de fornecimento disponível para a especificação cotada.</p>
+      <p>Rolo e spider são formas diferentes de acondicionar o arame. Em geral, a escolha depende do sistema de alimentação da linha, manuseio, armazenamento e continuidade do processo. A Torcisão confirma a forma de fornecimento disponível para a especificação cotada.</p>
     </details>
     <details>
       <summary>Qual é o lote mínimo de arame trefilado?</summary>
-      <p>Para bitola padrão em estoque, o lote mínimo é 1 rolo de 150 kg, com retirada na fábrica e faturamento em vencimento único. Produção em linha monobloco começa em 500 kg, e bitolas fora de estoque começam em 2.000 kg.</p>
+      <p>Para bitola padrão em estoque, o lote mínimo é 1 rolo de 150 kg, com retirada na fábrica e faturamento em vencimento único. Por outro lado, a produção em linha monobloco começa em 500 kg, e bitolas fora de estoque começam em 2.000 kg.</p>
     </details>
     <details>
       <summary>Onde comprar arame trefilado MTC e ATC direto de fabricante?</summary>
-      <p>A Torcisão fabrica e fornece arames trefilados para clientes industriais no Brasil. A linha inclui opções de médio e alto teor de carbono para aplicações como molas, telas, cabos de aço e componentes industriais. A equipe comercial valida bitola, aço, acondicionamento, quantidade, disponibilidade e prazo antes do pedido.</p>
+      <p>A Torcisão fabrica e fornece arames trefilados para clientes industriais no Brasil. A linha inclui opções de médio e alto teor de carbono para aplicações como molas, telas, cabos de aço e componentes industriais. Além disso, a equipe comercial valida bitola, aço, acondicionamento, quantidade, disponibilidade e prazo antes do pedido.</p>
     </details>
     <details>
       <summary>Como solicitar cotação de arame trefilado?</summary>
@@ -130,11 +130,11 @@ $af_seo_now = $af_lang === 'pt' ? $af_seo[$af_initial] : ['', ''];
     </details>
     <details>
       <summary>Qual o prazo de entrega do arame trefilado?</summary>
-      <p>O prazo é confirmado em cada proposta. Arame em estoque, em rolo ou spider, tem o atendimento mais rápido; bitolas que precisam ser produzidas seguem a programação da linha. Em caso de urgência, informe a data necessária na cotação para a equipe avaliar uma condição prioritária.</p>
+      <p>O prazo é confirmado em cada proposta. Arame em estoque, em rolo ou spider, tem o atendimento mais rápido; bitolas que precisam ser produzidas seguem a programação da linha. Em caso de urgência, informe a data necessária na cotação para que a equipe avalie uma condição prioritária.</p>
     </details>
     <details>
       <summary>Qual arame usar para molas e telas?</summary>
-      <p>Arame de médio teor de carbono (MTC, SAE 1035 a 1050) ou de alto teor de carbono (ATC, SAE 1060 a 1090), nas bitolas de 4,76 a 15,88 mm. A escolha depende da resistência exigida pela peça.</p>
+      <p>Arame de médio teor de carbono (MTC, SAE 1035 a 1050) ou de alto teor de carbono (ATC, SAE 1060 a 1090), nas bitolas de 4,76 a 15,88 mm. Em geral, a escolha depende da resistência exigida pela peça.</p>
     </details>
     <details>
       <summary>O que avaliar além do preço?</summary>

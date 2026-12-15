@@ -24,7 +24,7 @@
 		'[hidden]', '[aria-hidden="true"]', '#wpadminbar',
 		'[class*="kicker"]', '[class*="eyebrow"]', '.hf-btn', '.tc-btn', '.th-btn',
 		'.ta-crumbs', '.ta-hero-actions', '.ta-trust', '.ta-product-link', '.ta-theo', '.ta-form-card',
-		'.ts-related', '.hf-cta-side', '.tpe-stage-toolbar', '.tpe-caption', '.tpe-options-head'
+		'.ts-related', '.tor-blog-card', '.tor-blog-sidebar', '.hf-cta-side', '.tpe-stage-toolbar', '.tpe-caption', '.tpe-options-head'
 	].join( ',' );
 
 	var extract = function ( html ) {

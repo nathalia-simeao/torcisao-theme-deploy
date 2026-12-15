@@ -297,7 +297,7 @@ $home_assets = get_template_directory_uri();
         <article>
           <i class="bi bi-clipboard-check"></i>
           <h3>Contratos e fornecimento recorrente</h3>
-          <p>Para compras de longo prazo, compare qualidade, repetibilidade dimensional, rastreabilidade, capacidade produtiva, histórico de entrega, contingência, suporte e custo total. Afinal, o menor preço isolado não resume o risco do fornecimento.</p>
+          <p>Para compras de longo prazo, compare principalmente qualidade, repetibilidade dimensional, rastreabilidade, capacidade produtiva, histórico de entrega, contingência, suporte e custo total. Afinal, o menor preço isolado não resume o risco do fornecimento.</p>
         </article>
       </div>
     </div>
@@ -307,11 +307,11 @@ $home_assets = get_template_directory_uri();
 
   <section class="th-section th-differentials" id="diferenciais">
     <div class="th-container">
-      <div class="th-section-head th-section-head-split"><div><span class="th-kicker">Diferenciais</span><h2>Processo e informação técnica no mesmo caminho</h2></div><p>As páginas de produto concentram as especificações. A Home organiza a jornada e aproxima o cliente da consulta certa</p></div>
+      <div class="th-section-head th-section-head-split"><div><span class="th-kicker">Diferenciais</span><h2>Processo e informação técnica no mesmo caminho</h2></div><p>As páginas de produto concentram as especificações. Enquanto isso, a Home organiza a jornada e aproxima o cliente da consulta certa</p></div>
       <div class="th-diff-grid">
-        <article><i class="bi bi-bounding-box-circles"></i><h3>Precisão dimensional</h3><p>O processo de trefilação está associado a controle dimensional e melhoria do acabamento superficial</p></article>
-        <article><i class="bi bi-layers"></i><h3>Portfólio organizado</h3><p>Arames, barras e hastes têm páginas próprias para evitar mistura de especificações e facilitar a navegação</p></article>
-        <article><i class="bi bi-chat-square-text"></i><h3>Suporte consultivo</h3><p>Ferramentas, Theo e equipe comercial ajudam a organizar a necessidade antes da validação final</p></article>
+        <article><i class="bi bi-bounding-box-circles"></i><h3>Precisão dimensional</h3><p>O processo de trefilação está associado a controle dimensional e, além disso, à melhoria do acabamento superficial</p></article>
+        <article><i class="bi bi-layers"></i><h3>Portfólio organizado</h3><p>Arames, barras e hastes têm páginas próprias, de modo que as especificações não se misturam e a navegação fica mais fácil</p></article>
+        <article><i class="bi bi-chat-square-text"></i><h3>Suporte consultivo</h3><p>Ferramentas, Theo e equipe comercial ajudam a organizar a necessidade antes que a especificação seja validada</p></article>
       </div>
     </div>
   </section>
@@ -319,7 +319,7 @@ $home_assets = get_template_directory_uri();
 
   <section class="th-section th-about" id="quem-somos">
     <div class="th-container th-about-grid">
-      <div class="th-about-copy"><span class="th-kicker">Quem Somos</span><h2>Mais do que fornecer aço, a Torcisão entrega valorização para o projeto</h2><p>Com uma trajetória iniciada em 1968, a Torcisão atua com arames trefilados, barras trefiladas e hastes de aterramento para diferentes cadeias industriais</p><p>Conhecimento de processo, relacionamento comercial e evolução contínua fazem parte da forma como a empresa atende seus clientes</p></div>
+      <div class="th-about-copy"><span class="th-kicker">Quem Somos</span><h2>Mais do que fornecer aço, a Torcisão entrega valorização para o projeto</h2><p>Com uma trajetória iniciada em 1968, a Torcisão atua com arames trefilados, barras trefiladas e hastes de aterramento para diferentes cadeias industriais</p><p>Além disso, conhecimento de processo, relacionamento comercial e evolução contínua fazem parte da forma como a empresa atende seus clientes</p></div>
       <figure class="th-about-image"><?php echo wp_get_attachment_image(wp_attachment_is_image(2067) ? 2067 : 54, 'medium_large', false, ['alt'=>'Ambiente industrial Torcisão','loading'=>'lazy','decoding'=>'async','sizes'=>'(max-width: 767px) 100vw, 50vw']); ?></figure>
     </div>
     <div class="th-container th-timeline-wrap"><div class="th-timeline-head"><div><strong>Nosso crescimento conta a nossa história</strong><span>Uma trajetória construída ao longo de décadas</span></div></div><div class="th-timeline" aria-label="Linha do tempo Torcisão"><span class="is-highlight">1968</span><span>1975</span><span>1978</span><span>1999</span><span>2005</span><span>2006</span><span>2011</span><span>2013</span><span>2014</span><span>2015</span><span>2016</span><span>2017</span><span>2019</span><span>2022</span><span>2024</span></div></div>
@@ -339,7 +339,7 @@ $home_assets = get_template_directory_uri();
   </section>
 
   <section class="th-final-cta">
-    <div class="th-container th-final-cta-inner"><div><span class="th-kicker">Próximo passo</span><h2>Já sabe o que precisa ou quer organizar a aplicação?</h2><p>Abra a cotação ou use o Theo. As especificações completas continuam dentro da página de cada produto</p></div><div class="th-final-actions"><button type="button" class="th-pill th-pill-primary js-home-quote" data-origin="home_cta_final">Faça uma cotação</button><button type="button" class="th-pill th-pill-dark" id="thAssistantOpenBottom">Consultar o Theo</button></div></div>
+    <div class="th-container th-final-cta-inner"><div><span class="th-kicker">Próximo passo</span><h2>Já sabe o que precisa ou quer organizar a aplicação?</h2><p>Abra a cotação ou use o Theo. No entanto, as especificações completas continuam dentro da página de cada produto</p></div><div class="th-final-actions"><button type="button" class="th-pill th-pill-primary js-home-quote" data-origin="home_cta_final">Faça uma cotação</button><button type="button" class="th-pill th-pill-dark" id="thAssistantOpenBottom">Consultar o Theo</button></div></div>
   </section>
 </main>
 
