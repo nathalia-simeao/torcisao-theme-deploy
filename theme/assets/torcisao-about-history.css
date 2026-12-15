@@ -407,6 +407,34 @@ html body.home .tor-about-copy .tor-mvv-list .tor-mvv-btn:focus-visible i{
   box-shadow:none!important;
   border-radius:0!important;
 }
+/* Linha do tempo: nos anos com selo, o selo fica dourado e brilha no hover/foco.
+ * Só o selo muda; a célula e o ano continuam como estão. */
+html body.home .tor-about-container .tor-year-btn.is-milestone > .tor-year-medal svg{
+  transition:transform .35s cubic-bezier(.34,1.56,.64,1),filter .35s ease!important;
+  transform-origin:50% 45%;
+}
+html body.home .tor-about-container .tor-year-btn.is-milestone > .tor-year-medal svg path{
+  transition:fill .25s ease;
+}
+html body.home .tor-about-container .tor-year-btn.is-milestone:hover > .tor-year-medal svg,
+html body.home .tor-about-container .tor-year-btn.is-milestone:focus-visible > .tor-year-medal svg{
+  transform:scale(1.35) rotate(-8deg)!important;
+  filter:drop-shadow(0 0 3px rgba(255,205,70,.85)) drop-shadow(0 2px 4px rgba(150,95,10,.35))!important;
+  animation:torMedalGlow 1.6s ease-in-out .35s infinite;
+}
+html body.home .tor-about-container .tor-year-btn.is-milestone:hover > .tor-year-medal svg path,
+html body.home .tor-about-container .tor-year-btn.is-milestone:focus-visible > .tor-year-medal svg path{
+  fill:url(#torMedalGold)!important;
+}
+@keyframes torMedalGlow{
+  0%,100%{filter:drop-shadow(0 0 3px rgba(255,205,70,.85)) drop-shadow(0 2px 4px rgba(150,95,10,.35))}
+  50%{filter:drop-shadow(0 0 7px rgba(255,215,90,1)) drop-shadow(0 2px 4px rgba(150,95,10,.35))}
+}
+@media(prefers-reduced-motion:reduce){
+  html body.home .tor-about-container .tor-year-btn.is-milestone > .tor-year-medal svg{transition:none!important}
+  html body.home .tor-about-container .tor-year-btn.is-milestone:hover > .tor-year-medal svg,
+  html body.home .tor-about-container .tor-year-btn.is-milestone:focus-visible > .tor-year-medal svg{animation:none;transform:none!important}
+}
 @media(min-width:1051px){
   /* mantém a faixa livre à direita para a orelha de cotação */
   body.home .tor-about-art{padding-right:78px}

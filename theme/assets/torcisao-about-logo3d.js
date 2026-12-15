@@ -66,6 +66,10 @@
       cv.width=Math.round(CW*dpr);cv.height=Math.round(CH*dpr);cx.setTransform(dpr,0,0,dpr,0,0);
       S=Math.min(H*0.80/LH,W*0.80/(LW+ESPESSURA));
       CX=b.left+W/2;CY=FOLGA+H/2-6;BL=b.left;
+      /* o fio nasce na mesma linha vertical onde começa o título "Torcisão Trefilados"
+       * (quando o texto está ao lado da logo); no celular, na borda da coluna da logo */
+      var tit=area.querySelector('.tor-about-copy h2')||area.querySelector('.tor-about-copy');
+      if(tit){var tr=tit.getBoundingClientRect();if(tr.width&&tr.left<b.left-40)BL=tr.left;}
     }
 
     /* projeção com perspectiva; z negativo = mais perto de quem olha */
@@ -176,7 +180,7 @@
         cx.lineWidth=2.2;cx.globalAlpha=some;
         var cab=null;
         /* entrada: da borda esquerda até a ponta da bandeira */
-        /* o fio nasce na borda esquerda da coluna da logo, para não passar por cima do texto */
+        /* o fio nasce onde começa o título (BL, calculado em medir) */
         var ini=FR[N-1],fe=easeIO(t/T.fio),x0=Math.min(BL,ini.x-40);
         if(t<T.fio+0.35){
           var cauda=Math.max(0,(t-T.fio)/0.35);
