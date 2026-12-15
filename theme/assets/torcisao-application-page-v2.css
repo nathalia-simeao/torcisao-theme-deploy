@@ -21,7 +21,12 @@ html[data-bs-theme="dark"] .ta-product-img img{filter:drop-shadow(0 18px 26px rg
 /* Formulário de cotação (HubSpot): o HubSpot injeta o próprio CSS (campo cinza-claro, rótulo #33475b),
    que deixava o formulário ilegível no modo escuro. Aqui o visual do site vence nos dois modos. */
 #taQuoteForm{--ta-f-bg:#fff;--ta-f-line:#d9d3cd;--ta-f-ink:var(--hf-ink);--ta-f-text:var(--hf-text);--ta-f-ph:#8a9096;color-scheme:light}
-html[data-bs-theme="dark"] #taQuoteForm{--ta-f-bg:#111113;--ta-f-line:#3a3a40;--ta-f-ph:#7d8389;color-scheme:dark}
+/* Modo escuro: o formulário do HubSpot mantém o visual claro (ele vem embutido do HubSpot e
+   não aceita bem as cores escuras), então o cartão dele fica branco nos dois modos. */
+html[data-bs-theme="dark"] .ta-form-card{background:#fff!important;border-color:rgba(255,255,255,.14)!important;color:#171717;color-scheme:light;box-shadow:0 28px 80px rgba(0,0,0,.45)}
+html[data-bs-theme="dark"] .ta-form-card .ta-form-loading{color:#60666b}
+html[data-bs-theme="dark"] #taQuoteForm{--ta-f-bg:#fff;--ta-f-line:#d9d3cd;--ta-f-ink:#171717;--ta-f-text:#60666b;--ta-f-ph:#8a9096;color-scheme:light}
+html[data-bs-theme="dark"] #taQuoteForm .hs-error-msgs,html[data-bs-theme="dark"] #taQuoteForm .hs-error-msgs label,html[data-bs-theme="dark"] #taQuoteForm .hs-error-msg{color:#b42318!important}
 #taQuoteForm form,#taQuoteForm .hs-form,#taQuoteForm .hsfc-Form{font-family:'Montserrat',sans-serif!important;color:var(--ta-f-ink)!important;background:transparent!important}
 #taQuoteForm form *:not(.grecaptcha-badge *){font-family:'Montserrat',sans-serif!important}
 #taQuoteForm fieldset,#taQuoteForm .input,#taQuoteForm .hs-form-field{max-width:none!important;width:100%}
@@ -60,7 +65,6 @@ html[data-bs-theme="dark"] #taQuoteForm{--ta-f-bg:#111113;--ta-f-line:#3a3a40;--
 #taQuoteForm a{color:var(--hf-orange)!important;font-weight:700;text-decoration:underline;text-underline-offset:2px}
 /* erros */
 #taQuoteForm .hs-error-msgs,#taQuoteForm .hs-error-msgs label,#taQuoteForm .hs-error-msg,#taQuoteForm .hsfc-ErrorAlert{color:#e5484d!important;font-size:.78rem!important;font-weight:600!important}
-html[data-bs-theme="dark"] #taQuoteForm .hs-error-msgs,html[data-bs-theme="dark"] #taQuoteForm .hs-error-msgs label,html[data-bs-theme="dark"] #taQuoteForm .hs-error-msg{color:#ff8a8a!important}
 #taQuoteForm .hs_error_rollup{display:none}
 /* reCAPTCHA e botão */
 #taQuoteForm .hs_recaptcha{margin:14px 0 4px}
