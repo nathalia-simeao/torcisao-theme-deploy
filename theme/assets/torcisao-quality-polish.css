@@ -182,3 +182,11 @@ body.home .tq-cert-copy h3{
   body.home .tq-cert-preview{min-height:300px!important;padding:16px!important}
   body.home .tq-cert-preview img{max-width:92%!important;max-height:270px!important}
 }
+/* Desktop: título numa linha só. Um ajuste antigo salvo no painel do
+   WordPress (style "torcisao-live-layout-hotfix") limita este h2 a 900px
+   com #qualidade; o seletor abaixo é mais específico para vencê-lo. */
+@media (min-width:861px){
+  body.home section#qualidade .tq-copy > h2{
+    max-width:none!important;
+  }
+}
