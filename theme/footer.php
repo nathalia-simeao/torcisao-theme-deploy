@@ -15,7 +15,7 @@ $footer_copy = [
         'institutional'=>'Institucional','contacts'=>'Contatos','payments'=>'Formas de Pagamento','where'=>'Onde Estamos',
         'quality'=>'Política de Qualidade','privacy'=>'Política de Privacidade','cookies'=>'Política de Cookies','home'=>'Início','products'=>'Produtos','blog'=>'Blog',
         'hours'=>'Horário de atendimento','work'=>'Trabalhe conosco','language'=>'Português (BR)','group'=>'Grupo Torcisão',
-        'current_company'=>'Torcisão Trefilados','industrial'=>'Torcisão Industrial','current_site'=>'Você está neste site','industrial_site'=>'Acesse o site da empresa',
+        'current_company'=>'Torcisão Trefilados','industrial'=>'Torcisão Industrial','current_site'=>'Você está neste site','industrial_note'=>'A Torcisão Trefilados fabrica barras, arames trefilados e hastes de aterramento. Procurando escoras e acessórios para construção? Acesse a Torcisão Industrial.','industrial_site'=>'Acesse o site da empresa',
         'associated'=>'Somos associados da','copyright'=>'Torcisão Copyright 2026 - Todos os direitos reservados',
         'work_kicker'=>'TRABALHE CONOSCO','work_title'=>'Faça parte da nossa equipe','work_intro'=>'Envie seu currículo diretamente para o RH ou fale com a equipe pelo WhatsApp.',
         'name'=>'Nome completo','email'=>'E-mail','phone'=>'Telefone / WhatsApp','message'=>'Mensagem para o RH (opcional)','resume'=>'Currículo','resume_help'=>'PDF, DOC ou DOCX · até 5 MB','send'=>'Enviar currículo para o RH','whatsapp'=>'Falar com o RH no WhatsApp',
@@ -27,7 +27,7 @@ $footer_copy = [
         'institutional'=>'Institutional','contacts'=>'Contacts','payments'=>'Payment Methods','where'=>'Where We Are',
         'quality'=>'Quality Policy','privacy'=>'Privacy Policy','cookies'=>'Cookie Policy','home'=>'Home','products'=>'Products','blog'=>'Blog',
         'hours'=>'Business hours','work'=>'Work with us','language'=>'English','group'=>'Torcisão Group',
-        'current_company'=>'Torcisão Trefilados','industrial'=>'Torcisão Industrial','current_site'=>'You are on this website','industrial_site'=>'Visit company website',
+        'current_company'=>'Torcisão Trefilados','industrial'=>'Torcisão Industrial','current_site'=>'You are on this website','industrial_note'=>'Torcisão Trefilados manufactures cold-drawn bars, drawn wire and grounding rods. Looking for shoring props and construction accessories? Visit Torcisão Industrial.','industrial_site'=>'Visit company website',
         'associated'=>'We are members of','copyright'=>'Torcisão Copyright 2026 - All rights reserved',
         'work_kicker'=>'WORK WITH US','work_title'=>'Join our team','work_intro'=>'Send your resume directly to HR or contact the team on WhatsApp.',
         'name'=>'Full name','email'=>'Email','phone'=>'Phone / WhatsApp','message'=>'Message to HR (optional)','resume'=>'Resume','resume_help'=>'PDF, DOC or DOCX · up to 5 MB','send'=>'Send resume to HR','whatsapp'=>'Chat with HR on WhatsApp',
@@ -39,7 +39,7 @@ $footer_copy = [
         'institutional'=>'Institucional','contacts'=>'Contactos','payments'=>'Formas de Pago','where'=>'Dónde Estamos',
         'quality'=>'Política de Calidad','privacy'=>'Política de Privacidad','cookies'=>'Política de Cookies','home'=>'Inicio','products'=>'Productos','blog'=>'Blog',
         'hours'=>'Horario de atención','work'=>'Trabaja con nosotros','language'=>'Español','group'=>'Grupo Torcisão',
-        'current_company'=>'Torcisão Trefilados','industrial'=>'Torcisão Industrial','current_site'=>'Estás en este sitio','industrial_site'=>'Accede al sitio de la empresa',
+        'current_company'=>'Torcisão Trefilados','industrial'=>'Torcisão Industrial','current_site'=>'Estás en este sitio','industrial_note'=>'Torcisão Trefilados fabrica barras, alambres trefilados y varillas de puesta a tierra. ¿Busca puntales y accesorios para construcción? Acceda a Torcisão Industrial.','industrial_site'=>'Accede al sitio de la empresa',
         'associated'=>'Somos miembros de','copyright'=>'Torcisão Copyright 2026 - Todos los derechos reservados',
         'work_kicker'=>'TRABAJA CON NOSOTROS','work_title'=>'Sé parte de nuestro equipo','work_intro'=>'Envía tu currículum directamente a RR.HH. o habla con el equipo por WhatsApp.',
         'name'=>'Nombre completo','email'=>'E-mail','phone'=>'Teléfono / WhatsApp','message'=>'Mensaje para RR.HH. (opcional)','resume'=>'Currículum','resume_help'=>'PDF, DOC o DOCX · hasta 5 MB','send'=>'Enviar currículum a RR.HH.','whatsapp'=>'Hablar con RR.HH. por WhatsApp',
@@ -134,19 +134,22 @@ $t = $footer_copy[$footer_lang] ?? $footer_copy['pt'];
     <div class="tor-footer-wrap">
       <div class="tor-footer-group-shell">
         <p class="tor-footer-group-label" id="torGroupTitle"><?php echo esc_html($t['group']); ?></p>
+        <div class="tor-footer-group-companies">
+        <p class="tor-footer-group-note"><?php echo esc_html($t['industrial_note']); ?></p>
         <div class="tor-footer-company-grid">
           <div class="tor-footer-company" aria-label="Torcisão Trefilados">
             <div class="tor-footer-company-brand"><img src="<?php echo torcisao_asset('assets/lgcabecalhoclara220.png'); ?>" alt="Torcisão Trefilados" width="220" height="110"></div>
             <div class="tor-footer-company-copy"><strong><?php echo esc_html($t['current_company']); ?></strong><span>CNPJ 62.147.178/0001-17<br><?php echo esc_html($t['current_site']); ?></span></div>
             <span class="tor-footer-company-arrow" aria-hidden="true">•</span>
           </div>
-          <a class="tor-footer-company" href="https://torcisao.ind.br/" target="_blank" rel="noopener" aria-label="Acessar o site da Torcisão Industrial">
+          <a class="tor-footer-company" href="https://torcisao.ind.br/" target="_blank" rel="noopener nofollow" aria-label="Acessar o site da Torcisão Industrial">
             <div class="tor-footer-company-brand">
               <span class="tor-industrial-logo" aria-hidden="true"><span class="tor-industrial-mark"></span><span class="tor-industrial-word"><strong>TORCISÃO</strong><small>INDUSTRIAL</small></span></span>
             </div>
             <div class="tor-footer-company-copy"><strong><?php echo esc_html($t['industrial']); ?></strong><span>CNPJ 07.733.015/0001-08<br><?php echo esc_html($t['industrial_site']); ?></span></div>
             <span class="tor-footer-company-arrow" aria-hidden="true">↗</span>
           </a>
+        </div>
         </div>
       </div>
     </div>
