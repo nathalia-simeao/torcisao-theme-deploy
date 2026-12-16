@@ -60,10 +60,11 @@ function facts(items){$('hfFacts').innerHTML=items.map(([a,b])=>`<div class="hf-
 function specs(items){$('hfSpecs').innerHTML=items.map(([a,b])=>`<div class="hf-spec-row"><small>${a}</small><strong>${b}</strong></div>`).join('')}
 function availability(items){$('hfAvailability').innerHTML=`<table class="hf-availability-table"><thead><tr><th>Medida / referência</th><th>Disponibilidade / condição</th></tr></thead><tbody>${items.map(([a,b])=>`<tr><td>${a}</td><td>${b}</td></tr>`).join('')}</tbody></table><p class="hf-confidential-note">Tolerâncias, combinações e condições específicas devem ser confirmadas com a equipe Torcisão.</p>`}
 function render(){
+ const conLink=$('hfConnectorsPageLink');if(conLink)conLink.style.display=kind==='conectores'?'':'none';
  let d=data[kind];if(kind==='conectores'){const c=connectorData[connector];d=Object.assign({},d,{title:c.name,lead:c.lead,image:connectorImages[connector],facts:[['Norma','ABNT NBR 5370'],['Material',c.material],['Referência',c.weight],['Aplicação','Haste + cabo']]});}
  qa('.hf-family-tab').forEach(b=>{const on=b.dataset.hfKind===kind;b.classList.toggle('is-active',on);b.setAttribute('aria-selected',on?'true':'false')});
  $('hfKicker').textContent=d.kicker;$('hfProductTitle').textContent=d.title;$('hfProductLead').textContent=d.lead;facts(d.facts);specs(d.specs);availability(d.availability);$('hfApplications').innerHTML=d.apps.map(x=>`<li>${x}</li>`).join('');
- $('hfConnectorPicker').classList.toggle('is-visible',kind==='conectores');const conLink=$('hfConnectorsPageLink');if(conLink)conLink.style.display=kind==='conectores'?'':'none';qa('.hf-connector-btn').forEach(b=>b.classList.toggle('is-active',b.dataset.hfConnector===connector));
+ $('hfConnectorPicker').classList.toggle('is-visible',kind==='conectores');qa('.hf-connector-btn').forEach(b=>b.classList.toggle('is-active',b.dataset.hfConnector===connector));
  image.classList.toggle('is-connector',kind==='conectores');image.src=themeAsset(d.image);image.alt=d.title;$('hfCaptionKicker').textContent=d.kicker;$('hfCaptionTitle').textContent=d.title;$('hfCaptionMeta').textContent=kind==='conectores'?'Conector para haste':'Produto Torcisão';zoom=1;updateZoom();
 }
 function updateZoom(){image.style.setProperty('--hf-zoom',zoom);$('hfZoomLabel').textContent=zoom.toLocaleString('pt-BR',{minimumFractionDigits:1,maximumFractionDigits:1})+'×'}
