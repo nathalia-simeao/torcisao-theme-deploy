@@ -4,13 +4,13 @@
  *
  * Tudo vem do usuário do WordPress (Usuários → Perfil): nome, LinkedIn (campo do
  * Yoast) e os campos abaixo, na seção "Caixa de autor do blog". Vale para qualquer autor.
- * Sem foto cadastrada, mostra as iniciais; sem bio curta, usa as informações biográficas.
+ * Sem foto cadastrada, mostra o símbolo da Torcisão; sem bio curta, usa as informações biográficas.
  */
 if (!defined('ABSPATH')) exit;
 
 function torcisao_autor_campos() {
     return [
-        'torcisao_autor_foto' => ['Foto (URL da imagem na Mídia)', 'url'],
+        'torcisao_autor_foto' => ['Foto (opcional; sem ela, aparece o logo da Torcisão)', 'url'],
         'torcisao_autor_cargo' => ['Cargo', 'text'],
         'torcisao_autor_bio' => ['Bio curta', 'textarea'],
         'torcisao_autor_genero' => ['Título da caixa nos posts', 'select'],
@@ -75,12 +75,10 @@ function torcisao_autor_caixa($user_id, $no_post = false) {
     $f = get_user_meta($user_id, 'torcisao_autor_genero', true) === 'f';
     $lang = function_exists('torcisao_request_language') ? torcisao_request_language() : 'pt';
     $titulo = ['en' => 'About the author', 'es' => $f ? 'Sobre la autora' : 'Sobre el autor'][$lang] ?? ($f ? 'Sobre a autora' : 'Sobre o autor');
-    $partes = preg_split('/\s+/u', trim($nome));
-    $iniciais = mb_strtoupper(mb_substr($partes[0], 0, 1) . (count($partes) > 1 ? mb_substr(end($partes), 0, 1) : ''));
     ?>
-<style>.tor-autor{display:flex;align-items:center;gap:24px;padding:26px;border:1px solid var(--tor-article-line,var(--tor-line));border-radius:24px;background:var(--tor-article-card,var(--tor-card));color:var(--tor-article-ink,var(--tor-ink));font-family:Montserrat,Arial,sans-serif}.tor-autor--post{margin-bottom:50px}.tor-autor-foto{flex:0 0 104px;width:104px;height:104px;border-radius:50%;object-fit:cover}.tor-autor-iniciais{display:flex;align-items:center;justify-content:center;background:#ef7b30;color:#fff;font-size:2rem;font-weight:800}.tor-autor h2{margin:0 0 8px;color:#ef7b30;font-size:.72rem;font-weight:850;letter-spacing:.07em;line-height:1.3;text-transform:uppercase}.tor-autor-nome{display:block;font-size:1.2rem;font-weight:800;line-height:1.3}.tor-autor-cargo{display:block;margin-top:3px;font-size:.85rem;font-weight:650;color:var(--tor-article-muted,var(--tor-text))}.tor-autor p{margin:10px 0 0;font-size:.95rem;line-height:1.65}.tor-autor-link{display:inline-flex;align-items:center;gap:7px;margin-top:12px;color:#ef7b30;font-size:.9rem;font-weight:750;text-decoration:underline;text-underline-offset:3px}@media(max-width:600px){.tor-autor{flex-direction:column;align-items:flex-start;gap:16px;padding:22px}.tor-autor--post{margin-bottom:38px}.tor-autor-foto{flex-basis:88px;width:88px;height:88px}}</style>
+<style>.tor-autor{display:flex;align-items:center;gap:24px;padding:26px;border:1px solid var(--tor-article-line,var(--tor-line));border-radius:24px;background:var(--tor-article-card,var(--tor-card));color:var(--tor-article-ink,var(--tor-ink));font-family:Montserrat,Arial,sans-serif}.tor-autor--post{margin-bottom:50px}.tor-autor-foto{flex:0 0 104px;width:104px;height:104px;border-radius:50%;object-fit:cover}.tor-autor-logo{box-sizing:border-box;padding:22px;background:#fff;border:1px solid rgba(24,25,27,.11);object-fit:contain}.tor-autor h2{margin:0 0 8px;color:#ef7b30;font-size:.72rem;font-weight:850;letter-spacing:.07em;line-height:1.3;text-transform:uppercase}.tor-autor-nome{display:block;font-size:1.2rem;font-weight:800;line-height:1.3}.tor-autor-cargo{display:block;margin-top:3px;font-size:.85rem;font-weight:650;color:var(--tor-article-muted,var(--tor-text))}.tor-autor p{margin:10px 0 0;font-size:.95rem;line-height:1.65}.tor-autor-link{display:inline-flex;align-items:center;gap:7px;margin-top:12px;color:#ef7b30;font-size:.9rem;font-weight:750;text-decoration:underline;text-underline-offset:3px}@media(max-width:600px){.tor-autor{flex-direction:column;align-items:flex-start;gap:16px;padding:22px}.tor-autor--post{margin-bottom:38px}.tor-autor-foto{flex-basis:88px;width:88px;height:88px}}</style>
 <section class="tor-autor<?php echo $no_post ? ' tor-autor--post' : ''; ?>" aria-label="<?php echo esc_attr($no_post ? $titulo : $nome); ?>">
-    <?php if ($foto) : ?><img class="tor-autor-foto" src="<?php echo esc_url($foto); ?>" alt="<?php echo esc_attr($nome); ?>" width="104" height="104" loading="lazy" decoding="async"><?php else : ?><span class="tor-autor-foto tor-autor-iniciais" aria-hidden="true"><?php echo esc_html($iniciais); ?></span><?php endif; ?>
+    <?php if ($foto) : ?><img class="tor-autor-foto" src="<?php echo esc_url($foto); ?>" alt="<?php echo esc_attr($nome); ?>" width="104" height="104" loading="lazy" decoding="async"><?php else : ?><img class="tor-autor-foto tor-autor-logo" src="<?php echo esc_url(get_template_directory_uri() . '/assets/torcisao-simbolo.png'); ?>" alt="Torcisão Trefilados" width="104" height="104" loading="lazy" decoding="async"><?php endif; ?>
     <div>
         <?php if ($no_post) : ?><h2><?php echo esc_html($titulo); ?></h2><?php endif; ?>
         <strong class="tor-autor-nome"><?php echo esc_html($nome); ?></strong>
