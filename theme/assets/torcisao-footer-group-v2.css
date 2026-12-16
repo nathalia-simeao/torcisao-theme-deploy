@@ -260,3 +260,22 @@ body .tor-footer-v2 .tor-footer-company--industrial:focus-visible .tor-footer-co
   body .tor-footer-v2 .tor-footer-company-copy strong{font-size:.76rem!important}
   body .tor-footer-v2 .tor-footer-company-copy span{font-size:.62rem!important}
 }
+
+/* Texto que separa Trefilados (barras, arames, hastes) da Industrial (escoras) */
+body .tor-footer-v2 .tor-footer-group-companies{
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  min-width:0;
+}
+body .tor-footer-v2 .tor-footer-group-note{
+  margin:0!important;
+  max-width:760px;
+  color:#bdb8b8!important;
+  font-size:.8rem!important;
+  line-height:1.5!important;
+  font-weight:450!important;
+}
+@media(max-width:560px){
+  body .tor-footer-v2 .tor-footer-group-note{font-size:max(12px,.74rem)!important}
+}

@@ -6,6 +6,11 @@ function initGroupSection(){
   if(!shell)return;
 
   const trefLogo='https://torcisao.com.br/wp-content/uploads/2025/12/lgcabecalhoclara400.png';
+  const serverNote=shell.querySelector('.tor-footer-group-note');
+  const noteText=serverNote?serverNote.textContent.trim():'A Torcisão Trefilados fabrica barras, arames trefilados e hastes de aterramento. Procurando escoras e acessórios para construção? Acesse a Torcisão Industrial.';
+  const noteEl=document.createElement('p');
+  noteEl.className='tor-footer-group-note';
+  noteEl.textContent=noteText;
   const industrialLogo='https://torcisao.com.br/wp-content/uploads/2026/09/logo-grupo-torcisao-e1729107151557.png';
 
   shell.innerHTML=`
@@ -13,6 +18,8 @@ function initGroupSection(){
       <p class="tor-footer-group-eyebrow">GRUPO TORCISÃO</p>
       <p class="tor-footer-group-tagline">Construindo o Futuro com Excelência e Inovação</p>
     </div>
+    <div class="tor-footer-group-companies">
+    ${noteEl.outerHTML}
     <div class="tor-footer-company-grid">
       <a class="tor-footer-company tor-footer-company--trefilados" href="/" aria-label="Acessar Torcisão Trefilados">
         <div class="tor-footer-company-brand tor-footer-company-brand--trefilados">
@@ -25,7 +32,7 @@ function initGroupSection(){
         <span class="tor-footer-company-arrow" aria-hidden="true">↗</span>
       </a>
 
-      <a class="tor-footer-company tor-footer-company--industrial" href="https://torcisao.ind.br/" target="_blank" rel="noopener" aria-label="Acessar Torcisão Industrial">
+      <a class="tor-footer-company tor-footer-company--industrial" href="https://torcisao.ind.br/" target="_blank" rel="noopener nofollow" aria-label="Acessar Torcisão Industrial">
         <div class="tor-footer-company-brand tor-footer-company-brand--industrial">
           <img src="${industrialLogo}" alt="Grupo Torcisão">
           <span class="tor-footer-industrial-label">INDUSTRIAL</span>
@@ -36,6 +43,7 @@ function initGroupSection(){
         </div>
         <span class="tor-footer-company-arrow" aria-hidden="true">↗</span>
       </a>
+    </div>
     </div>`;
 }
 

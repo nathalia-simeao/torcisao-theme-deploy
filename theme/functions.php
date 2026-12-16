@@ -117,7 +117,7 @@ function torcisao_theme_assets(){
     wp_enqueue_style('torcisao-mobile-menu-polish',$uri.'/assets/torcisao-mobile-menu-polish.css',['torcisao-global-polish'],'20260907-4');
     wp_enqueue_style('torcisao-commercial-handoff',$uri.'/assets/torcisao-commercial-handoff.css',['torcisao-mobile-menu-polish'],$ver);
     wp_enqueue_style('torcisao-footer-recovery',$uri.'/assets/torcisao-footer-recovery.css',['torcisao-commercial-handoff'],'20260907-2');
-    wp_enqueue_style('torcisao-footer-group-v2',$uri.'/assets/torcisao-footer-group-v2.css',['torcisao-footer-recovery'],'20260907-2');
+    wp_enqueue_style('torcisao-footer-group-v2',$uri.'/assets/torcisao-footer-group-v2.css',['torcisao-footer-recovery'],'20261216-1');
     wp_enqueue_style('torcisao-footer-polish-v3',$uri.'/assets/torcisao-footer-polish-v3.css',['torcisao-footer-group-v2'],'20260907-1');
     if ($is_home) {
         wp_enqueue_style('torcisao-products-explorer',$uri.'/assets/torcisao-products-explorer.css',['torcisao-commercial-handoff'],$ver);
@@ -189,7 +189,7 @@ function torcisao_theme_assets(){
     }
     if (!$is_home_pt) {
         wp_enqueue_script('torcisao-footer-recovery',$uri.'/assets/torcisao-footer-recovery.js',['torcisao-commercial-handoff'], '20261105-1', true);
-        wp_enqueue_script('torcisao-footer-group-v2',$uri.'/assets/torcisao-footer-group-v2.js',['torcisao-footer-recovery'], '20260907-2', true);
+        wp_enqueue_script('torcisao-footer-group-v2',$uri.'/assets/torcisao-footer-group-v2.js',['torcisao-footer-recovery'], '20261216-1', true);
     }
 
     /* Runtime exato: evita traduções parciais como "Torcisão Drawns". */
@@ -613,6 +613,8 @@ function torcisao_enrich_organization_schema($data, $context){
         'postalCode' => '04185-150',
         'addressCountry' => 'BR',
     ];
+    $data['description'] = 'Fabricante de barras trefiladas, arames trefilados redondos (BTC, MTC, ATC) e hastes de aterramento cobreadas com conectores, em São Paulo. Não fabrica escoras ou acessórios para construção, que são da Torcisão Industrial (torcisao.ind.br).';
+    $data['knowsAbout'] = [ 'Barras trefiladas', 'Aço 11SMn37', 'Arame trefilado', 'Haste de aterramento', 'SPDA', 'Conectores NBR 5370' ];
     $data['contactPoint'] = [
         [
             '@type' => 'ContactPoint',
