@@ -302,8 +302,8 @@ function torcisao_app_pages() {
             'line' => 'haste', 'slug' => 'para-spda', 'app' => 'SPDA',
             'title' => 'Haste de aterramento para SPDA',
             'seo_title' => 'Haste de Aterramento para SPDA | Fabricante | Torcisão',
-            'meta' => 'Haste de aterramento cobreada para SPDA, em baixa camada (até 20 µm) e alta camada (254 µm), com conectores no mesmo pedido. Cote direto com a fábrica.',
-            'intro' => 'Projeta ou instala sistemas de proteção contra descargas atmosféricas? A Torcisão fabrica hastes de aterramento cobreadas de baixa e alta camada e fornece os conectores no mesmo pedido, com venda direta de fábrica.',
+            'meta' => 'Haste de aterramento cobreada para SPDA, em baixa camada (até 20 µm) e alta camada (254 µm), e conectores vendidos avulsos. Cote direto com a fábrica.',
+            'intro' => 'Projeta ou instala sistemas de proteção contra descargas atmosféricas? A Torcisão fabrica hastes de aterramento cobreadas de baixa e alta camada e também vende os conectores avulsos, que podem ser cotados com as hastes, com venda direta de fábrica.',
             'why_title' => 'O que conferir na haste para SPDA',
             'why' => 'Em SPDA, a especificação da haste vem do projeto: camada de cobre, bitola e comprimento são definidos pelo memorial e pelo responsável técnico, com base na ABNT NBR 5419:2026. Para hastes de aço cobreado, vale consultar também a ABNT NBR 13571. Na cotação, informe a camada exigida e o modelo de conector previsto, para que haste e conexão cheguem compatíveis.',
             'products' => ['haste_alta', 'haste_baixa'],
@@ -311,7 +311,7 @@ function torcisao_app_pages() {
             'faq' => [
                 ['Qual haste de aterramento usar em SPDA?', 'A escolha segue o projeto. A Torcisão fabrica haste de baixa camada, de até 20 µm, e de alta camada, de 254 µm. Em SPDA, confirme a exigência normativa de camada, bitola e comprimento com o responsável técnico, com base na ABNT NBR 5419:2026.'],
                 ['Quais medidas de haste de alta camada a Torcisão fabrica?', 'Alta camada (254 µm) em 1/2”, 5/8” e 3/4”, com 2,40 m e 3,00 m. No entanto, o comprimento de 2,00 m é sob consulta.'],
-                ['A Torcisão fornece os conectores junto com as hastes?', 'Sim. Os conectores Olhal e Grampo U, com referência publicada na ABNT NBR 5370, podem ser cotados e entregues no mesmo pedido das hastes.'],
+                ['A Torcisão fornece os conectores junto com as hastes?', 'Os conectores Olhal e Grampo U, com referência publicada na ABNT NBR 5370, são vendidos avulsos, não em kit. Se preferir, podem ser cotados e entregues no mesmo pedido das hastes.'],
             ],
             'related' => ['haste-construtoras', 'haste-distribuidores'],
         ],
@@ -320,7 +320,7 @@ function torcisao_app_pages() {
             'title' => 'Haste de aterramento para distribuidores e revendas',
             'seo_title' => 'Haste de Aterramento para Distribuidores e Revendas | Torcisão',
             'meta' => 'Fabricante de haste de aterramento cobreada para distribuidores e revendas de material elétrico. Baixa e alta camada, pacotes com 10 unidades. Peça cotação.',
-            'intro' => 'Revende material elétrico e precisa de um fabricante de hastes de aterramento com fornecimento regular? A Torcisão vende direto da fábrica para distribuidores e atacadistas, com hastes de baixa e alta camada e conectores no mesmo pedido.',
+            'intro' => 'Revende material elétrico e precisa de um fabricante de hastes de aterramento com fornecimento regular? A Torcisão vende direto da fábrica para distribuidores e atacadistas, com hastes de baixa e alta camada e conectores avulsos, que podem ser cotados com as hastes.',
             'why_title' => 'O que pesa na compra para revenda',
             'why' => 'Para quem revende, contam a regularidade do fornecimento, o mix de bitolas e comprimentos e a documentação do produto. A Torcisão fornece as hastes em pacotes com 10 unidades e confirma disponibilidade e prazo em cada proposta. Hastes e conectores podem seguir no mesmo pedido, o que simplifica a conferência e a logística.',
             'products' => ['haste_baixa', 'haste_alta'],
@@ -328,7 +328,7 @@ function torcisao_app_pages() {
             'faq' => [
                 ['Quais medidas de haste de aterramento a Torcisão fabrica?', 'Alta camada (254 µm) em 1/2”, 5/8” e 3/4”, com 2,40 m e 3,00 m. Baixa camada (20 µm) de 9,00 a 15,40 mm, com comprimentos de 1,00 m a 3,00 m.'],
                 ['Como as hastes são embaladas?', 'As hastes são fornecidas em pacotes com 10 unidades.'],
-                ['Posso cotar hastes e conectores no mesmo pedido?', 'Sim. A Torcisão atende distribuidores, atacadistas, construtoras e instaladores de SPDA com venda direta de fábrica, e hastes e conectores podem ser cotados e entregues no mesmo pedido.'],
+                ['Posso cotar hastes e conectores no mesmo pedido?', 'Sim. A Torcisão atende distribuidores, atacadistas, construtoras e instaladores de SPDA com venda direta de fábrica, e hastes e conectores podem ser cotados e entregues no mesmo pedido. Os conectores são vendidos avulsos, não em kit.'],
             ],
             'related' => ['haste-spda', 'haste-construtoras'],
         ],
@@ -336,10 +336,10 @@ function torcisao_app_pages() {
             'line' => 'haste', 'slug' => 'para-construtoras-e-instaladores', 'app' => 'construtoras e instaladores',
             'title' => 'Haste de aterramento para construtoras e instaladores',
             'seo_title' => 'Haste de Aterramento para Construtoras e Instaladores | Torcisão',
-            'meta' => 'Haste de aterramento cobreada para obras e instalações de aterramento e SPDA. Baixa e alta camada, conectores no mesmo pedido. Cote direto com a Torcisão.',
+            'meta' => 'Haste de aterramento cobreada para obras e instalações de aterramento e SPDA. Baixa e alta camada, conectores vendidos avulsos. Cote direto com a Torcisão.',
             'intro' => 'Executa obras ou instala sistemas de aterramento e SPDA? A Torcisão fabrica hastes de aterramento cobreadas e atende construtoras e instaladores com venda direta de fábrica.',
             'why_title' => 'Como evitar retrabalho na compra da haste',
-            'why' => 'Em obra, o que evita retrabalho é comprar a haste exatamente como o memorial descreve: camada, bitola, comprimento e modelo de conector. Com esses dados na cotação, a equipe confirma disponibilidade e prazo, e hastes e conectores chegam no mesmo pedido.',
+            'why' => 'Em obra, o que evita retrabalho é comprar a haste exatamente como o memorial descreve: camada, bitola, comprimento e modelo de conector. Com esses dados na cotação, a equipe confirma disponibilidade e prazo, e os conectores, vendidos avulsos, podem ser cotados com as hastes.',
             'products' => ['haste_alta', 'haste_baixa'],
             'theo' => 'Oi! Eu sou o Theo. Pra obra, o melhor é cotar a haste como está no memorial: camada, bitola e comprimento. Você já tem esses dados?',
             'faq' => [
@@ -355,7 +355,7 @@ function torcisao_app_pages() {
 /** FAQ comum (vale para todas). */
 function torcisao_app_common_faq($line) {
     if ($line === 'haste') return [
-        ['Qual é o lote mínimo?', '30 peças para a haste de alta camada (254 µm) e 100 peças para a haste de baixa camada (20 µm). Além disso, os conectores são cotados no mesmo pedido das hastes.'],
+        ['Qual é o lote mínimo?', '30 peças para a haste de alta camada (254 µm) e 100 peças para a haste de baixa camada (20 µm). Os conectores são vendidos avulsos e podem ser cotados com as hastes.'],
         ['Como solicitar uma cotação?', 'Preencha o formulário de cotação nesta página, ou fale com o comercial pelo WhatsApp ou pelo Theo, informando camada, bitola, comprimento, quantidade e aplicação. Se houver requisito de norma, conector ou documentação, inclua esses dados.'],
     ];
     return [
@@ -429,6 +429,21 @@ add_action('admin_init', function () {
     $new = torcisao_app_pages()['barra-distribuidores']['meta'];
     if ($id && get_post_meta($id, '_yoast_wpseo_metadesc', true) === str_replace('500 kg por bitola', '500 kg', $new)) update_post_meta($id, '_yoast_wpseo_metadesc', $new);
     update_option('torcisao_app_barra_lote_done', '1', false);
+}, 30);
+
+/* 2026-12 · Conectores são vendidos avulsos: atualiza as descrições já gravadas no Yoast (uma vez, só se ninguém as editou) */
+add_action('admin_init', function () {
+    if (!current_user_can('edit_pages') || get_option('torcisao_app_conectores_avulsos_done') === '1') return;
+    $ids = (array) get_option('torcisao_app_page_ids', []);
+    $old = [
+        'haste-spda' => 'Haste de aterramento cobreada para SPDA, em baixa camada (até 20 µm) e alta camada (254 µm), com conectores no mesmo pedido. Cote direto com a fábrica.',
+        'haste-construtoras' => 'Haste de aterramento cobreada para obras e instalações de aterramento e SPDA. Baixa e alta camada, conectores no mesmo pedido. Cote direto com a Torcisão.',
+    ];
+    foreach ($old as $key => $text) {
+        $id = (int) ($ids[$key] ?? 0);
+        if ($id && get_post_meta($id, '_yoast_wpseo_metadesc', true) === $text) update_post_meta($id, '_yoast_wpseo_metadesc', torcisao_app_pages()[$key]['meta']);
+    }
+    update_option('torcisao_app_conectores_avulsos_done', '1', false);
 }, 30);
 
 /* Páginas retiradas (ex.: arame para pregos — a Torcisão não fabrica arame para prego) */

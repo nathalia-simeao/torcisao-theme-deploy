@@ -125,7 +125,7 @@ $hf_seo_now = $hf_lang === 'pt' ? $hf_seo[$hf_initial] : ['', ''];
               <tbody>
                 <tr><td>Haste alta camada (254 µm)</td><td>30 peças</td></tr>
                 <tr><td>Haste baixa camada (20 µm)</td><td>100 peças</td></tr>
-                <tr><td>Conectores grampo e olhal (ABNT NBR 5370)</td><td>Cotados juntamente com as hastes, no mesmo pedido</td></tr>
+                <tr><td>Conectores grampo e olhal (ABNT NBR 5370)</td><td>Vendidos avulsos, não em kit; podem ser cotados com as hastes</td></tr>
               </tbody>
             </table>
           </div>
@@ -183,7 +183,7 @@ $hf_seo_now = $hf_lang === 'pt' ? $hf_seo[$hf_initial] : ['', ''];
           </details>
           <details>
             <summary>A Torcisão vende direto para distribuidoras e revendas?</summary>
-            <p>Sim. A Torcisão atende distribuidores, atacadistas, construtoras e instaladores de SPDA com venda direta de fábrica, e hastes e conectores podem ser cotados e entregues no mesmo pedido.</p>
+            <p>Sim. A Torcisão atende distribuidores, atacadistas, construtoras e instaladores de SPDA com venda direta de fábrica, e hastes e conectores podem ser cotados e entregues no mesmo pedido. Os conectores são vendidos avulsos, não em kit.</p>
           </details>
           <details>
             <summary>O que é haste de aterramento cobreada?</summary>
