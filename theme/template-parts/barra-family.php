@@ -129,7 +129,7 @@ if ($bf_ssr) {
         <li class="hf-variant-box"><p>a data em que o material precisa chegar.</p></li>
       </ul>
     </div>
-    <p class="hf-section-intro" style="margin-top:22px">Com esses dados, a equipe confere o estoque e responde se dá para atender na data. Bitolas em estoque, no acabamento trefilado comum, são as que saem mais rápido. Pedidos com várias bitolas e comprimentos podem ser fechados em uma única proposta, a partir de 500 kg por pedido.</p>
+    <p class="hf-section-intro" style="margin-top:22px">Com esses dados, a equipe confere o estoque e responde se dá para atender na data. Bitolas em estoque, no acabamento trefilado comum, são as que saem mais rápido. Pedidos com várias bitolas e comprimentos podem ser fechados em uma única proposta, a partir de 500 kg por bitola, dentro do pedido.</p>
     <div class="hf-actions" style="justify-content:start">
       <button type="button" class="hf-btn hf-btn-primary js-bf-quote" data-analytics-origin="barra_pedido_urgente" data-analytics-product="barra_trefilada"><i class="bi bi-whatsapp"></i> Solicitar cotação</button>
     </div>
@@ -180,7 +180,7 @@ if ($bf_ssr) {
     </details>
     <details>
       <summary>Dá para pedir várias bitolas e comprimentos no mesmo pedido?</summary>
-      <p>Sim. A Torcisão fabrica barras redondas BTC, MTC, ATC e 11SMn37 em várias bitolas, e o pedido pode reunir medidas diferentes, com lote mínimo de 500 kg por pedido.</p>
+      <p>Sim. A Torcisão fabrica barras redondas BTC, MTC, ATC e 11SMn37 em várias bitolas, e o pedido pode reunir medidas diferentes, com lote mínimo de 500 kg por bitola, dentro do pedido.</p>
     </details>
     <details>
       <summary>Onde comprar barra trefilada 11SMn37 no Brasil?</summary>
