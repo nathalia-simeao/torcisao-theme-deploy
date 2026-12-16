@@ -54,6 +54,8 @@ get_header();
         padding-left: 10%;
     }
     
+    .politica-abertura { max-width: 760px; margin: 0 0 32px; padding-left: 10%; box-sizing: content-box; line-height: 1.7; }
+    
     .lista-torcisao { list-style: none; padding: 0; margin: 0; }
     
     .politica-item { 
@@ -146,6 +148,7 @@ get_header();
         .banner-ajustado { margin-top: 0 !important; padding-top: 24px !important; padding-bottom: 24px !important; }
         .banner-ajustado .page-main-title { font-size: 1.15rem !important; padding: 0 18px; }
         .torcisao-grid-wrapper { padding-left: 4%; }
+        .politica-abertura { padding: 0 4%; box-sizing: border-box; }
         .frase-hover { position: static; transform: none; margin-left: 10px; white-space: normal; }
     }
 </style>
@@ -181,6 +184,7 @@ get_header();
 
     <section class="politica-qualidade-container py-5">
         <div class="container">
+            <p class="politica-abertura"><?php echo esc_html(['en'=>'Torcisão Trefilados, a manufacturer of drawn steel bars and wires and grounding rods in São Paulo, maintains this Quality Policy as a commitment to its customers.','es'=>'Torcisão Trefilados, fabricante de barras y alambres trefilados y varillas de puesta a tierra en São Paulo, mantiene esta Política de Calidad como compromiso con sus clientes.'][(function_exists('torcisao_request_language') ? torcisao_request_language() : 'pt')] ?? 'A Torcisão Trefilados, fabricante de barras e arames trefilados e hastes de aterramento em São Paulo, mantém esta Política de Qualidade como compromisso com seus clientes.'); ?></p>
             <div class="torcisao-grid-wrapper"> 
                 <ul class="lista-torcisao">
                     <?php

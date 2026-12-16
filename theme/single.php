@@ -40,6 +40,7 @@ while (have_posts()) : the_post();
 <?php if ($is_elementor) : ?>
     <main class="tor-elementor-legacy" id="conteudo">
         <?php the_content(); ?>
+        <?php if (function_exists('torcisao_autor_caixa')) : ?><div style="width:min(1160px,calc(100% - 28px));margin:0 auto"><?php torcisao_autor_caixa((int) get_post_field('post_author', $post_id), true); ?></div><?php endif; ?>
     </main>
 <?php else :
     $title = get_the_title();
@@ -131,6 +132,8 @@ while (have_posts()) : the_post();
                     <?php if ($next) : ?><a href="<?php echo esc_url(get_permalink($next)); ?>"><small><?php echo esc_html($t['next']); ?></small><strong><?php echo esc_html(get_the_title($next)); ?></strong></a><?php endif; ?>
                 </nav>
             <?php endif; ?>
+
+            <?php if (function_exists('torcisao_autor_caixa')) torcisao_autor_caixa((int) get_post_field('post_author', $post_id), true); ?>
 
             <?php
             $related_args = [

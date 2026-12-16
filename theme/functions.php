@@ -935,6 +935,10 @@ add_filter('script_loader_tag', function($tag, $handle){
 $torcisao_applications_file = get_template_directory().'/inc/torcisao-applications.php';
 if (file_exists($torcisao_applications_file)) require_once $torcisao_applications_file;
 
+/* 2026-12 · Caixa de autor (página de autor e posts). */
+$torcisao_autor_file = get_template_directory().'/inc/torcisao-autor.php';
+if (file_exists($torcisao_autor_file)) require_once $torcisao_autor_file;
+
 /* 2026-12 · Subpáginas de produto (arame BTC e conectores). */
 $torcisao_product_pages_file = get_template_directory().'/inc/torcisao-product-pages.php';
 if (file_exists($torcisao_product_pages_file)) require_once $torcisao_product_pages_file;

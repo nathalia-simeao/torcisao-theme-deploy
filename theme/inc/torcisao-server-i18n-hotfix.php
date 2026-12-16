@@ -8,6 +8,13 @@ if (!defined('ABSPATH')) exit;
 function torcisao_server_i18n_hotfix_maps(){
     return [
       'en' => [
+        '📖 Definições importantes (LGPD)' => '📖 Important definitions (LGPD)',
+        '📊 Cookies Analíticos' => '📊 Analytics Cookies',
+        '⚙️ Cookies de Funcionalidade' => '⚙️ Functionality Cookies',
+        '📢 Cookies de Marketing/Propaganda' => '📢 Marketing/Advertising Cookies',
+        '🔒 Cookies Necessários/Essenciais' => '🔒 Necessary/Essential Cookies',
+        'Analista de Marketing da Torcisão Trefilados' => 'Marketing Analyst at Torcisão Trefilados',
+        'Nathalia Simeão é Analista de Marketing da Torcisão Trefilados e escreve os guias técnicos do blog sobre barras e arames trefilados e hastes de aterramento, revisados com a equipe técnica e comercial da empresa.' => 'Nathalia Simeão is a Marketing Analyst at Torcisão Trefilados and writes the blog’s technical guides on drawn bars and wires and grounding rods, reviewed with the company’s technical and sales teams.',
         'Navegação do destaque' => 'Featured content navigation',
         'Barras Trefiladas' => 'Drawn Bars',
         'Arames Trefilados' => 'Drawn Wires',
@@ -436,6 +443,13 @@ function torcisao_server_i18n_hotfix_maps(){
         'Arraste o mapa e use os controles para ampliar ou reduzir.' => 'Drag the map and use the controls to zoom in or out.',
       ],
       'es' => [
+        '📖 Definições importantes (LGPD)' => '📖 Definiciones importantes (LGPD)',
+        '📊 Cookies Analíticos' => '📊 Cookies Analíticas',
+        '⚙️ Cookies de Funcionalidade' => '⚙️ Cookies de Funcionalidad',
+        '📢 Cookies de Marketing/Propaganda' => '📢 Cookies de Marketing/Publicidad',
+        '🔒 Cookies Necessários/Essenciais' => '🔒 Cookies Necesarias/Esenciales',
+        'Analista de Marketing da Torcisão Trefilados' => 'Analista de Marketing de Torcisão Trefilados',
+        'Nathalia Simeão é Analista de Marketing da Torcisão Trefilados e escreve os guias técnicos do blog sobre barras e arames trefilados e hastes de aterramento, revisados com a equipe técnica e comercial da empresa.' => 'Nathalia Simeão es Analista de Marketing de Torcisão Trefilados y escribe las guías técnicas del blog sobre barras y alambres trefilados y varillas de puesta a tierra, revisadas con el equipo técnico y comercial de la empresa.',
         'Navegação do destaque' => 'Navegación del contenido destacado',
         'Barras Trefiladas' => 'Barras Trefiladas',
         'Arames Trefilados' => 'Alambres Trefilados',
