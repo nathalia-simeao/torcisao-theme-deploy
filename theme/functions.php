@@ -507,7 +507,7 @@ function torcisao_output_product_faq_schema(){
             ['A Torcisão fornece aço trefilado 1045?','Sim. O SAE 1045 faz parte da linha de médio teor de carbono (SAE 1035 a 1050), em barra redonda trefilada de 4,76 a 15,88 mm. Ele é indicado quando a peça precisa de mais resistência mecânica do que o 1020, como em eixos e pinos, e aceita tratamento térmico. Além disso, tolerância e acabamento são confirmados na cotação.'],
             ['O que enviar para uma cotação técnica de barras trefiladas?','Informe grau ou especificação do aço, perfil, bitola, comprimento, quantidade, tolerâncias, acabamento, aplicação e requisitos de documentação ou ensaio.'],
             ['A Torcisão entrega barra trefilada com urgência?','Sim, quando a bitola e a liga estão em estoque. Informe a data necessária na cotação para que a equipe confirme o prazo. Itens reendireitados e polidos passam por etapas adicionais e levam mais tempo.'],
-            ['Dá para pedir várias bitolas e comprimentos no mesmo pedido?','Sim. A Torcisão fabrica barras redondas BTC, MTC, ATC e 11SMn37 em várias bitolas, e o pedido pode reunir medidas diferentes, com lote mínimo de 500 kg por bitola, dentro do pedido.'],
+            ['Dá para pedir várias bitolas e comprimentos no mesmo pedido?','Sim. A Torcisão fabrica barras redondas BTC, MTC, ATC e 11SMn37 em várias bitolas, e o pedido pode reunir medidas diferentes, com lote mínimo de 500 kg por bitola.'],
             ['Onde comprar barra trefilada 11SMn37 no Brasil?','A Torcisão fabrica e fornece barras trefiladas em aço ressulfurado 11SMn37 para clientes industriais. A empresa está localizada em São Paulo e atende demandas B2B em diferentes regiões.'],
         ],
         1621 => [

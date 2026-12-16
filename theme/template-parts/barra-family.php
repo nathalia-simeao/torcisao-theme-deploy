@@ -180,7 +180,7 @@ if ($bf_ssr) {
     </details>
     <details>
       <summary>Dá para pedir várias bitolas e comprimentos no mesmo pedido?</summary>
-      <p>Sim. A Torcisão fabrica barras redondas BTC, MTC, ATC e 11SMn37 em várias bitolas, e o pedido pode reunir medidas diferentes, com lote mínimo de 500 kg por bitola, dentro do pedido.</p>
+      <p>Sim. A Torcisão fabrica barras redondas BTC, MTC, ATC e 11SMn37 em várias bitolas, e o pedido pode reunir medidas diferentes, com lote mínimo de 500 kg por bitola.</p>
     </details>
     <details>
       <summary>Onde comprar barra trefilada 11SMn37 no Brasil?</summary>
