@@ -52,6 +52,7 @@ $hf_seo_now = $hf_lang === 'pt' ? $hf_seo[$hf_initial] : ['', ''];
           <div class="hf-actions">
             <button type="button" class="hf-btn hf-btn-primary js-hf-quote" data-analytics-origin="haste_produto_principal" data-analytics-product="haste_aterramento"><i class="bi bi-whatsapp"></i> Solicitar cotação</button>
             <button type="button" class="hf-btn hf-btn-secondary" id="hfAssistantOpen"><i class="bi bi-stars"></i> Não sabe qual avaliar? Use o assistente</button>
+            <?php if ($hf_lang === 'pt' && function_exists('torcisao_prod_page_url') && ($hf_con_url = torcisao_prod_page_url('haste-conectores'))) : ?><a class="hf-btn hf-btn-secondary" id="hfConnectorsPageLink" href="<?php echo esc_url($hf_con_url); ?>"<?php if ($hf_initial !== 'conectores') echo ' style="display:none"'; ?>>Ver página dos conectores <i class="bi bi-arrow-right"></i></a><?php endif; ?>
           </div>
         </div>
 
@@ -236,4 +237,4 @@ $hf_seo_now = $hf_lang === 'pt' ? $hf_seo[$hf_initial] : ['', ''];
 <button type="button" class="btn-cta-mobile" id="hfQuoteTab" data-analytics-origin="haste_aba_cotacao" data-analytics-product="haste_aterramento" aria-label="Solicitar cotação"><i class="bi bi-chat-dots-fill"></i><span class="btn-cta-mobile-label">Solicitar cotação</span></button>
 <div class="hf-quote-drawer" id="hfQuoteDrawer" aria-hidden="true"><div class="hf-quote-panel"><div class="hf-quote-head"><div><small>COTAÇÃO</small><h3>Solicite seu orçamento</h3></div><button type="button" class="hf-quote-close" aria-label="Fechar">×</button></div><div id="hfQuoteForm" data-analytics-origin="haste_aba_cotacao" data-analytics-product="haste_aterramento"></div></div></div>
 <script>window.TORCISAO_HASTE_PAGE=<?php echo wp_json_encode(['rest'=>esc_url_raw(rest_url('torcisao/v1/application-assistant')),'portalId'=>'50818463','formId'=>$hf_unified_form_id,'formIds'=>['baixa'=>$hf_unified_form_id,'alta'=>$hf_unified_form_id,'conectores'=>$hf_unified_form_id]]); ?>;</script>
-<script defer src="<?php echo esc_url($hf_assets . '/assets/torcisao-haste-family.js'); ?>?v=20261215-1"></script>
+<script defer src="<?php echo esc_url($hf_assets . '/assets/torcisao-haste-family.js'); ?>?v=20261216-1"></script>

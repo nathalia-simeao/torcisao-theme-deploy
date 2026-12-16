@@ -43,12 +43,27 @@ if(log&&form&&input){
 
 /* Formulário de cotação do HubSpot (carrega quando o cliente chega perto dele) */
 const formHost=document.getElementById('taQuoteForm');let formMounted=false;
+/* Subpáginas de produto: já marca no formulário a opção da página (data-preselect), uma única vez */
+let preselected=false;
+function preselect(){
+  if(preselected||!formHost||!formHost.dataset.preselect)return;
+  let want={};try{want=JSON.parse(formHost.dataset.preselect);}catch(e){return;}
+  const docs=[document];
+  formHost.querySelectorAll('iframe').forEach(f=>{try{if(f.contentDocument)docs.push(f.contentDocument);}catch(e){}});
+  docs.forEach(d=>Object.keys(want).forEach(name=>{
+    const el=[...d.querySelectorAll('input[type=checkbox],input[type=radio]')].find(i=>i.name===name&&i.value===want[name]);
+    if(!el)return;
+    if(!el.checked)el.click();
+    preselected=true;
+  }));
+}
 function mountForm(){
   if(!formHost||formMounted)return;formMounted=true;
   const boot=()=>{
     if(window.hbspt&&window.hbspt.forms){
       formHost.innerHTML='';
       window.hbspt.forms.create({portalId:'50818463',formId:formHost.dataset.formId,region:'na1',target:'#taQuoteForm',
+        onFormReady:()=>{preselect();setTimeout(preselect,300);},
         onFormSubmitted:()=>{window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:'generate_lead',lead_source:'formulario_aplicacao',page:cfg.key||''});}});
       return;
     }

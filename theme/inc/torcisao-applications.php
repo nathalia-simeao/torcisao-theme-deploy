@@ -285,12 +285,12 @@ function torcisao_app_pages() {
             'line' => 'barra', 'slug' => 'para-distribuidores-e-revendas', 'app' => 'distribuidores e revendas',
             'title' => 'Barra trefilada para distribuidores e revendas',
             'seo_title' => 'Barra Trefilada para Distribuidores e Revendas | Torcisão',
-            'meta' => 'Fabricante de barra redonda trefilada para distribuidores de aço e atacadistas. BTC, MTC, ATC e 11SMn37, pedidos a partir de 500 kg. Cote direto com a fábrica.',
+            'meta' => 'Fabricante de barra redonda trefilada para distribuidores de aço e atacadistas. BTC, MTC, ATC e 11SMn37, pedidos a partir de 500 kg por bitola. Cote direto com a fábrica.',
             'intro' => 'Distribui aço ou atende a indústria como atacadista e precisa de um fabricante de barras trefiladas com fornecimento regular? A Torcisão vende direto da fábrica para distribuidores e revendas, com barras redondas de baixo, médio e alto teor de carbono e em aço ressulfurado 11SMn37.',
             'why_title' => 'O que pesa na compra para revenda',
-            'why' => 'Para quem revende, contam a regularidade do fornecimento, o mix de aços e bitolas e a documentação do produto. A Torcisão fabrica barras trefiladas de 2,00 a 15,88 mm, fornecidas em feixes embalados, com acabamento trefilado comum ou reendireitado e polido. Os pedidos partem de 500 kg, e disponibilidade e prazo são confirmados em cada proposta.',
+            'why' => 'Para quem revende, contam a regularidade do fornecimento, o mix de aços e bitolas e a documentação do produto. A Torcisão fabrica barras trefiladas de 2,00 a 15,88 mm, fornecidas em feixes embalados, com acabamento trefilado comum ou reendireitado e polido. Os pedidos partem de 500 kg por bitola, e disponibilidade e prazo são confirmados em cada proposta.',
             'products' => ['barra_btc', 'barra_mtc', 'barra_atc', 'barra_ressulfurado'],
-            'theo' => 'Oi! Eu sou o Theo. Pra revenda, a gente trabalha com barra redonda trefilada de baixo, médio e alto carbono e em 11SMn37, com pedidos a partir de 500 kg. Quais aços e bitolas você quer cotar?',
+            'theo' => 'Oi! Eu sou o Theo. Pra revenda, a gente trabalha com barra redonda trefilada de baixo, médio e alto carbono e em 11SMn37, com pedidos a partir de 500 kg por bitola. Quais aços e bitolas você quer cotar?',
             'faq' => [
                 ['A Torcisão vende barra trefilada para distribuidores?', 'Sim. A Torcisão fabrica e vende direto da fábrica para distribuidoras de aço, atacadistas industriais e revendas, com fornecimento regular para reposição de estoque.'],
                 ['Quais aços e bitolas estão disponíveis?', 'Baixo carbono (SAE 1004 a 1020) de 2,00 a 15,88 mm; médio carbono (SAE 1035 a 1050), alto carbono (SAE 1060 a 1090) e aço ressulfurado 11SMn37 de 4,76 a 15,88 mm, sempre em perfil redondo.'],
@@ -420,6 +420,15 @@ add_action('admin_init', function () {
         if ($p && $id && !get_post_meta($id, '_yoast_wpseo_focuskw', true)) update_post_meta($id, '_yoast_wpseo_focuskw', mb_strtolower($p['title']));
     }
     update_option('torcisao_app_focuskw_done', '1', false);
+}, 30);
+
+/* 2026-12 · Lote mínimo da barra é por bitola: atualiza a descrição já gravada no Yoast (uma vez, só se ninguém a editou) */
+add_action('admin_init', function () {
+    if (!current_user_can('edit_pages') || get_option('torcisao_app_barra_lote_done') === '1') return;
+    $id = (int) (get_option('torcisao_app_page_ids', [])['barra-distribuidores'] ?? 0);
+    $new = torcisao_app_pages()['barra-distribuidores']['meta'];
+    if ($id && get_post_meta($id, '_yoast_wpseo_metadesc', true) === str_replace('500 kg por bitola', '500 kg', $new)) update_post_meta($id, '_yoast_wpseo_metadesc', $new);
+    update_option('torcisao_app_barra_lote_done', '1', false);
 }, 30);
 
 /* Páginas retiradas (ex.: arame para pregos — a Torcisão não fabrica arame para prego) */

@@ -39,6 +39,7 @@ $af_seo_now = $af_lang === 'pt' ? $af_seo[$af_initial] : ['', ''];
       <div class="hf-actions">
         <button type="button" class="hf-btn hf-btn-primary js-af-quote" data-analytics-origin="arame_produto_principal" data-analytics-product="arame_trefilado"><i class="bi bi-whatsapp"></i> Solicitar cotação</button>
         <button type="button" class="hf-btn hf-btn-secondary" id="afAssistantOpen"><i class="bi bi-stars"></i> Não sabe qual avaliar? Use o assistente</button>
+        <?php if ($af_lang === 'pt' && function_exists('torcisao_prod_page_url') && ($af_btc_url = torcisao_prod_page_url('arame-btc'))) : ?><a class="hf-btn hf-btn-secondary" id="afBtcPageLink" href="<?php echo esc_url($af_btc_url); ?>"<?php if ($af_initial !== 'btc') echo ' style="display:none"'; ?>>Ver página do arame BTC <i class="bi bi-arrow-right"></i></a><?php endif; ?>
       </div>
     </div>
     <div class="hf-stage"><div class="hf-stage-toolbar"><button type="button" class="hf-tool" id="afZoomOut" aria-label="Diminuir zoom">−</button><span class="hf-tool hf-zoom-label" id="afZoomLabel">1,0×</span><button type="button" class="hf-tool" id="afZoomIn" aria-label="Aumentar zoom">+</button></div>
@@ -156,5 +157,5 @@ $af_seo_now = $af_lang === 'pt' ? $af_seo[$af_initial] : ['', ''];
 <button type="button" class="btn-cta-mobile" id="afQuoteTab" data-analytics-origin="arame_aba_cotacao" data-analytics-product="arame_trefilado" aria-label="Solicitar cotação"><i class="bi bi-chat-dots-fill"></i><span class="btn-cta-mobile-label">Solicitar cotação</span></button>
 <div class="hf-quote-drawer" id="afQuoteDrawer" aria-hidden="true"><div class="hf-quote-panel"><div class="hf-quote-head"><div><small>COTAÇÃO</small><h3>Solicite seu orçamento</h3></div><button type="button" class="hf-quote-close" aria-label="Fechar">×</button></div><div id="afQuoteForm" data-analytics-origin="arame_aba_cotacao" data-analytics-product="arame_trefilado"></div></div></div>
 <script>window.TORCISAO_ARAME_PAGE=<?php echo wp_json_encode(['rest'=>esc_url_raw(rest_url('torcisao/v1/application-assistant')),'formId'=>'618563c8-4899-441b-965d-801a83009fdf','portalId'=>'50818463']); ?>;</script>
-<script defer src="<?php echo esc_url($af_assets . '/assets/torcisao-arame-family.js'); ?>?v=20261105-1"></script>
+<script defer src="<?php echo esc_url($af_assets . '/assets/torcisao-arame-family.js'); ?>?v=20261216-1"></script>
 <script defer src="<?php echo esc_url($af_assets . '/assets/torcisao-arame-commercial-v19.js'); ?>?v=20260907-1"></script>
