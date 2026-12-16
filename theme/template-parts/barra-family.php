@@ -109,7 +109,7 @@ if ($bf_ssr) {
                 <tr><td>Material em estoque</td><td>Despacho conforme disponibilidade da liga, da bitola e do acabamento</td></tr>
                 <tr><td>Material sob produção</td><td>Conforme a programação da linha; reendireitado e polido exige etapas adicionais</td></tr>
                 <tr><td>Pedido com urgência</td><td>Para que a equipe avalie uma condição de atendimento prioritário, informe a data necessária na cotação</td></tr>
-                <tr><td>Lote mínimo</td><td>500 kg por pedido</td></tr>
+                <tr><td>Lote mínimo</td><td>500 kg por bitola</td></tr>
                 <tr><td>Tolerância</td><td>Sob consulta</td></tr>
               </tbody>
             </table>
@@ -123,7 +123,7 @@ if ($bf_ssr) {
     <div class="hf-section-head"><h2 class="hf-section-title">Precisa de barra trefilada com urgência?</h2><p class="hf-section-intro">A Torcisão Trefilados atende pedidos urgentes de barra trefilada redonda direto da fábrica. Para agilizar, envie na cotação:</p></div>
     <div class="hf-app-card">
       <ul class="hf-variant-note" style="margin:0;padding:0;list-style:none">
-        <li class="hf-variant-box"><p>liga (BTC, MTC, ATC ou 11SMn37) e bitola, de 2,00 a 15,88 mm;</p></li>
+        <li class="hf-variant-box"><p>liga e bitola: BTC de 2,00 a 15,88 mm; MTC, ATC ou 11SMn37 de 4,76 a 15,88 mm;</p></li>
         <li class="hf-variant-box"><p>comprimento e quantidade de cada medida;</p></li>
         <li class="hf-variant-box"><p>acabamento (trefilado comum ou reendireitado e polido);</p></li>
         <li class="hf-variant-box"><p>a data em que o material precisa chegar.</p></li>
@@ -196,7 +196,7 @@ if ($bf_ssr) {
     </details>
     <details>
       <summary>Qual o lote mínimo para comprar barra trefilada direto da fábrica?</summary>
-      <p>O lote mínimo é de 500 kg por pedido.</p>
+      <p>O lote mínimo é de 500 kg por bitola.</p>
     </details>
     <details>
       <summary>Quais aplicações usam barras trefiladas?</summary>
