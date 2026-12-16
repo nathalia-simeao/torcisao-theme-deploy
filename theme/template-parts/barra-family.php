@@ -118,6 +118,24 @@ if ($bf_ssr) {
       </div>
       <?php endif; ?></div></section>
 
+  <?php if ($bf_lang === 'pt') : ?>
+  <section class="hf-section" id="pedido-urgente"><div class="hf-wrap">
+    <div class="hf-section-head"><h2 class="hf-section-title">Precisa de barra trefilada com urgência?</h2><p class="hf-section-intro">A Torcisão Trefilados atende pedidos urgentes de barra trefilada redonda direto da fábrica. Para agilizar, envie na cotação:</p></div>
+    <div class="hf-app-card">
+      <ul class="hf-variant-note" style="margin:0;padding:0;list-style:none">
+        <li class="hf-variant-box"><p>liga (BTC, MTC, ATC ou 11SMn37) e bitola, de 2,00 a 15,88 mm;</p></li>
+        <li class="hf-variant-box"><p>comprimento e quantidade de cada medida;</p></li>
+        <li class="hf-variant-box"><p>acabamento (trefilado comum ou reendireitado e polido);</p></li>
+        <li class="hf-variant-box"><p>a data em que o material precisa chegar.</p></li>
+      </ul>
+    </div>
+    <p class="hf-section-intro" style="margin-top:22px">Com esses dados, a equipe confere o estoque e responde se dá para atender na data. Bitolas em estoque, no acabamento trefilado comum, são as que saem mais rápido. Pedidos com várias bitolas e comprimentos podem ser fechados em uma única proposta, a partir de 500 kg por pedido.</p>
+    <div class="hf-actions" style="justify-content:start">
+      <button type="button" class="hf-btn hf-btn-primary js-bf-quote" data-analytics-origin="barra_pedido_urgente" data-analytics-product="barra_trefilada"><i class="bi bi-whatsapp"></i> Solicitar cotação</button>
+    </div>
+  </div></section>
+  <?php endif; ?>
+
   <section class="hf-section" id="aplicacoes"><div class="hf-wrap"><div class="hf-section-head"><span class="hf-section-kicker">Aplicações</span><h2 class="hf-section-title">Onde cada linha pode ser avaliada</h2><p class="hf-section-intro">A aplicação indica um ponto de partida. A seleção do aço depende dos requisitos mecânicos, dimensionais e do processo de fabricação.</p></div><div class="hf-app-grid"><article class="hf-app-card"><h3>Aplicações publicadas</h3><ul class="hf-chip-list" id="bfApplications"><?php if ($bf_ssr) : foreach ($bf_ssr['apps'] as $bf_app) : ?><li><?php echo esc_html($bf_app); ?></li><?php endforeach; endif; ?></ul></article><article class="hf-app-card"><h3>O que validar no projeto</h3><div class="hf-variant-note"><div class="hf-variant-box"><strong>Aço / teor de carbono</strong><p>Confirme a classificação do material prevista no desenho ou especificação.</p></div><div class="hf-variant-box"><strong>Dimensão e tolerância</strong><p>Bitola, comprimento e tolerância devem acompanhar a necessidade da peça.</p></div><div class="hf-variant-box"><strong>Processo</strong><p>Usinagem, conformação, soldagem, tratamento ou acabamento podem alterar a seleção final.</p></div></div></article></div><?php if ($bf_lang === 'pt') : ?>
 <div class="hf-mini-faq" id="faq" style="margin-top:clamp(30px,5vw,56px)">
   <div class="hf-mini-faq-head">
@@ -155,6 +173,14 @@ if ($bf_ssr) {
     <details>
       <summary>O que enviar para uma cotação técnica de barras trefiladas?</summary>
       <p>Informe grau ou especificação do aço, perfil, bitola, comprimento, quantidade, tolerâncias, acabamento, aplicação e requisitos de documentação ou ensaio. Para aço ressulfurado, consulte também o <a href="<?php echo esc_url(home_url('/2026/09/15/7-criterios-para-escolher-fabricante-de-barras-trefiladas-em-aco-11smn37/')); ?>">guia de compra de barras 11SMn37</a>.</p>
+    </details>
+    <details>
+      <summary>A Torcisão entrega barra trefilada com urgência?</summary>
+      <p>Sim, quando a bitola e a liga estão em estoque. Informe a data necessária na cotação para que a equipe confirme o prazo. Itens reendireitados e polidos passam por etapas adicionais e levam mais tempo.</p>
+    </details>
+    <details>
+      <summary>Dá para pedir várias bitolas e comprimentos no mesmo pedido?</summary>
+      <p>Sim. A Torcisão fabrica barras redondas BTC, MTC, ATC e 11SMn37 em várias bitolas, e o pedido pode reunir medidas diferentes, com lote mínimo de 500 kg por pedido.</p>
     </details>
     <details>
       <summary>Onde comprar barra trefilada 11SMn37 no Brasil?</summary>
