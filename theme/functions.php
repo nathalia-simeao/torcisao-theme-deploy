@@ -628,6 +628,52 @@ function torcisao_enrich_organization_schema($data, $context){
 }
 add_filter('wpseo_schema_organization','torcisao_enrich_organization_schema',11,2);
 
+/* Uma só Organização no schema em todos os idiomas.
+ * Nas homes /en/ e /es/ o plugin de idiomas muda o endereço base do site e o Yoast
+ * gera outra Organização (ex.: /en/inicio-english/#organization). Aqui essas variações
+ * viram a Organização principal (https://torcisao.com.br/#organization, url da home)
+ * e as referências a ela (publisher, about, logo) são corrigidas.
+ */
+function torcisao_unify_organization_schema($graph){
+    if (!is_array($graph)) return $graph;
+
+    $root    = 'https://torcisao.com.br/';
+    $org_id  = $root . '#organization';
+    $logo_id = $root . '#/schema/logo/image/';
+    $map     = [];
+
+    foreach ($graph as $piece) {
+        if (empty($piece['@type']) || empty($piece['@id'])) continue;
+        if (in_array('Organization', (array) $piece['@type'], true) && $piece['@id'] !== $org_id) {
+            $map[$piece['@id']] = $org_id;
+            if (!empty($piece['logo']['@id']))  $map[$piece['logo']['@id']]  = $logo_id;
+            if (!empty($piece['image']['@id'])) $map[$piece['image']['@id']] = $logo_id;
+        }
+    }
+    if (empty($map)) return $graph;
+
+    $walk = function($node) use (&$walk, $map){
+        if (!is_array($node)) return $node;
+        foreach ($node as $key => $value) {
+            if ($key === '@id' && is_string($value) && isset($map[$value])) {
+                $node[$key] = $map[$value];
+            } elseif (is_array($value)) {
+                $node[$key] = $walk($value);
+            }
+        }
+        return $node;
+    };
+    $graph = $walk($graph);
+
+    foreach ($graph as $i => $piece) {
+        if (!empty($piece['@type']) && in_array('Organization', (array) $piece['@type'], true)) {
+            $graph[$i]['url'] = $root;
+        }
+    }
+    return $graph;
+}
+add_filter('wpseo_schema_graph','torcisao_unify_organization_schema',20);
+
 
 
 /* Dados estruturados (Service + catálogo) das três famílias principais em PT/EN/ES.
