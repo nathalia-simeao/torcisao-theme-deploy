@@ -11,7 +11,11 @@ body.home .tq-kicker::before{
 
 /* Título principal mais elegante e menos pesado */
 body.home .tq-copy h2{
-  max-width:760px!important;
+  /* Sem limite de 760px: o título cabe numa linha quando há espaço e,
+     quando precisa quebrar, divide em duas linhas equilibradas em vez de
+     deixar "etapa" sozinha na segunda linha. */
+  max-width:none!important;
+  text-wrap:balance;
   margin:14px 0 14px!important;
   font-size:clamp(2rem,2.8vw,3.25rem)!important;
   line-height:1.05!important;
