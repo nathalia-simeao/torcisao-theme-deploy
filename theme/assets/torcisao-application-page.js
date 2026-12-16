@@ -52,8 +52,12 @@ function preselect(){
   formHost.querySelectorAll('iframe').forEach(f=>{try{if(f.contentDocument)docs.push(f.contentDocument);}catch(e){}});
   docs.forEach(d=>Object.keys(want).forEach(name=>{
     const el=[...d.querySelectorAll('input[type=checkbox],input[type=radio]')].find(i=>i.name===name&&i.value===want[name]);
-    if(!el)return;
-    if(!el.checked)el.click();
+    if(el){if(!el.checked)el.click();preselected=true;return;}
+    const sel=[...d.querySelectorAll('select')].find(s=>s.name===name&&[...s.options].some(o=>o.value===want[name]));
+    if(!sel)return;
+    const win=d.defaultView,set=Object.getOwnPropertyDescriptor(win.HTMLSelectElement.prototype,'value').set;
+    set.call(sel,want[name]);
+    ['input','change'].forEach(t=>sel.dispatchEvent(new win.Event(t,{bubbles:true})));
     preselected=true;
   }));
 }

@@ -96,6 +96,7 @@ function renderGallery(){
  $('bfCaptionMeta').textContent=(finish==='polida'?'Polida':'Trefilada')+' · ângulo '+(angle+1);
 }
 function render(){
+ const l11=$('bf11smn37PageLink');if(l11)l11.style.display=kind==='ressulfurado'?'':'none';
  const d=data[kind];
  qa('[data-bf-kind]').forEach(b=>{const on=b.dataset.bfKind===kind;b.classList.toggle('is-active',on);b.setAttribute('aria-selected',on?'true':'false')});
  $('bfProductTitle').textContent=d.title;$('bfProductLead').textContent=d.lead;$('bfFacts').innerHTML=d.facts.map(([a,b])=>`<div class="hf-fact"><small>${a}</small><strong>${b}</strong></div>`).join('');

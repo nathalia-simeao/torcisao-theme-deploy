@@ -53,6 +53,7 @@ $hf_seo_now = $hf_lang === 'pt' ? $hf_seo[$hf_initial] : ['', ''];
             <button type="button" class="hf-btn hf-btn-primary js-hf-quote" data-analytics-origin="haste_produto_principal" data-analytics-product="haste_aterramento"><i class="bi bi-whatsapp"></i> Solicitar cotação</button>
             <button type="button" class="hf-btn hf-btn-secondary" id="hfAssistantOpen"><i class="bi bi-stars"></i> Não sabe qual avaliar? Use o assistente</button>
             <?php if ($hf_lang === 'pt' && function_exists('torcisao_prod_page_url') && ($hf_con_url = torcisao_prod_page_url('haste-conectores'))) : ?><a class="hf-btn hf-btn-secondary" id="hfConnectorsPageLink" href="<?php echo esc_url($hf_con_url); ?>"<?php if ($hf_initial !== 'conectores') echo ' style="display:none"'; ?>>Ver página dos conectores <i class="bi bi-arrow-right"></i></a><?php endif; ?>
+            <?php if ($hf_lang === 'en' && function_exists('torcisao_prod_page_url') && ($hf_con_en = torcisao_prod_page_url('haste-conectores-en'))) : ?><a class="hf-btn hf-btn-secondary" href="<?php echo esc_url($hf_con_en); ?>">See connectors <i class="bi bi-arrow-right"></i></a><?php endif; ?>
           </div>
         </div>
 

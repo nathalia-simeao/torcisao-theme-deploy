@@ -62,6 +62,7 @@ function torcisao_yoast_fallback_og_image() {
         $products = torcisao_app_products();
         if ($first && !empty($products[$first]['img'])) return $products[$first]['img'];
     }
+    if (function_exists('torcisao_prod_current_key') && ($key = torcisao_prod_current_key()) && !empty(torcisao_prod_pages()[$key]['og'])) return torcisao_prod_pages()[$key]['og'];
     $path = trim((string) wp_parse_url(get_permalink(), PHP_URL_PATH), '/');
     if (preg_match('#(^|/)(arame-trefilado|drawn-wire|alambre-trefilado)(/|$)#', $path)) return $media . '09/arametrefiladorolo-768x768.png';
     if (preg_match('#(^|/)(barra-trefilada|drawn-bar|barra-de-acero-trefilada)(/|$)#', $path)) return $media . '09/barratrefiladabtca1.png';
