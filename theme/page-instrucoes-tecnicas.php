@@ -86,9 +86,9 @@ $count_in = function ($topic) use ($items) {
 };
 ?>
 <style>
-.tor-it-page{padding-top:6px;background:var(--th-bg,#f5f3f1);color:var(--th-ink,#18191b);min-height:70vh}
+.tor-it-page{padding-top:40px;background:var(--th-bg,#f5f3f1);color:var(--th-ink,#18191b);min-height:70vh}
 .tor-it-container{width:min(1560px,calc(100% - 48px));margin:0 auto}
-.tor-it-hero{padding:14px 0 20px;display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.tor-it-hero{padding:0 0 20px;display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap}
 .tor-it-kicker{display:inline-flex;align-items:center;gap:6px;border-radius:999px;background:#fff1e8;color:#ef6f21;font-size:.72rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:7px 12px;text-decoration:none}
 .tor-it-hero h1{margin:12px 0 0;font-size:clamp(2rem,3.4vw,2.8rem);line-height:1.05;font-weight:800;letter-spacing:-.04em;color:#ef7b30}
 .tor-it-hero p{max-width:620px;margin:10px 0 0;color:#747a80;font-size:1rem;line-height:1.55}
@@ -197,7 +197,7 @@ html[data-bs-theme="dark"] .tor-vt-tag--product{background:#ef7b30;color:#fff}
 }
 /* Tablet e celular: a lateral vira uma faixa de botões no topo */
 @media(max-width:900px){
-  .tor-it-page{padding-top:4px}
+  .tor-it-page{padding-top:24px}
   .tor-vt,.tor-vt[data-view="shorts"]{grid-template-columns:minmax(0,1fr);gap:18px}
   .tor-vt-list,.tor-vt-shelf,.tor-vt-shorts{grid-column:auto}
   .tor-vt-side{grid-row:auto}
@@ -210,7 +210,7 @@ html[data-bs-theme="dark"] .tor-vt-tag--product{background:#ef7b30;color:#fff}
 }
 @media(max-width:620px){
   .tor-it-container{width:min(100% - 28px,1560px)}
-  .tor-it-hero{padding:12px 0 14px}
+  .tor-it-hero{padding:0 0 14px}
   .tor-it-player{border-radius:14px}
   .tor-it-play-icon{width:60px;height:60px}
   .tor-vt-info h2{font-size:1.22rem}
@@ -222,7 +222,22 @@ html[data-bs-theme="dark"] .tor-vt-tag--product{background:#ef7b30;color:#fff}
 }
 @media(prefers-reduced-motion:reduce){.tor-it-play img,.tor-it-play-icon,.tor-vt-nav{transition:none}}
 </style>
-<main class="tor-it-page">
+<main class="tor-it-page" id="tor-it-page">
+<script>
+/* Encaixa o começo da página logo abaixo do cabeçalho fixo (que muda de altura com a
+   faixa de cotação e no celular), sem sobrar nem faltar espaço. */
+(function(){
+    var page=document.getElementById('tor-it-page'),h=document.getElementById('torHeader');
+    if(!page||!h)return;
+    function fit(){
+        if(window.scrollY>5)return; /* mede só com a página no topo, quando o cabeçalho está no tamanho cheio */
+        var bottom=h.getBoundingClientRect().bottom;
+        var top=page.getBoundingClientRect().top+window.scrollY;
+        page.style.paddingTop=Math.max(0,Math.round(bottom-top+22))+'px';
+    }
+    fit();window.addEventListener('load',fit);window.addEventListener('resize',fit);
+})();
+</script>
     <div class="tor-it-container">
     <section class="tor-it-hero">
         <div>
