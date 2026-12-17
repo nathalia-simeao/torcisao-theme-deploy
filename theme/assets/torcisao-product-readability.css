@@ -1,0 +1,39 @@
+/* Páginas de produto: leitura das tabelas e dos subtítulos (dez/2026).
+   - Fonte maior nas tabelas (antes .68rem, uns 11px).
+   - text-wrap:pretty evita palavra sozinha na última linha das células e textos.
+   - text-wrap:balance divide títulos e subtítulos de seção em linhas de tamanho parecido.
+   Impresso por último no <head>, por isso as regras usam .hf-page + !important para
+   passar por cima das camadas v9–v17 e do torcisao-mobile-seo.css. */
+
+/* Subtítulos e títulos de seção */
+.hf-page .hf-section-title,.hf-page .hf-title,.hf-page .hf-product-title,.hf-page .hf-cta-box h2,
+.hf-page .hf-app-card h3,.hf-page .hf-quality-copy h3{text-wrap:balance}
+.hf-page .hf-section-intro,.hf-page .hf-intro{text-wrap:balance;font-size:1rem!important;line-height:1.65!important}
+.hf-page .hf-product-lead,.hf-page .hf-cta-box p,.hf-page .hf-quality-copy p,.hf-page .hf-variant-box p,
+.hf-page .hf-confidential-note,.hf-page .ta-faq p,.hf-page details p{text-wrap:pretty}
+
+/* Cabeçalho dos cartões de tabela */
+.hf-page .hf-availability-head{padding:18px 22px!important}
+.hf-page .hf-availability-head .hf-availability-title,.hf-page .hf-availability-head strong{font-size:1.02rem!important;line-height:1.3!important;text-wrap:balance}
+.hf-page .hf-availability-head small{font-size:.8rem!important;line-height:1.45!important;margin-top:4px!important;text-wrap:balance}
+
+/* Tabelas */
+.hf-page .hf-availability-table th,.hf-page .hf-availability-table td{font-size:.9rem!important;line-height:1.5!important;padding:13px 22px!important;text-wrap:pretty;hyphens:manual}
+.hf-page .hf-availability-table th{font-size:.82rem!important;font-weight:700}
+.hf-page .hf-availability-table td:first-child{font-weight:600;color:var(--hf-ink)}
+/* Coluna de rótulo larga o bastante para "BTC · SAE 1004 a 1020" e "Material em estoque" não quebrarem */
+.hf-page .hf-availability-table th:first-child,.hf-page .hf-availability-table td:first-child{min-width:17em}
+.hf-page .hf-confidential-note{font-size:.8rem!important;padding:14px 22px!important}
+
+/* Linhas de especificação (seletor do produto) */
+.hf-page .hf-spec-row small{font-size:.8rem!important;line-height:1.4;text-wrap:pretty}
+.hf-page .hf-spec-row strong{font-size:.95rem!important;line-height:1.45!important;text-wrap:pretty}
+
+@media(max-width:767.98px){
+  .hf-page .hf-section-intro,.hf-page .hf-intro{font-size:.95rem!important;text-wrap:pretty}
+  .hf-page .hf-availability-head{padding:15px 16px!important}
+  .hf-page .hf-availability-table tr{padding:13px 16px!important}
+  .hf-page .hf-availability-table td{padding:0!important;font-size:.92rem!important;min-width:0!important}
+  .hf-page .hf-availability-table td:first-child{font-size:.82rem!important;color:var(--hf-text);margin-bottom:3px}
+  .hf-page .hf-confidential-note{padding:13px 16px!important}
+}
