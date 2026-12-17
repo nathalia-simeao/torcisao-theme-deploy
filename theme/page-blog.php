@@ -199,11 +199,17 @@ function tor_blog_img($it, $fallback, $sizes, $eager = false) {
 }
 ?>
 <style>
-.tor-blog-page{--tb-o:var(--th-orange,#ef7b30);--tb-od:var(--th-orange-dark,#c9611e);--tb-ink:#17191c;--tb-mut:#5d6267;--tb-card:#fff;--tb-bd:rgba(23,25,28,.09);--tb-soft:#fff1e8;--tb-line:rgba(23,25,28,.06);--tb-paint:radial-gradient(circle at 78% 40%,rgba(239,123,48,.22),rgba(239,123,48,0) 38%),linear-gradient(120deg,#f4f2ef,#ece8e3 60%,#f2f0ee);background:var(--th-bg,#f5f3f1);color:var(--tb-ink);min-height:70vh;font-family:Montserrat,sans-serif}
-html[data-bs-theme="dark"] .tor-blog-page{--tb-ink:#f7f7f7;--tb-mut:#b8bcc0;--tb-card:#1c1d1f;--tb-bd:rgba(255,255,255,.1);--tb-soft:#3a2414;--tb-line:rgba(255,255,255,.035);--tb-paint:radial-gradient(circle at 78% 40%,rgba(239,123,48,.30),rgba(239,123,48,0) 38%),linear-gradient(120deg,#0f1011,#1c1d1f 60%,#141516);background:#101112}
+.tor-blog-page{--tb-o:var(--th-orange,#ef7b30);--tb-od:var(--th-orange-dark,#c9611e);--tb-ink:#17191c;--tb-mut:#5d6267;--tb-card:#fff;--tb-bd:rgba(23,25,28,.09);--tb-soft:#fff1e8;--tb-line:rgba(23,25,28,.06);--tb-paint:radial-gradient(900px 620px at 78% 280px,rgba(239,123,48,.22),rgba(239,123,48,0) 70%),linear-gradient(120deg,#f4f2ef,#ece8e3 60%,#f2f0ee);position:relative;background:var(--tb-paint);color:var(--tb-ink);min-height:70vh;font-family:Montserrat,sans-serif}
+html[data-bs-theme="dark"] .tor-blog-page{--tb-ink:#f7f7f7;--tb-mut:#b8bcc0;--tb-card:#1c1d1f;--tb-bd:rgba(255,255,255,.1);--tb-soft:#3a2414;--tb-line:rgba(255,255,255,.035);--tb-paint:radial-gradient(900px 620px at 78% 280px,rgba(239,123,48,.30),rgba(239,123,48,0) 70%),linear-gradient(120deg,#0f1011,#1c1d1f 60%,#141516);background:var(--tb-paint)}
 .tor-blog-page a{text-decoration:none;color:inherit}
-.tor-blog-container{position:relative;width:min(1180px,calc(100% - 48px));margin:0 auto}
-.tor-blog-hero{position:relative;overflow:hidden;background:var(--tb-paint);padding:48px 0 44px;border-bottom:1px solid var(--tb-bd)}
+/* Igual à home: o fundo (gradiente + quadriculado) sobe por trás do cabeçalho fixo, que fica transparente
+   enquanto a página está no topo. Ao rolar, o cabeçalho volta ao fundo normal. */
+body .tor-blog-page{margin-top:-180px;padding-top:180px}
+@media(max-width:991.98px){body .tor-blog-page{margin-top:-124px;padding-top:124px}}
+html.tor-blog-at-top body .tor-header:not(.is-compact),html.tor-blog-at-top[data-bs-theme="dark"] body .tor-header:not(.is-compact){background:transparent!important;border-bottom-color:transparent!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+body .tor-header{transition:height .32s cubic-bezier(.22,.61,.36,1),background-color .3s ease,border-color .3s ease,box-shadow .3s ease!important}
+.tor-blog-container{position:relative;width:min(1560px,calc(100% - 2 * clamp(28px,4vw,72px)));margin:0 auto}
+.tor-blog-hero,.tor-blog-content{position:relative;z-index:1}.tor-blog-hero{padding:48px 0 0}
 .tor-blog-grid-bg{position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(var(--tb-line) 1px,transparent 1px),linear-gradient(90deg,var(--tb-line) 1px,transparent 1px);background-size:64px 64px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 55%);mask-image:linear-gradient(90deg,transparent,#000 55%)}
 .tor-blog-top{display:flex;justify-content:space-between;gap:30px;align-items:flex-end;flex-wrap:wrap}
 .tor-blog-eb{display:flex;gap:12px;align-items:center;color:var(--tb-o);font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
@@ -232,7 +238,7 @@ html[data-bs-theme="dark"] .tor-blog-page{--tb-ink:#f7f7f7;--tb-mut:#b8bcc0;--tb
 .tor-blog-card-body{display:flex;flex-direction:column;gap:6px;padding:20px 22px 24px}
 /* mosaico */
 .tor-blog-bento{display:grid;grid-template-columns:1.5fr 1fr;grid-template-rows:1fr 1fr;gap:18px;margin-top:34px}
-.tor-blog-card--featured{grid-row:span 2;position:relative;min-height:460px;border-radius:28px;border:0;color:#fff}
+.tor-blog-card--featured{grid-row:span 2;position:relative;min-height:clamp(460px,30vw,520px);border-radius:28px;border:0;color:#fff}
 .tor-blog-card--featured img{position:absolute;inset:0;height:100%}
 .tor-blog-card--featured:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,12,0) 28%,rgba(10,10,12,.88))}
 .tor-blog-card--featured .tor-blog-card-body{position:absolute;left:0;right:0;bottom:0;z-index:1;padding:30px}
@@ -240,16 +246,16 @@ html[data-bs-theme="dark"] .tor-blog-page{--tb-ink:#f7f7f7;--tb-mut:#b8bcc0;--tb
 .tor-blog-card--featured:hover h2{color:#fff}
 .tor-blog-card--featured .tor-blog-meta,.tor-blog-card--featured .tor-blog-summary{color:#dfe2e5}
 .tor-blog-card--featured .tor-blog-badge{background:var(--tb-o);color:#fff}
-.tor-blog-card--side{display:grid;grid-template-columns:150px minmax(0,1fr)}
+.tor-blog-card--side{display:grid;grid-template-columns:clamp(150px,12vw,200px) minmax(0,1fr)}
 .tor-blog-card--side img{height:100%;min-height:150px}
 .tor-blog-card--side .tor-blog-card-body{justify-content:center;padding:18px 20px}
 .tor-blog-card--side h3{font-size:1rem}
 /* corpo */
-.tor-blog-content{padding:50px 0 74px}
-.tor-blog-layout{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:34px;align-items:start}
+.tor-blog-content{padding:56px 0 74px}
+.tor-blog-layout{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:36px;align-items:start}
 .tor-blog-main>h2{margin:0 0 22px;font-size:clamp(1.5rem,2.6vw,2rem);font-weight:800;letter-spacing:-.03em;color:var(--tb-ink)}
 .tor-blog-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
-.tor-blog-list .tor-blog-card img{height:190px}
+.tor-blog-list .tor-blog-card img{height:clamp(190px,14vw,250px)}
 .tor-blog-empty{color:var(--tb-mut)}
 .tor-blog-sidebar{display:grid;gap:18px;position:sticky;top:104px}
 .tor-blog-sidebox{background:var(--tb-card);border:1px solid var(--tb-bd);border-radius:24px;padding:22px}
@@ -269,11 +275,11 @@ html[data-bs-theme="dark"] .tor-blog-page{--tb-ink:#f7f7f7;--tb-mut:#b8bcc0;--tb
 .tor-blog-pagination a:hover{border-color:var(--tb-o);color:var(--tb-o)}
 .tor-blog-pagination .current{background:var(--tb-o);color:#fff;border-color:var(--tb-o)}
 @media(max-width:991.98px){.tor-blog-bento{grid-template-columns:1fr;grid-template-rows:auto}.tor-blog-card--featured{grid-row:auto;min-height:360px}.tor-blog-layout{grid-template-columns:1fr}.tor-blog-sidebar{position:static;grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:620px){.tor-blog-container{width:min(100% - 28px,1180px)}.tor-blog-hero{padding:34px 0 30px}.tor-blog-search{flex-basis:100%;max-width:none}.tor-blog-list{grid-template-columns:1fr}.tor-blog-card--side{grid-template-columns:110px minmax(0,1fr)}.tor-blog-card--side img{min-height:120px}.tor-blog-card--featured{min-height:320px}.tor-blog-card--featured .tor-blog-card-body{padding:22px}.tor-blog-sidebar{grid-template-columns:1fr}.tor-blog-content{padding:34px 0 56px}}
+@media(max-width:620px){.tor-blog-container{width:calc(100% - 28px)}.tor-blog-hero{padding:34px 0 0}.tor-blog-search{flex-basis:100%;max-width:none}.tor-blog-list{grid-template-columns:1fr}.tor-blog-card--side{grid-template-columns:110px minmax(0,1fr)}.tor-blog-card--side img{min-height:120px}.tor-blog-card--featured{min-height:320px}.tor-blog-card--featured .tor-blog-card-body{padding:22px}.tor-blog-sidebar{grid-template-columns:1fr}.tor-blog-content{padding:40px 0 56px}}
 @media(prefers-reduced-motion:reduce){.tor-blog-card,.tor-blog-btn{transition:none}.tor-blog-card:hover{transform:none}}
 </style>
-<main class="tor-blog-page">
-<section class="tor-blog-hero"><div class="tor-blog-grid-bg" aria-hidden="true"></div><div class="tor-blog-container">
+<main class="tor-blog-page"><div class="tor-blog-grid-bg" aria-hidden="true"></div>
+<section class="tor-blog-hero"><div class="tor-blog-container">
  <div class="tor-blog-top">
   <div>
    <div class="tor-blog-eb"><?php echo esc_html($t['eyebrow']); ?></div>
@@ -309,4 +315,11 @@ html[data-bs-theme="dark"] .tor-blog-page{--tb-ink:#f7f7f7;--tb-mut:#b8bcc0;--tb
  </aside>
 </div></div></section>
 </main>
+<script>
+(function(){
+  var h=document.documentElement,t=0;
+  function top(){t=0;h.classList.toggle('tor-blog-at-top',(window.scrollY||window.pageYOffset)<8);}
+  top();window.addEventListener('scroll',function(){if(!t)t=requestAnimationFrame(top);},{passive:true});
+})();
+</script>
 <?php get_footer(); ?>
