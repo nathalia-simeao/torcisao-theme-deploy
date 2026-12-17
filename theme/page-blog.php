@@ -211,17 +211,20 @@ body .tor-header{transition:height .32s cubic-bezier(.22,.61,.36,1),background-c
 .tor-blog-container{position:relative;width:min(1560px,calc(100% - 2 * clamp(28px,4vw,72px)));margin:0 auto}
 .tor-blog-hero,.tor-blog-content{position:relative;z-index:1}.tor-blog-hero{padding:48px 0 0}
 .tor-blog-grid-bg{position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(var(--tb-line) 1px,transparent 1px),linear-gradient(90deg,var(--tb-line) 1px,transparent 1px);background-size:64px 64px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 55%);mask-image:linear-gradient(90deg,transparent,#000 55%)}
-.tor-blog-top{display:flex;justify-content:space-between;gap:30px;align-items:flex-end;flex-wrap:wrap}
+/* Topo: título na largura toda; embaixo, textos à esquerda e a busca centralizada na coluna da direita */
+.tor-blog-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(340px,500px);column-gap:clamp(28px,4vw,64px);align-items:center}
+.tor-blog-head{grid-column:1/-1}
 .tor-blog-eb{display:flex;gap:12px;align-items:center;color:var(--tb-o);font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
 .tor-blog-eb:before{content:"";width:28px;height:2px;background:var(--tb-o)}
 .tor-blog-hero h1{margin:14px 0 0;font-size:clamp(2.2rem,4.4vw,3.6rem);line-height:1.02;font-weight:800;letter-spacing:-.04em;color:var(--tb-ink)}
 .tor-blog-hero h1 span{display:block;color:var(--tb-o)}
-.tor-blog-lead{margin:14px 0 0;max-width:560px;color:var(--tb-mut);font-size:1.02rem;line-height:1.6}
-.tor-blog-intro{margin:12px 0 0;max-width:760px;color:var(--tb-mut);font-size:.95rem;line-height:1.6}
-.tor-blog-search{flex:1 1 340px;max-width:440px;display:flex;background:var(--tb-card);border:1px solid var(--tb-bd);border-radius:999px;padding:6px;box-shadow:0 14px 35px rgba(24,25,27,.08)}
-.tor-blog-search input{flex:1;min-width:0;border:0;background:transparent;padding:0 16px;font:500 1rem/1.2 Montserrat,sans-serif;outline:0;color:var(--tb-ink)}
+.tor-blog-lead{margin:14px 0 0;color:var(--tb-mut);font-size:1.02rem;line-height:1.6}
+.tor-blog-intro{margin:12px 0 0;color:var(--tb-mut);font-size:.95rem;line-height:1.6}
+.tor-blog-search{justify-self:center;width:100%;display:flex;background:var(--tb-card);border:1px solid var(--tb-bd);border-radius:999px;padding:7px;box-shadow:0 14px 35px rgba(24,25,27,.08)}
+.tor-blog-search input{flex:1;min-width:0;border:0;background:transparent;padding:0 22px;font:500 1.05rem/1.2 Montserrat,sans-serif;outline:0;color:var(--tb-ink)}
 .tor-blog-btn,.tor-blog-search button{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:999px;background:var(--tb-o);color:#fff!important;font:700 14px/1 Montserrat,sans-serif;padding:14px 22px;min-height:44px;cursor:pointer;transition:background .2s ease,transform .2s ease}
 .tor-blog-btn:hover,.tor-blog-search button:hover{background:var(--tb-od)}
+.tor-blog-search button{min-height:56px;padding:0 30px;font-size:15px}
 .tor-blog-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
 .tor-blog-chip{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:8px 15px;border-radius:999px;border:1px solid var(--tb-bd);background:var(--tb-card);font-size:13px;font-weight:700;transition:border-color .2s ease,color .2s ease}
 .tor-blog-chip:hover{border-color:var(--tb-o);color:var(--tb-o)}
@@ -274,16 +277,18 @@ body .tor-header{transition:height .32s cubic-bezier(.22,.61,.36,1),background-c
 .tor-blog-pagination a,.tor-blog-pagination span{display:grid;place-items:center;min-width:44px;height:44px;border-radius:999px;border:1px solid var(--tb-bd);background:var(--tb-card);font-weight:700;padding:0 14px}
 .tor-blog-pagination a:hover{border-color:var(--tb-o);color:var(--tb-o)}
 .tor-blog-pagination .current{background:var(--tb-o);color:#fff;border-color:var(--tb-o)}
-@media(max-width:991.98px){.tor-blog-bento{grid-template-columns:1fr;grid-template-rows:auto}.tor-blog-card--featured{grid-row:auto;min-height:360px}.tor-blog-layout{grid-template-columns:1fr}.tor-blog-sidebar{position:static;grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:620px){.tor-blog-container{width:calc(100% - 28px)}.tor-blog-hero{padding:34px 0 0}.tor-blog-search{flex-basis:100%;max-width:none}.tor-blog-list{grid-template-columns:1fr}.tor-blog-card--side{grid-template-columns:110px minmax(0,1fr)}.tor-blog-card--side img{min-height:120px}.tor-blog-card--featured{min-height:320px}.tor-blog-card--featured .tor-blog-card-body{padding:22px}.tor-blog-sidebar{grid-template-columns:1fr}.tor-blog-content{padding:40px 0 56px}}
+@media(max-width:991.98px){.tor-blog-top{grid-template-columns:1fr}.tor-blog-search{margin-top:24px;max-width:560px;justify-self:start}.tor-blog-bento{grid-template-columns:1fr;grid-template-rows:auto}.tor-blog-card--featured{grid-row:auto;min-height:360px}.tor-blog-layout{grid-template-columns:1fr}.tor-blog-sidebar{position:static;grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.tor-blog-container{width:calc(100% - 28px)}.tor-blog-hero{padding:34px 0 0}.tor-blog-search button{min-height:50px;padding:0 22px}.tor-blog-list{grid-template-columns:1fr}.tor-blog-card--side{grid-template-columns:110px minmax(0,1fr)}.tor-blog-card--side img{min-height:120px}.tor-blog-card--featured{min-height:320px}.tor-blog-card--featured .tor-blog-card-body{padding:22px}.tor-blog-sidebar{grid-template-columns:1fr}.tor-blog-content{padding:40px 0 56px}}
 @media(prefers-reduced-motion:reduce){.tor-blog-card,.tor-blog-btn{transition:none}.tor-blog-card:hover{transform:none}}
 </style>
 <main class="tor-blog-page"><div class="tor-blog-grid-bg" aria-hidden="true"></div>
 <section class="tor-blog-hero"><div class="tor-blog-container">
  <div class="tor-blog-top">
-  <div>
+  <div class="tor-blog-head">
    <div class="tor-blog-eb"><?php echo esc_html($t['eyebrow']); ?></div>
    <h1><?php echo esc_html($t['h1a']); ?> <span><?php echo esc_html($t['h1b']); ?></span></h1>
+  </div>
+  <div class="tor-blog-text">
    <p class="tor-blog-lead"><?php echo esc_html($t['lead']); ?></p>
    <?php if (!$is_news && $blog_lang === 'pt' && $search_query === '' && $paged <= 1) : ?><p class="tor-blog-intro">Aqui você encontra conteúdos técnicos sobre barras trefiladas, arames trefilados e hastes de aterramento. Além disso, publicamos guias sobre normas, especificação e compra de aço para a indústria. Assim, compradores e engenheiros comparam as opções antes de pedir uma cotação. Por isso, cada artigo traz critérios práticos, como aço, bitola, tolerância e prazo.</p><?php endif; ?>
   </div>
