@@ -54,7 +54,10 @@ add_action('wp_head', function () {
 <style id="torcisao-faixa-cotacao">
 :root{--tfc-h:44px}
 @media (max-width:991.98px){:root{--tfc-h:40px}}
-body.tfc-on{padding-top:calc(18px + var(--tfc-h))!important}
+/* A faixa empurra a página pelo <html>, somando-se ao recuo que cada página já tinha
+   (home 18px, blog e páginas internas a altura do cabeçalho). Antes, trocar o padding
+   do body por um valor fixo fazia o cabeçalho cobrir o começo das páginas internas. */
+html.tfc-html,html:has(> body.tfc-on){padding-top:var(--tfc-h)}
 body.tfc-on .tor-header{top:var(--tfc-top,var(--tfc-h))!important}
 .tfc{position:absolute;z-index:1036;top:0;left:0;right:0;height:var(--tfc-h);overflow:hidden;color:#fff;font-family:'Montserrat',sans-serif;
   background:linear-gradient(90deg,#141518 0%,#24262b 38%,#a6481a 78%,#ef7b30 100%)}
@@ -91,7 +94,7 @@ body.tfc-on .tor-header{top:var(--tfc-top,var(--tfc-h))!important}
 }
 @media (max-width:380px){.tfc-chamada .tfc-txt{font-size:.66rem}.tfc-botao span{display:none}.tfc-botao{padding:0 4px}}
 @media (prefers-reduced-motion:reduce){.tfc-vivo{animation:none}}
-@media print{.tfc{display:none}body.tfc-on{padding-top:0!important}}
+@media print{.tfc{display:none}html.tfc-html,html:has(> body.tfc-on){padding-top:0}}
 </style>
     <?php
 }, 20);
@@ -124,7 +127,7 @@ add_action('wp_body_open', function () {
   </div>
 </div>
 <script>/* Faixa de cotação (inc/torcisao-faixa-cotacao.php) */
-(function(){var f=document.getElementById('torFaixaCotacao');if(!f)return;var r=document.documentElement,raf=0;
+(function(){var f=document.getElementById('torFaixaCotacao');if(!f)return;var r=document.documentElement,raf=0;r.classList.add('tfc-html');
 function alt(){return f.offsetHeight||0}
 function pos(){raf=0;r.style.setProperty('--tfc-top',Math.max(0,alt()-(window.scrollY||window.pageYOffset||0))+'px')}
 function agendar(){if(!raf)raf=requestAnimationFrame(pos)}
