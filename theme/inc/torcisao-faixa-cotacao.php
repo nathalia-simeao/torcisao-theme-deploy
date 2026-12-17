@@ -61,6 +61,9 @@ html.tfc-html,html:has(> body.tfc-on){padding-top:var(--tfc-h)}
 body.tfc-on .tor-header{top:var(--tfc-top,var(--tfc-h))!important}
 .tfc{position:absolute;z-index:1036;top:0;left:0;right:0;height:var(--tfc-h);overflow:hidden;color:#fff;font-family:'Montserrat',sans-serif;
   background:linear-gradient(90deg,#141518 0%,#24262b 38%,#a6481a 78%,#ef7b30 100%)}
+/* Logada no WordPress: a barra preta de administração fica por cima. A faixa começa logo abaixo dela. */
+body.admin-bar .tfc{top:32px}
+@media (max-width:782px){body.admin-bar .tfc{top:46px}}
 .tfc::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,transparent 55%,rgba(255,255,255,.10));}
 .tfc-in{position:relative;z-index:1;height:100%;display:flex;align-items:center;gap:22px;max-width:1440px;margin:0 auto;padding:0 clamp(16px,4vw,72px)}
 .tfc-prova{display:flex;align-items:center;gap:12px;min-width:0;white-space:nowrap}
@@ -128,8 +131,9 @@ add_action('wp_body_open', function () {
 </div>
 <script>/* Faixa de cotação (inc/torcisao-faixa-cotacao.php) */
 (function(){var f=document.getElementById('torFaixaCotacao');if(!f)return;var r=document.documentElement,raf=0;r.classList.add('tfc-html');
-function alt(){return f.offsetHeight||0}
-function pos(){raf=0;r.style.setProperty('--tfc-top',Math.max(0,alt()-(window.scrollY||window.pageYOffset||0))+'px')}
+/* O cabeçalho encosta no fim da faixa (ou da barra de administração, se a pessoa estiver logada) */
+function fim(el){return el?Math.max(0,el.getBoundingClientRect().bottom):0}
+function pos(){raf=0;r.style.setProperty('--tfc-top',Math.round(Math.max(fim(f),fim(document.getElementById('wpadminbar'))))+'px')}
 function agendar(){if(!raf)raf=requestAnimationFrame(pos)}
 pos();window.addEventListener('scroll',agendar,{passive:true});window.addEventListener('resize',agendar);
 function track(){window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:'quote_bar_click',origin:'faixa_topo_cotacao'})}
