@@ -40,6 +40,12 @@ function torcisao_conteudos_pages() {
 function torcisao_instrucoes_videos() {
     return apply_filters('torcisao_instrucoes_videos', [
         [
+            'id' => 'UKOtTZjDgBI',
+            'title' => 'Lote mínimo de arame trefilado: rolo ou spider?',
+            'text' => 'Qual é o lote mínimo para comprar arame trefilado e quando vale pedir em rolo ou em spider. Entenda a diferença entre as duas embalagens e escolha a que encaixa melhor no consumo e no equipamento da sua produção.',
+            'product' => ['label' => 'Arame trefilado', 'url' => '/arame-trefilado/'],
+        ],
+        [
             'id' => 'NOKKsdAQGbk',
             'title' => 'Identificação das pontas para desbobinamento',
             'text' => 'Como encontrar a ponta certa do rolo de arame trefilado antes de desbobinar. A identificação feita na fábrica, dentro do padrão de qualidade Torcisão, faz o arame sair sem embaraçar, evita perda de material e paradas na sua produção.',
