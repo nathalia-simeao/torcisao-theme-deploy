@@ -4,8 +4,8 @@
  *
  * Duas áreas novas no menu, ao lado do Blog:
  *  - Instruções técnicas (/instrucoes-tecnicas/): vídeos de orientação sobre o material.
- *    Os vídeos ficam em torcisao_instrucoes_videos(); para incluir outro, acrescente uma
- *    linha com o ID do YouTube. O texto digitado no editor da página aparece abaixo dos vídeos.
+ *    Os vídeos e shorts ficam em torcisao_instrucoes_videos() e os temas da lateral em
+ *    torcisao_instrucoes_topics(). O texto digitado no editor da página aparece abaixo dos vídeos.
  *  - Notícias (/noticias/): notícias da indústria do aço, atualizadas sozinhas todo dia
  *    (inc/torcisao-noticias-aco.php). Posts do site com a categoria "Notícias" aparecem
  *    antes, em "Da Torcisão", e saem da listagem do Blog.
@@ -36,20 +36,55 @@ function torcisao_conteudos_pages() {
     ];
 }
 
-/** Vídeos da página de instruções técnicas (o primeiro aparece em destaque). */
+/**
+ * Temas (segmentos) da página de instruções técnicas, na ordem em que aparecem na lateral.
+ * Para criar um tema novo, acrescente uma linha aqui e use a chave em 'topics' dos vídeos.
+ */
+function torcisao_instrucoes_topics() {
+    return apply_filters('torcisao_instrucoes_topics', [
+        'arame-trefilado' => 'Arame trefilado',
+        'barra-trefilada' => 'Barra trefilada',
+        'haste-de-aterramento' => 'Haste de aterramento',
+        'compra-e-embalagem' => 'Compra e embalagem',
+        'manuseio' => 'Uso e manuseio',
+        'fabricacao' => 'Fabricação',
+    ]);
+}
+
+/**
+ * Vídeos da página de instruções técnicas. O primeiro vídeo comum abre no player grande.
+ *  - id: o código do YouTube (o que vem depois de youtu.be/ ou de /shorts/)
+ *  - type: 'video' ou 'short'
+ *  - topics: chaves de torcisao_instrucoes_topics()
+ *  - duration: só para mostrar na miniatura (opcional)
+ */
 function torcisao_instrucoes_videos() {
     return apply_filters('torcisao_instrucoes_videos', [
         [
             'id' => 'UKOtTZjDgBI',
+            'type' => 'video',
             'title' => 'Lote mínimo de arame trefilado: rolo ou spider?',
             'text' => 'Qual é o lote mínimo para comprar arame trefilado e quando vale pedir em rolo ou em spider. Entenda a diferença entre as duas embalagens e escolha a que encaixa melhor no consumo e no equipamento da sua produção.',
+            'duration' => '2:09',
+            'topics' => ['arame-trefilado', 'compra-e-embalagem'],
             'product' => ['label' => 'Arame trefilado', 'url' => '/arame-trefilado/'],
         ],
         [
             'id' => 'NOKKsdAQGbk',
+            'type' => 'video',
             'title' => 'Identificação das pontas para desbobinamento',
             'text' => 'Como encontrar a ponta certa do rolo de arame trefilado antes de desbobinar. A identificação feita na fábrica, dentro do padrão de qualidade Torcisão, faz o arame sair sem embaraçar, evita perda de material e paradas na sua produção.',
+            'duration' => '2:04',
+            'topics' => ['arame-trefilado', 'manuseio'],
             'product' => ['label' => 'Arame trefilado', 'url' => '/arame-trefilado/'],
+        ],
+        [
+            'id' => 'VkLb50tnObE',
+            'type' => 'short',
+            'title' => 'Fabricação de hastes de aterramento',
+            'text' => 'Um pouco da linha de produção das hastes de aterramento Torcisão.',
+            'topics' => ['haste-de-aterramento', 'fabricacao'],
+            'product' => ['label' => 'Haste de aterramento', 'url' => '/haste-de-aterramento/'],
         ],
     ]);
 }
@@ -134,7 +169,7 @@ add_action('wp_head', function () {
             '@type' => 'VideoObject',
             'name' => $v['title'],
             'description' => $v['text'],
-            'thumbnailUrl' => 'https://i.ytimg.com/vi/' . $v['id'] . '/maxresdefault.jpg',
+            'thumbnailUrl' => 'https://i.ytimg.com/vi/' . $v['id'] . '/' . (($v['type'] ?? '') === 'short' ? 'oardefault' : 'maxresdefault') . '.jpg',
             'embedUrl' => 'https://www.youtube-nocookie.com/embed/' . $v['id'],
             'contentUrl' => 'https://www.youtube.com/watch?v=' . $v['id'],
             'uploadDate' => get_the_date('c', get_queried_object_id()),
