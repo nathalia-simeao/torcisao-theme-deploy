@@ -1055,6 +1055,15 @@ add_action('wp_head', function(){
     echo '<link rel="stylesheet" id="torcisao-mobile-seo-css" href="' . esc_url(get_template_directory_uri() . '/assets/torcisao-mobile-seo.css?v=' . filemtime($f)) . '" media="all">' . "\n";
 }, 999);
 
+/* Páginas de produto: tabelas com fonte maior e sem palavra solta, subtítulos equilibrados.
+   Impresso depois do torcisao-mobile-seo.css (999) para valer sobre ele. */
+add_action('wp_head', function(){
+    if (!is_page()) return;
+    $f = get_template_directory() . '/assets/torcisao-product-readability.css';
+    if (!file_exists($f)) return;
+    echo '<link rel="stylesheet" id="torcisao-product-readability-css" href="' . esc_url(get_template_directory_uri() . '/assets/torcisao-product-readability.css?v=' . filemtime($f)) . '" media="all">' . "\n";
+}, 1001);
+
 /* 2026-12 · Revisão de celular e tablet (menu no tablet deitado, rodapé e galerias no celular) */
 $torcisao_responsive_review_file = get_template_directory().'/inc/torcisao-responsive-review.php';
 if (file_exists($torcisao_responsive_review_file)) require_once $torcisao_responsive_review_file;
