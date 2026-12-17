@@ -29,6 +29,18 @@ function torcisao_seo_legacy_target($path) {
         'home' => '/',
         'index.html' => '/',
         'produtos-trefilados' => '/',
+        /* "Quem Somos" é uma seção da home (#quem-somos), não uma página própria.
+           Endereços de "sobre" que pessoas, robôs e IAs costumam tentar levam para ela. */
+        'quem-somos' => '/#quem-somos',
+        'sobre' => '/#quem-somos',
+        'sobre-nos' => '/#quem-somos',
+        'empresa' => '/#quem-somos',
+        'a-empresa' => '/#quem-somos',
+        'institucional' => '/#quem-somos',
+        'en/about' => '/en/inicio-english/#quem-somos',
+        'en/about-us' => '/en/inicio-english/#quem-somos',
+        'es/quienes-somos' => '/es/inicio-espanol/#quem-somos',
+        'es/sobre-nosotros' => '/es/inicio-espanol/#quem-somos',
     ];
     if (isset($exact[$p])) return $exact[$p];
 
