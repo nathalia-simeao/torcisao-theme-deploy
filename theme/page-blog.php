@@ -202,6 +202,12 @@ function tor_blog_img($it, $fallback, $sizes, $eager = false) {
 .tor-blog-page{--tb-o:var(--th-orange,#ef7b30);--tb-od:var(--th-orange-dark,#c9611e);--tb-ink:#17191c;--tb-mut:#5d6267;--tb-card:#fff;--tb-bd:rgba(23,25,28,.09);--tb-soft:#fff1e8;--tb-line:rgba(23,25,28,.06);--tb-paint:radial-gradient(900px 620px at 78% 280px,rgba(239,123,48,.22),rgba(239,123,48,0) 70%),linear-gradient(120deg,#f4f2ef,#ece8e3 60%,#f2f0ee);position:relative;background:var(--tb-paint);color:var(--tb-ink);min-height:70vh;font-family:Montserrat,sans-serif}
 html[data-bs-theme="dark"] .tor-blog-page{--tb-ink:#f7f7f7;--tb-mut:#b8bcc0;--tb-card:#1c1d1f;--tb-bd:rgba(255,255,255,.1);--tb-soft:#3a2414;--tb-line:rgba(255,255,255,.035);--tb-paint:radial-gradient(900px 620px at 78% 280px,rgba(239,123,48,.30),rgba(239,123,48,0) 70%),linear-gradient(120deg,#0f1011,#1c1d1f 60%,#141516);background:var(--tb-paint)}
 .tor-blog-page a{text-decoration:none;color:inherit}
+/* Igual à home: o fundo (gradiente + quadriculado) sobe por trás do cabeçalho fixo, que fica transparente
+   enquanto a página está no topo. Ao rolar, o cabeçalho volta ao fundo normal. */
+body .tor-blog-page{margin-top:-180px;padding-top:180px}
+@media(max-width:991.98px){body .tor-blog-page{margin-top:-124px;padding-top:124px}}
+html.tor-blog-at-top body .tor-header:not(.is-compact),html.tor-blog-at-top[data-bs-theme="dark"] body .tor-header:not(.is-compact){background:transparent!important;border-bottom-color:transparent!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+body .tor-header{transition:height .32s cubic-bezier(.22,.61,.36,1),background-color .3s ease,border-color .3s ease,box-shadow .3s ease!important}
 .tor-blog-container{position:relative;width:min(1560px,calc(100% - 2 * clamp(28px,4vw,72px)));margin:0 auto}
 .tor-blog-hero,.tor-blog-content{position:relative;z-index:1}.tor-blog-hero{padding:48px 0 0}
 .tor-blog-grid-bg{position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(var(--tb-line) 1px,transparent 1px),linear-gradient(90deg,var(--tb-line) 1px,transparent 1px);background-size:64px 64px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 55%);mask-image:linear-gradient(90deg,transparent,#000 55%)}
@@ -309,4 +315,11 @@ html[data-bs-theme="dark"] .tor-blog-page{--tb-ink:#f7f7f7;--tb-mut:#b8bcc0;--tb
  </aside>
 </div></div></section>
 </main>
+<script>
+(function(){
+  var h=document.documentElement,t=0;
+  function top(){t=0;h.classList.toggle('tor-blog-at-top',(window.scrollY||window.pageYOffset)<8);}
+  top();window.addEventListener('scroll',function(){if(!t)t=requestAnimationFrame(top);},{passive:true});
+})();
+</script>
 <?php get_footer(); ?>
