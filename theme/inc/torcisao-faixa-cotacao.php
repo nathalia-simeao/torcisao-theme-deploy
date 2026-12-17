@@ -54,7 +54,10 @@ add_action('wp_head', function () {
 <style id="torcisao-faixa-cotacao">
 :root{--tfc-h:44px}
 @media (max-width:991.98px){:root{--tfc-h:40px}}
-body.tfc-on{padding-top:calc(18px + var(--tfc-h))!important}
+/* Soma a faixa ao espaço que cada página já reservava para o cabeçalho fixo:
+   home = 0 (o próprio conteúdo compensa); demais páginas = altura do cabeçalho (style.css) */
+body.tfc-on.home{padding-top:var(--tfc-h)!important}
+body.tfc-on:not(.home){padding-top:calc(var(--tor-header-height,180px) + var(--tfc-h))!important}
 body.tfc-on .tor-header{top:var(--tfc-top,var(--tfc-h))!important}
 .tfc{position:absolute;z-index:1036;top:0;left:0;right:0;height:var(--tfc-h);overflow:hidden;color:#fff;font-family:'Montserrat',sans-serif;
   background:linear-gradient(90deg,#141518 0%,#24262b 38%,#a6481a 78%,#ef7b30 100%)}
@@ -91,7 +94,7 @@ body.tfc-on .tor-header{top:var(--tfc-top,var(--tfc-h))!important}
 }
 @media (max-width:380px){.tfc-chamada .tfc-txt{font-size:.66rem}.tfc-botao span{display:none}.tfc-botao{padding:0 4px}}
 @media (prefers-reduced-motion:reduce){.tfc-vivo{animation:none}}
-@media print{.tfc{display:none}body.tfc-on{padding-top:0!important}}
+@media print{.tfc{display:none}body.tfc-on.home{padding-top:0!important}body.tfc-on:not(.home){padding-top:var(--tor-header-height,180px)!important}}
 </style>
     <?php
 }, 20);
