@@ -228,8 +228,10 @@ body .tor-header{transition:height .32s cubic-bezier(.22,.61,.36,1),background-c
 .tor-blog-head{grid-column:1/-1}
 .tor-blog-eb{display:flex;gap:12px;align-items:center;color:var(--tb-o);font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
 .tor-blog-eb:before{content:"";width:28px;height:2px;background:var(--tb-o)}
-.tor-blog-hero h1{margin:14px 0 0;font-size:clamp(2.2rem,4.4vw,3.6rem);line-height:1.02;font-weight:800;letter-spacing:-.04em;color:var(--tb-ink)}
-.tor-blog-hero h1 span{display:block;color:var(--tb-o)}
+.tor-blog-hero h1{margin:14px 0 0;font-size:clamp(2.2rem,3.6vw,3.4rem);line-height:1.02;font-weight:800;letter-spacing:-.04em;color:var(--tb-ink)}
+/* Desktop: título numa linha só (a parte laranja segue na mesma linha). Tablet e celular: quebra em duas. */
+.tor-blog-hero h1 span{color:var(--tb-o)}
+@media(max-width:991.98px){.tor-blog-hero h1 span{display:block}}
 .tor-blog-lead{margin:14px 0 0;color:var(--tb-mut);font-size:1.02rem;line-height:1.6}
 .tor-blog-intro{margin:12px 0 0;color:var(--tb-mut);font-size:.95rem;line-height:1.6}
 .tor-blog-search{justify-self:center;width:100%;display:flex;background:var(--tb-card);border:1px solid var(--tb-bd);border-radius:999px;padding:7px;box-shadow:0 14px 35px rgba(24,25,27,.08)}
