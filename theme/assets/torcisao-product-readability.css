@@ -1,14 +1,18 @@
 /* Páginas de produto: leitura das tabelas e dos subtítulos (dez/2026).
    - Fonte maior nas tabelas (antes .68rem, uns 11px).
    - text-wrap:pretty evita palavra sozinha na última linha das células e textos.
-   - text-wrap:balance divide títulos e subtítulos de seção em linhas de tamanho parecido.
+   - text-wrap:balance divide títulos de seção em linhas de tamanho parecido; o subtítulo
+     (.hf-section-intro) segue a largura da seção.
    Impresso por último no <head>, por isso as regras usam .hf-page + !important para
    passar por cima das camadas v9–v17 e do torcisao-mobile-seo.css. */
 
 /* Subtítulos e títulos de seção */
 .hf-page .hf-section-title,.hf-page .hf-title,.hf-page .hf-product-title,.hf-page .hf-cta-box h2,
 .hf-page .hf-app-card h3,.hf-page .hf-quality-copy h3{text-wrap:balance}
-.hf-page .hf-section-intro,.hf-page .hf-intro{text-wrap:balance;font-size:1rem!important;line-height:1.65!important}
+.hf-page .hf-intro{text-wrap:balance;font-size:1rem!important;line-height:1.65!important}
+/* Subtítulo de seção ocupa a largura toda da seção (sem limite de 1180px e sem "balance",
+   que quebrava a linha no meio); "pretty" só evita palavra sozinha na última linha. */
+.hf-page .hf-section-intro{max-width:none!important;width:100%;text-wrap:pretty;font-size:1rem!important;line-height:1.65!important}
 .hf-page .hf-product-lead,.hf-page .hf-cta-box p,.hf-page .hf-quality-copy p,.hf-page .hf-variant-box p,
 .hf-page .hf-confidential-note,.hf-page .ta-faq p,.hf-page details p{text-wrap:pretty}
 
