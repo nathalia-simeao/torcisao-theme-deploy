@@ -1079,3 +1079,7 @@ if (file_exists($torcisao_logo_animada_file)) require_once $torcisao_logo_animad
 /* 2026-12 · Faixa de cotação acima do cabeçalho (prova social, "ao vivo" e botão de cotação) */
 $torcisao_faixa_cotacao_file = get_template_directory().'/inc/torcisao-faixa-cotacao.php';
 if (file_exists($torcisao_faixa_cotacao_file)) require_once $torcisao_faixa_cotacao_file;
+
+/* 2026-12 · Cabeçalhos de segurança (Saúde do Site), inclusive nas páginas em cache */
+$torcisao_cabecalhos_seguranca_file = get_template_directory().'/inc/torcisao-cabecalhos-seguranca.php';
+if (file_exists($torcisao_cabecalhos_seguranca_file)) require_once $torcisao_cabecalhos_seguranca_file;
