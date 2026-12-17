@@ -63,6 +63,17 @@ $tb_txt = [
 ];
 $t = $tb_txt[$blog_lang];
 
+/* Página de categoria (category.php usa este mesmo modelo): título com o nome da categoria,
+   descrição dela como subtítulo e o botão da categoria marcado. */
+$cat_term = (is_category() && get_queried_object() instanceof WP_Term) ? get_queried_object() : null;
+if ($cat_term) {
+    $about = ['pt' => 'Artigos sobre', 'en' => 'Articles about', 'es' => 'Artículos sobre'];
+    $t['h1a'] = $about[$blog_lang];
+    $t['h1b'] = $cat_term->name;
+    $cat_desc = trim(wp_strip_all_tags(term_description($cat_term->term_id, 'category')));
+    if ($cat_desc !== '') $t['lead'] = $cat_desc;
+}
+
 /* Paginação: na 1ª página, 3 artigos no mosaico + 4 na lista (7). Nas seguintes, 8 na lista.
    Na busca não há mosaico: 8 por página. O pre_get_posts do functions.php deixa a consulta
    principal com 6 por página, então /blog/page/N/ continua existindo para todas as páginas daqui. */
@@ -77,6 +88,7 @@ if ($use_bento) {
     $args['posts_per_page'] = $per_page;
     $args['paged'] = $paged;
 }
+if ($cat_term) $args['cat'] = (int) $cat_term->term_id;
 if ($is_news) { if ($news_cat) $args['cat'] = $news_cat; else $args['post__in'] = [0]; }
 elseif ($news_cat) $args['category__not_in'] = [$news_cat];
 if ($search_query !== '') $args['s'] = $search_query;
@@ -182,7 +194,7 @@ if (!$is_news) {
         foreach ($remote_categories as $c) if (!empty($c['count'])) $chips[] = ['name' => $c['name'] ?? '', 'count' => (int) $c['count'], 'url' => $c['link'] ?? '#'];
     } else {
         $cats = get_categories(['orderby' => 'count', 'order' => 'DESC', 'hide_empty' => true, 'lang' => $blog_lang, 'exclude' => $news_cat ? [$news_cat] : []]);
-        foreach ($cats as $c) $chips[] = ['name' => $c->name, 'count' => (int) $c->count, 'url' => get_category_link($c->term_id)];
+        foreach ($cats as $c) $chips[] = ['name' => $c->name, 'count' => (int) $c->count, 'url' => get_category_link($c->term_id), 'on' => $cat_term && (int) $cat_term->term_id === (int) $c->term_id];
     }
 }
 
@@ -290,11 +302,11 @@ body .tor-header{transition:height .32s cubic-bezier(.22,.61,.36,1),background-c
   </div>
   <div class="tor-blog-text">
    <p class="tor-blog-lead"><?php echo esc_html($t['lead']); ?></p>
-   <?php if (!$is_news && $blog_lang === 'pt' && $search_query === '' && $paged <= 1) : ?><p class="tor-blog-intro">Aqui você encontra conteúdos técnicos sobre barras trefiladas, arames trefilados e hastes de aterramento. Além disso, publicamos guias sobre normas, especificação e compra de aço para a indústria. Assim, compradores e engenheiros comparam as opções antes de pedir uma cotação. Por isso, cada artigo traz critérios práticos, como aço, bitola, tolerância e prazo.</p><?php endif; ?>
+   <?php if (!$is_news && !$cat_term && $blog_lang === 'pt' && $search_query === '' && $paged <= 1) : ?><p class="tor-blog-intro">Aqui você encontra conteúdos técnicos sobre barras trefiladas, arames trefilados e hastes de aterramento. Além disso, publicamos guias sobre normas, especificação e compra de aço para a indústria. Assim, compradores e engenheiros comparam as opções antes de pedir uma cotação. Por isso, cada artigo traz critérios práticos, como aço, bitola, tolerância e prazo.</p><?php endif; ?>
   </div>
   <form class="tor-blog-search" role="search" method="get" action="<?php echo esc_url($listing_url); ?>"><input type="text" name="s" placeholder="<?php echo esc_attr($t['search']); ?>" aria-label="<?php echo esc_attr($t['search_aria']); ?>" value="<?php echo esc_attr($search_query); ?>"><button type="submit"><?php echo esc_html($t['search_btn']); ?></button></form>
  </div>
- <?php if ($chips) : ?><nav class="tor-blog-chips" aria-label="<?php echo esc_attr($t['cats_aria']); ?>"><a class="tor-blog-chip<?php echo $search_query === '' ? ' is-on' : ''; ?>" href="<?php echo esc_url($listing_url); ?>"><?php echo esc_html($t['all']); ?></a><?php foreach ($chips as $c) : ?><a class="tor-blog-chip" href="<?php echo esc_url($c['url']); ?>"<?php echo $is_preview ? ' target="_blank" rel="noopener"' : ''; ?>><?php echo esc_html($c['name']); ?><i><?php echo (int) $c['count']; ?></i></a><?php endforeach; ?></nav><?php endif; ?>
+ <?php if ($chips) : ?><nav class="tor-blog-chips" aria-label="<?php echo esc_attr($t['cats_aria']); ?>"><a class="tor-blog-chip<?php echo ($search_query === '' && !$cat_term) ? ' is-on' : ''; ?>" href="<?php echo esc_url($listing_url); ?>"><?php echo esc_html($t['all']); ?></a><?php foreach ($chips as $c) : ?><a class="tor-blog-chip<?php echo !empty($c['on']) ? ' is-on' : ''; ?>" href="<?php echo esc_url($c['url']); ?>"<?php echo !empty($c['on']) ? ' aria-current="page"' : ''; ?><?php echo $is_preview ? ' target="_blank" rel="noopener"' : ''; ?>><?php echo esc_html($c['name']); ?><i><?php echo (int) $c['count']; ?></i></a><?php endforeach; ?></nav><?php endif; ?>
  <?php if ($bento) : $f = $bento[0]; ?>
  <div class="tor-blog-bento">
   <a class="tor-blog-card tor-blog-card--featured" <?php echo tor_blog_link_attrs($f); ?>><?php echo tor_blog_img($f, $fallback, '(max-width: 991px) 92vw, 700px', true); ?><div class="tor-blog-card-body"><?php if ($f['cat']) : ?><span class="tor-blog-badge"><?php echo esc_html($t['new'] . ' · ' . $f['cat']); ?></span><?php endif; ?><h2><?php echo esc_html($f['title']); ?></h2><p class="tor-blog-summary"><?php echo esc_html(wp_trim_words($f['excerpt'], 30)); ?></p><p class="tor-blog-meta"><time datetime="<?php echo esc_attr($f['iso']); ?>"><?php echo esc_html($f['date']); ?></time> · <?php echo esc_html($t['by'] . ' ' . $f['author']); ?> · <?php echo (int) $f['minutes'] . ' ' . esc_html($t['read']); ?></p></div></a>
@@ -304,7 +316,7 @@ body .tor-header{transition:height .32s cubic-bezier(.22,.61,.36,1),background-c
 </div></section>
 <section class="tor-blog-content"><div class="tor-blog-container"><div class="tor-blog-layout">
  <div class="tor-blog-main">
-  <h2><?php echo $search_query !== '' ? esc_html($t['results']) . ': “' . esc_html($search_query) . '”' : esc_html($bento ? $t['more'] : $t['latest']); ?></h2>
+  <?php if ($list || !$bento || $search_query !== '') : ?><h2><?php echo $search_query !== '' ? esc_html($t['results']) . ': “' . esc_html($search_query) . '”' : esc_html($bento ? $t['more'] : $t['latest']); ?></h2><?php endif; ?>
   <?php if ($list) : ?>
   <div class="tor-blog-list"><?php foreach ($list as $it) : ?><a class="tor-blog-card" <?php echo tor_blog_link_attrs($it); ?>><?php echo tor_blog_img($it, $fallback, '(max-width: 620px) 92vw, 400px'); ?><div class="tor-blog-card-body"><?php if ($it['cat']) : ?><span class="tor-blog-badge"><?php echo esc_html($it['cat']); ?></span><?php endif; ?><h3><?php echo esc_html($it['title']); ?></h3><p class="tor-blog-summary"><?php echo esc_html(wp_trim_words($it['excerpt'], 22)); ?></p><p class="tor-blog-meta"><time datetime="<?php echo esc_attr($it['iso']); ?>"><?php echo esc_html($it['date']); ?></time> · <?php echo (int) $it['minutes'] . ' ' . esc_html($t['read']); ?></p></div></a><?php endforeach; ?></div>
   <?php elseif (!$bento) : ?><p class="tor-blog-empty"><?php echo esc_html($t['none']); ?><?php echo $search_query !== '' ? ': “' . esc_html($search_query) . '”' : ''; ?>.</p><?php endif; ?>

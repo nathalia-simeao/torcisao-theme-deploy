@@ -992,7 +992,9 @@ if (file_exists($torcisao_footer_map_file)) require_once $torcisao_footer_map_fi
    /blog/page/2/ dava 404 mesmo com o link "Próxima" aparecendo. */
 add_action('pre_get_posts', function($q){
     if (is_admin() || !$q->is_main_query()) return;
-    if ($q->is_home()) $q->set('posts_per_page', 6);
+    /* Categorias usam o mesmo modelo (category.php → page-blog.php), que mostra 7 e depois 8 por página.
+       Com 6 aqui, /categoria/.../page/N/ existe para todas as páginas da listagem. */
+    if ($q->is_home() || $q->is_category()) $q->set('posts_per_page', 6);
 });
 
 /* Imagens do tema: o repositório do WP Pusher não leva imagens, e cada "Update theme"
