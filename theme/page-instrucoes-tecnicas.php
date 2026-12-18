@@ -91,7 +91,8 @@ $count_in = function ($topic) use ($items) {
 .tor-it-hero{padding:0 0 20px;display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap}
 .tor-it-kicker{display:inline-flex;align-items:center;gap:6px;border-radius:999px;background:#fff1e8;color:#ef6f21;font-size:.72rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:7px 12px;text-decoration:none}
 .tor-it-hero h1{margin:12px 0 0;font-size:clamp(2rem,3.4vw,2.8rem);line-height:1.05;font-weight:800;letter-spacing:-.04em;color:#ef7b30}
-.tor-it-hero p{max-width:620px;margin:10px 0 0;color:#747a80;font-size:1rem;line-height:1.55}
+.tor-it-hero>div{flex:1 1 520px;min-width:0}
+.tor-it-hero p{max-width:none;text-wrap:pretty;margin:10px 0 0;color:#747a80;font-size:1rem;line-height:1.55}
 .tor-it-channel{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:0 18px;border-radius:999px;border:1px solid rgba(24,25,27,.14);color:inherit;font-weight:700;font-size:.9rem;text-decoration:none;background:#fff}
 .tor-it-channel i{color:#e62117;font-size:1.15rem}.tor-it-channel:hover{border-color:#ef7b30;color:#ef6f21}
 

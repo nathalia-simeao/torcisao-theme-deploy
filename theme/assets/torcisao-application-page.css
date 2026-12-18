@@ -125,3 +125,8 @@
 .ta-hero-copy .hf-intro{width:0;min-width:100%;text-wrap:pretty}
 .ta-hero-copy{display:grid;width:fit-content;min-width:min(100%,980px)}
 
+
+/* Dez/2026: texto de apoio do topo ocupa a largura toda da seção (como os subtítulos das
+   páginas de produto), em vez de parar no meio da página quando o título é curto. */
+.ta-hero .ta-hero-copy{display:block;width:100%;min-width:0;max-width:100%}
+.ta-hero .ta-hero-copy .hf-intro{width:auto;min-width:0;max-width:none;text-wrap:pretty}
