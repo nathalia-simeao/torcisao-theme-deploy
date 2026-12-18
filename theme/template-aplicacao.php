@@ -30,7 +30,7 @@ get_header();
 ?>
 <link rel="stylesheet" href="<?php echo esc_url($ta_assets . '/assets/torcisao-haste-family.css'); ?>?v=20261215">
 <link rel="stylesheet" href="<?php echo esc_url($ta_assets . '/assets/torcisao-haste-aeo-v1.css'); ?>?v=20260921-2">
-<link rel="stylesheet" href="<?php echo esc_url($ta_assets . '/assets/torcisao-application-page.css'); ?>?v=20261215-2">
+<link rel="stylesheet" href="<?php echo esc_url($ta_assets . '/assets/torcisao-application-page.css'); ?>?v=20261218-1">
 <link rel="stylesheet" href="<?php echo esc_url($ta_assets . '/assets/torcisao-application-page-v2.css'); ?>?v=20261215-3">
 <style id="ta-form-card-claro">/* formulário HubSpot sempre em cartão branco, também no modo escuro (inline para não depender do cache de CSS) */html[data-bs-theme="dark"] .ta-form-card{background:#fff!important;border-color:rgba(255,255,255,.14)!important;color:#171717;color-scheme:light}html[data-bs-theme="dark"] .ta-form-card .ta-form-loading{color:#60666b}</style>
 <main class="hf-page ta-page" id="aplicacao" data-ta-key="<?php echo esc_attr($ta_key); ?>" data-ta-line="<?php echo esc_attr($ta_line); ?>">

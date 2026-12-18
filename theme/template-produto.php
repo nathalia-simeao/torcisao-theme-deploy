@@ -30,7 +30,7 @@ get_header();
 ?>
 <link rel="stylesheet" href="<?php echo esc_url($tp_assets . '/assets/torcisao-haste-family.css'); ?>?v=20261215">
 <link rel="stylesheet" href="<?php echo esc_url($tp_assets . '/assets/torcisao-haste-aeo-v1.css'); ?>?v=20260921-2">
-<link rel="stylesheet" href="<?php echo esc_url($tp_assets . '/assets/torcisao-application-page.css'); ?>?v=20261215-2">
+<link rel="stylesheet" href="<?php echo esc_url($tp_assets . '/assets/torcisao-application-page.css'); ?>?v=20261218-1">
 <link rel="stylesheet" href="<?php echo esc_url($tp_assets . '/assets/torcisao-application-page-v2.css'); ?>?v=20261215-3">
 <style id="tp-produto">html[data-bs-theme="dark"] .ta-form-card{background:#fff!important;border-color:rgba(255,255,255,.14)!important;color:#171717;color-scheme:light}html[data-bs-theme="dark"] .ta-form-card .ta-form-loading{color:#60666b}
 .tp-page .hf-section-head{margin-bottom:22px}.tp-page .hf-section-intro a{color:var(--hf-orange);font-weight:700}.tp-after{margin-top:18px!important}.tp-page .ta-faq a{color:var(--hf-orange);font-weight:700}

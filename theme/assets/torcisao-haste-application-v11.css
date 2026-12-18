@@ -13,7 +13,8 @@
   font-weight:760;
 }
 #haste-aterramento .tor-haste-assistant-copy{
-  max-width:620px;
+  max-width:none;
+  text-wrap:pretty;
   margin:0;
   color:var(--hf-text);
   font-size:.76rem;
