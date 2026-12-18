@@ -61,6 +61,15 @@ function torcisao_instrucoes_topics() {
 function torcisao_instrucoes_videos() {
     return apply_filters('torcisao_instrucoes_videos', [
         [
+            'id' => 'i-pESpoWt94',
+            'type' => 'video',
+            'title' => 'Arame trefilado: rolo ou spider? Como escolher',
+            'text' => 'Rolo ou spider: veja como escolher a embalagem do arame trefilado de acordo com o seu equipamento, o espaço de armazenagem e o ritmo de consumo da sua produção.',
+            'duration' => '2:23',
+            'topics' => ['arame-trefilado', 'compra-e-embalagem'],
+            'product' => ['label' => 'Arame trefilado', 'url' => '/arame-trefilado/'],
+        ],
+        [
             'id' => 'UKOtTZjDgBI',
             'type' => 'video',
             'title' => 'Lote mínimo de arame trefilado: rolo ou spider?',
