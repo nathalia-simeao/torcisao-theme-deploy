@@ -181,7 +181,7 @@ add_action('wp_head', function () {
             'thumbnailUrl' => 'https://i.ytimg.com/vi/' . $v['id'] . '/' . (($v['type'] ?? '') === 'short' ? 'oardefault' : 'maxresdefault') . '.jpg',
             'embedUrl' => 'https://www.youtube-nocookie.com/embed/' . $v['id'],
             'contentUrl' => 'https://www.youtube.com/watch?v=' . $v['id'],
-            'uploadDate' => get_the_date('c', get_queried_object_id()),
+            'uploadDate' => !empty($v['published']) ? $v['published'] : get_the_date('c', get_queried_object_id()),
             'publisher' => ['@type' => 'Organization', 'name' => 'Torcisão Trefilados'],
         ];
     }

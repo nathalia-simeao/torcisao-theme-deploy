@@ -975,6 +975,10 @@ if (file_exists($torcisao_autoria_file)) require_once $torcisao_autoria_file;
 $torcisao_conteudos_file = get_template_directory().'/inc/torcisao-conteudos-2026.php';
 if (file_exists($torcisao_conteudos_file)) require_once $torcisao_conteudos_file;
 
+/* 2026-12 · Vídeos e shorts novos do canal do YouTube entram sozinhos em Instruções técnicas */
+$torcisao_youtube_canal_file = get_template_directory().'/inc/torcisao-youtube-canal.php';
+if (file_exists($torcisao_youtube_canal_file)) require_once $torcisao_youtube_canal_file;
+
 /* 2026-12 · Notícias do aço: feeds do setor lidos uma vez por dia e mostrados em /noticias/ */
 $torcisao_noticias_aco_file = get_template_directory().'/inc/torcisao-noticias-aco.php';
 if (file_exists($torcisao_noticias_aco_file)) require_once $torcisao_noticias_aco_file;
